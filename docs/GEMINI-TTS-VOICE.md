@@ -10,11 +10,11 @@ Sumber:
 
 ## 0. Preferensi tempo user (2026-11-26, berlaku untuk semua video)
 User menilai voice video sebelumnya **terlalu banyak jeda**. Mulai video 005 tempo dibuat **agak cepat dan rapat**:
-- Target **2,7-3,0 kata/detik** (sebelumnya 2,4). Naskah 110-120 kata, sekitar 40-45 detik.
+- Target Shorts **2,4 kata/detik** setelah dirapatkan [user 2026-11-29: 2,65 terasa terlalu cepat di 010-011] (sebelumnya 2,6-3,0). Naskah 80-85 kata, sekitar 34-35 detik.
 - ElevenLabs: `voiceSettings.speed` **1,15-1,2** (1,0 terlalu lambat). Gemini: `style` "speaking rapidly" (uji dulu).
 - **Jeda antar segmen dipersingkat:** `buildTimeline(voice, ORDER, { gapSeconds: 0.12, voiceLead: 1 })` (default lama 0,45 dtk + 3 frame terasa seperti jeda tiap segmen). Segmen lebih sedikit dan lebih panjang (4-6 segmen), jangan satu segmen per kalimat pendek.
 - Hindari elipsis ("...") dan koma berlebihan di naskah, karena TTS menjadikannya jeda panjang. Pakai satu titik/koma saja.
-- Merapatkan tanpa kredit: `node scripts/tighten-voice.mjs <folder> [--target=2.65]` (jeda dalam segmen dipotong ke 0,25 dtk, lalu satu faktor `atempo` untuk semua segmen; 008: 1,14, 009: 1,21), lalu `gen-voice.mjs <folder> --measure-only`.
+- Merapatkan tanpa kredit: `node scripts/tighten-voice.mjs <folder> [--target=2.4]` (jeda dalam segmen dipotong ke 0,25 dtk, lalu satu faktor `atempo` untuk semua segmen; 008: 1,14, 009: 1,21 dengan target lama 2,65; target 2,4 sejak 010: 1,145 dan 1,067. atempo di atas sekitar 1,2 terdengar "terjepit"), lalu `gen-voice.mjs <folder> --measure-only`.
 - `voice-qa.mjs`: anggap hening di dalam segmen di atas 0,4 dtk sebagai masalah; bila ada, rapatkan naskah atau naikkan `speed`.
 
 ## 1. Model

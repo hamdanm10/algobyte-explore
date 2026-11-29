@@ -105,7 +105,7 @@ Kertas `#efe3c8` + vignette radial, laut bergaris tipis, arsiran 45 derajat di a
 - `src/shared/lib/camera.ts`: `cameraAt(frame, stops)` (x,y linear, s logaritmik, ease inOut), `camTransform(cam, layarX, layarY)`, `fitBox(box, W, H, pad)`, `unionBox`. Dipakai ulang, jangan menulis interpolasi kamera sendiri.
 - `src/shared/lib/cue.ts`: `cueFrame(captions, seg, "frasa")` = frame saat frasa diucapkan (dari `captions.json`; angka ditulis seperti caption, mis. "61juta" untuk "6,1 juta"). Di `data.ts`: `cue = (seg, frasa) => T.segStart[seg] + cueFrame(...)`. Frasa yang tidak ketemu melempar error.
 - Thumbnail dari komponen peta video: ekspor komponennya dan bungkus `<Sequence from={-frame} layout="none">`.
-- `scripts/tighten-voice.mjs`: merapatkan voice ElevenLabs ke 2,65 kata/dtk tanpa kredit (008: atempo 1,14; 009: 1,21).
+- `scripts/tighten-voice.mjs`: merapatkan voice ElevenLabs ke 2,4 kata/dtk tanpa kredit (default sejak 010; dulu 2,65: 008 atempo 1,14, 009 1,21, 010 sempat 1,25 dan terdengar terlalu cepat).
 
 ## Gaya akta kelahiran + lilin umur (video 008, peta Indonesia 2D, tata letak gaya referensi 007)
 Mint pucat `#e6f2ec` + konfeti tipis, ungu tua `#5b2a86`/`#2e1a47`, kuning lilin `#f4b400`; Young Serif + Outfit. Jendela peta 1000x600 di y 400, panel kartu y 1040-1340, caption y 1395.
@@ -149,3 +149,17 @@ Hijau-hitam `#0b1512`/`#0f1a17`, kontur topografi prosedural yang bergeser pelan
 - "Berat ekonomi": kolom vertikal di centroid provinsi, tinggi sebanding persen PDRB.
 - Grafik garis porsi Jawa (sensus garis penuh + proyeksi putus-putus) dipakai ulang di bab transmigrasi dan penutup; label titik dipindah atas/bawah agar tidak bertumpuk.
 - Ekor 5 dtk setelah narasi untuk kartu sumber (`DURATION = T.total + TAIL`); musik babak 2 menutup sampai akhir.
+
+## Gaya boarding pass + lengkung penerbangan (video 010, peta dunia 2D Equal Earth, tata letak gaya referensi 007)
+Langit pucat `#eaf4fb`, oranye maskapai `#ff7a1a`, biru tinta `#13315c`; Unbounded + Space Grotesk. Jendela peta 1000x580 di y 380, boarding pass y 1010-1340 (header biru, perforasi, barcode di kanan), caption y 1395.
+- Peta dunia dihitung SEKALI (`geoEqualEarth().rotate([-15,0]).fitExtent`, Antartika dibuang) lalu kamera lewat `transform` + `cameraAt` (lebih ringan daripada memproyeksikan ulang tiap frame seperti 006). Provinsi `idn-provinces.json` diproyeksikan dengan proyeksi yang sama.
+- Lengkung penerbangan digambar di **ruang layar** (titik peta dikali kamera dulu), bezier kuadrat dengan titik kontrol naik 0,32 x jarak; pesawat SVG kecil mengikuti ujung garis (sudut dari selisih dua titik). Menghindari `strokeDasharray` + `non-scaling-stroke` di dalam grup yang diskala.
+- Siluet provinsi/negara di panel: `geoMercator().fitExtent` per fitur. Kaltara = poligon Kaltim dengan `clipExtent` di utara lintang 2,1 (hitung ulang `yCut` setelah proyeksi di-fit ulang).
+- Data: BPS SP2020 per provinsi (var 2131, `MjEzMSMy`, berisi 38 provinsi tetapi 4 provinsi baru Papua kosong) vs WPP 2024 tahun 2020; cari negara terdekat dengan skrip kecil (selisih absolut).
+- **Caption dengan font lebar + stroke tebal (Unbounded, Big Shoulders): spasi antar kata hilang secara visual.** Tambahkan `wordSpacing: "0.3em"` di `style` `<Captions>`.
+
+## Gaya kartu laut + lensa bundar (video 011, peta Indonesia Mercator di dalam lingkaran)
+Kertas biru keabuan `#e4ecef` + grid, laut `#cddde4` bergelombang (`<pattern>`), darat pasir `#efe0b0`, magenta peta laut `#c2185b`, navy `#1b2f4a`; Big Shoulders (`@remotion/google-fonts/BigShoulders`) + Inter Tight. Tata letak baru: lensa r 420 di (540, 760) dengan `clipPath` lingkaran + cincin derajat (72 tick) di luar, papan skor 2 kolom (IKN vs Jakarta) y 1236, caption y 1422, judul satu baris y 214.
+- Semua titik/garis/label digambar di ruang layar dari `projectLonLat` x kamera; skala km ke px peta `map.ts` sekitar 0,4696 px/km (cincin jarak 500 km).
+- Hitungan sendiri: titik tengah kotak ujung wilayah (Sabang 95,32 BT, batas timur 141,02 BT, Miangas 5,57 LU, Ndana/Rote 11,0 LS) = (118,17; -2,715); rata-rata jarak haversine ke 38 ibu kota provinsi (IKN 1.256 km, Jakarta 1.431 km); pusat penduduk = rata-rata vektor 3D koordinat ibu kota berbobot penduduk SP2020 = (110,17; -4,83).
+- Label penutup yang saling menimpa: sembunyikan label km di peta saat papan skor sudah menampilkannya.

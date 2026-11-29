@@ -33,7 +33,6 @@ Skor tambahan yang dipertimbangkan: apakah topik **dicari orang di YouTube/Googl
 | Kalau penduduk Jawa disebar rata ke semua pulau, Kalimantan jadi sepadat apa? | penduduk | kalau | 4 | 4 | 5 | 5 | 2 | 20 | komentar transmigrasi |
 | Provinsimu tumbuh paling cepat? Pertumbuhan penduduk per provinsi (BPS) | penduduk | kamu-di-mana | 5 | 3 | 5 | 5 | 2 | 20 | pola komentar "... hadir" |
 | Sekuel video lama: penduduk tiap pulau, data terbaru | penduduk | peringkat | 4 | 3 | 5 | 4 | 2 | 18 | video terlaris channel (19.290 views) |
-| Kenapa IKN di Kalimantan? Titik tengah Indonesia dan jarak ke semua ibu kota provinsi | wilayah | mitos-vs-data | 4 | 4 | 4 | 5 | 3 | 20 | komentar IKN |
 | Matahari terbit di Merauke vs Sabang: beda 3 zona waktu | wilayah | perbandingan-dekat | 4 | 4 | 5 | 4 | 2 | 19 | lanjutan 005 |
 | Provinsi dengan pulau terbanyak (Kemendagri/BIG) | wilayah | peringkat | 3 | 4 | 4 | 3 | 2 | 16 | usulan 2026-11-26 |
 | 718 bahasa daerah: provinsi dengan bahasa terbanyak (Badan Bahasa) | budaya-komunitas | peringkat | 4 | 5 | 4 | 5 | 2 | 20 | eksplorasi |
@@ -56,5 +55,6 @@ Topik video panjang [user]: dikembangkan dari **Short dengan performa terbaik** 
 | Short sumber | Views (tanggal data) | Pertanyaan besar video panjang | Status |
 |---|---|---|---|
 | Video lama Q_wNa5JrUEk "Jumlah Penduduk Tiap Pulau" | 19.203 (2026-11-26) | Kenapa lebih dari separuh orang Indonesia tinggal di Jawa? (sebaran penduduk per pulau, sejarah, transmigrasi) | **sudah: L001** (tayang 2026-11-28) |
-| 007 "Dari 8 Jadi 38 Provinsi" (lonjakan 6,7x median) | 9.375 (2026-11-28, hari ke-0) | Bagaimana Indonesia terbelah jadi 38 provinsi: kenapa Sumatera pecah jadi 10, gelombang pemekaran setelah 1999, dan apakah pemekaran membuat daerah lebih maju? (komentar "provinsiku pecahan dari...") | kandidat |
+| 007 "Dari 8 Jadi 38 Provinsi" (lonjakan 14x median) | 23.708 (2026-11-29, hari ke-1) | Bagaimana Indonesia terbelah jadi 38 provinsi: kenapa Sumatera pecah jadi 10, gelombang pemekaran setelah 1999, dan apakah pemekaran membuat daerah lebih maju? (komentar "provinsiku pecahan dari...") | kandidat |
+| 006 "Kalau Pulau Jawa Jadi Negara" (lonjakan 6,2x median; sekuel 010 "Kalau Provinsimu Jadi Negara") | 10.496 (2026-11-29, hari ke-1) | Kalau tiap pulau/provinsi Indonesia jadi negara: sebesar apa, sekaya apa, dan kenapa Jawa sepadat negara besar? | kandidat |
 | (diisi dari data d3 Short 001-005 dst.) | | | |

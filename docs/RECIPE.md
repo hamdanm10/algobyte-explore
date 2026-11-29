@@ -20,7 +20,7 @@ Label asal tiap pengaturan:
 ## 2. Pengaturan yang dioptimalkan oleh data
 | Dimensi | Nilai aktif | Asal | Diganti terakhir |
 |---|---|---|---|
-| Tempo voice | 2,6-3,0 kata/dtk (naskah), jeda antar segmen 0,12 dtk, jeda dalam segmen maks 0,25 dtk | **[user]** "jangan banyak jeda" | 005 |
+| Tempo voice | **2,4 kata/dtk** setelah dirapatkan (`tighten-voice.mjs` default), jeda antar segmen 0,12 dtk, jeda dalam segmen maks 0,25 dtk. Hindari atempo di atas sekitar 1,2 (suara terdengar terjepit) | **[user]** "jangan banyak jeda" (005); 2026-11-29: 2,65 "terlalu cepat" | 010 |
 | Voice | ElevenLabs `eleven_v4`, voice W8aRyPTvOnlcvcu0uYX3, `speed` 1,15, lalu `atempo` 1,1 + potong jeda (gratis) | [hipotesis] (004, 005) | 005 |
 | Durasi | 40-45 dtk, 100-110 kata, 5 segmen | [hipotesis] | 005 |
 | Hook | visual langsung + pertanyaan yang jawabannya baru muncul di tengah | [hipotesis] (005) | 005 |
@@ -60,7 +60,7 @@ Topik/pilar boleh berbeda di dalam kelompok (dicatat di log), tetapi variabel ya
 | Kelompok | Video | Yang diuji | Pembanding | Metrik utama | Status |
 |---|---|---|---|---|---|
 | K0 | 001-005 | campuran (variabel bercampur; tempo cepat mulai 005) | - | baseline | menunggu data d3 |
-| K1 | 006-013 (mulai 2026-11-27) | durasi pendek: target 33-37 dtk (80-85 kata, 5 segmen), hasil sejauh ini sekitar 31 dtk karena tempo cepat; vs 42-55 dtk | K0 | % rata-rata ditonton, engagedPct | berjalan (006-009) |
+| K1 | 006-013 (mulai 2026-11-27) | durasi pendek: target 33-37 dtk (80-85 kata, 5 segmen), hasil sejauh ini sekitar 31 dtk karena tempo cepat; vs 42-55 dtk | K0 | % rata-rata ditonton, engagedPct | berjalan (006-011) |
 Ide berikutnya: durasi 35 dtk vs 42 dtk; tema gelap vs terang; judul pertanyaan vs judul angka; slot jam (otomatis terukur dari `uploadSlot`).
 
 ## 5. Aturan keputusan (dijalankan oleh `/analyze-video`)
@@ -75,6 +75,7 @@ Ide berikutnya: durasi 35 dtk vs 42 dtk; tema gelap vs terang; judul pertanyaan 
 - Bandingkan di umur yang sama (d3 dengan d3, d28 dengan d28). Video dalam satu hari saling berebut penonton: bandingkan per kelompok, bukan video satu lawan satu.
 
 ## 6. Riwayat perubahan resep (terbaru di atas)
+- 2026-11-29: tempo voice Shorts turun dari 2,6-3,0 (target rapat 2,65) ke **2,4 kata/dtk** [user]: 010-011 versi 2,65 terasa terlalu cepat (010 butuh atempo 1,25, total sekitar 1,44x dari suara asli). Durasi jadi 34-35 dtk, pas dengan target K1. Mulai 010; bandingkan 010+ dengan 006-009 saat analisis K1 (tempo ikut berubah di tengah kelompok).
 - 2026-11-28: batch Short tayang di hari command dijalankan, bukan besok [user]; video panjang dibuat Jumat, tayang Sabtu [user]. Voice dirapatkan dengan `scripts/tighten-voice.mjs` (gratis).
 - 2026-11-27: gaya dibagi 3 lapis (keluarga, tata letak, kulit) [user]; video eksploitasi mengikuti gaya referensi dari data, video eksplorasi bereksperimen gaya/tata letak; tata letak wajib bervariasi (006-007 dan sebelumnya hampir sama: peta di jendela kotak di tengah).
 - 2026-11-27: volume musik Shorts naik dari 0,10 ke 0,20 [user]: musik 006-007 hampir tidak terdengar di HP.
