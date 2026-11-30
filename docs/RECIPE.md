@@ -59,9 +59,9 @@ Topik/pilar boleh berbeda di dalam kelompok (dicatat di log), tetapi variabel ya
 
 | Kelompok | Video | Yang diuji | Pembanding | Metrik utama | Status |
 |---|---|---|---|---|---|
-| K0 | 001-005 | campuran (variabel bercampur; tempo cepat mulai 005) | - | baseline | menunggu data d3 |
+| K0 | 001-005 | campuran (variabel bercampur; tempo cepat mulai 005) | - | baseline | d3 lengkap 3 video (001, 002, 004; 2026-11-30): median engaged views 954, engagedPct 53,7%, % ditonton 72,9%, sub/1k 0,47; 005 menyusul |
 | K1 | 006-013 (mulai 2026-11-27) | durasi pendek: target 33-37 dtk (80-85 kata, 5 segmen), hasil sejauh ini sekitar 31 dtk karena tempo cepat; vs 42-55 dtk | K0 | % rata-rata ditonton, engagedPct | berjalan (006-011) |
-Ide berikutnya: durasi 35 dtk vs 42 dtk; tema gelap vs terang; judul pertanyaan vs judul angka; slot jam (otomatis terukur dari `uploadSlot`).
+Ide berikutnya (usulan 2026-11-30): **K2 = pembuka**, karena data awal K1 (H4 di `docs/PERFORMANCE.md`) menunjukkan durasi pendek menaikkan % ditonton tetapi tidak engagedPct (tetap sekitar 51-54%); penutup `kamu-di-mana` sebagai default untuk topik per provinsi (H6); ajakan subscribe/seri untuk sub per 1.000 views yang rendah (H5). Lainnya: tema gelap vs terang; judul pertanyaan vs judul angka; slot jam (otomatis terukur dari `uploadSlot`).
 
 ## 5. Aturan keputusan (dijalankan oleh `/analyze-video`)
 **Metrik utama Shorts [2026-11-28]: engaged views d3 sebagai `idx`** (dibagi median 20 Short sebelumnya di jendela yang sama, `docs/DATA.md` bagian 3), pengaman: subscriber per 1.000 views. Metrik diagnosis (menjelaskan sebab): **pembuka** = Viewed vs Swiped Away bila user menempelnya, kalau tidak proksi `engagedPct` + `earlyRetention` (retensi di 10% durasi); **isi** = % rata-rata ditonton + `dropSec`; sumber trafik, komentar. Bandingkan antar kelompok dengan metrik pembuka yang SAMA jenisnya. Data: `node scripts/yt-report.mjs --due` / `--table`.
@@ -75,6 +75,7 @@ Ide berikutnya: durasi 35 dtk vs 42 dtk; tema gelap vs terang; judul pertanyaan 
 - Bandingkan di umur yang sama (d3 dengan d3, d28 dengan d28). Video dalam satu hari saling berebut penonton: bandingkan per kelompok, bukan video satu lawan satu.
 
 ## 6. Riwayat perubahan resep (terbaru di atas)
+- 2026-11-30: analisis mingguan pertama (d3 001, 002, 004). Tidak ada perubahan label: K0 adalah baseline dan K1 belum punya 5 d3 lengkap; `idx` belum bisa dihitung (baseline n<5). Gaya referensi belum diisi; 007 tetap gaya referensi sementara. Keputusan K1 di analisis berikutnya (sekitar 2026-12-04, saat 005-009 lengkap).
 - 2026-11-29: tempo voice Shorts turun dari 2,6-3,0 (target rapat 2,65) ke **2,4 kata/dtk** [user]: 010-011 versi 2,65 terasa terlalu cepat (010 butuh atempo 1,25, total sekitar 1,44x dari suara asli). Durasi jadi 34-35 dtk, pas dengan target K1. Mulai 010; bandingkan 010+ dengan 006-009 saat analisis K1 (tempo ikut berubah di tengah kelompok).
 - 2026-11-28: batch Short tayang di hari command dijalankan, bukan besok [user]; video panjang dibuat Jumat, tayang Sabtu [user]. Voice dirapatkan dengan `scripts/tighten-voice.mjs` (gratis).
 - 2026-11-27: gaya dibagi 3 lapis (keluarga, tata letak, kulit) [user]; video eksploitasi mengikuti gaya referensi dari data, video eksplorasi bereksperimen gaya/tata letak; tata letak wajib bervariasi (006-007 dan sebelumnya hampir sama: peta di jendela kotak di tengah).

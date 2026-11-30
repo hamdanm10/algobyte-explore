@@ -5,15 +5,25 @@ Data (publik + privat) disinkronkan otomatis ke `data/youtube.db` oleh `scripts/
 
 ## Pelajaran aktif
 Aturan: maksimal 10 butir; perbarui atau hapus yang usang. Tiap butir diberi tingkat keyakinan dan jumlah video yang mendukungnya.
-**Status data: baru 3 video (2 lama + 001). Semua butir di bawah adalah HIPOTESIS, bukan aturan.** Jangan menyimpulkan dari kurang dari 5 video.
+**Status data (2026-11-30): d3 lengkap baru 3 Short baru (001, 002, 004; semua K0) + 2 video lama; `idx` belum ada (baseline butuh 5). Semua butir di bawah HIPOTESIS.** Jangan menyimpulkan dari kurang dari 5 video.
 
 - H1 (rendah, 2 video): topik jumlah penduduk/wilayah per pulau (19.228 views) jauh lebih laku daripada ekonomi/gaji kota (3.354 views). Rasio like hampir sama (2,4% vs 2,7%), jadi bedanya ada di jangkauan feed, bukan kualitas yang dirasakan penonton. Penyebab belum diketahui: topik, pembuka, durasi (1:18 vs 0:53), atau waktu upload. Butuh data Viewed vs Swiped Away untuk memisahkannya.
 - H2 (rendah): format "peringkat/perbandingan data Indonesia di peta" relatable; uji lagi dengan topik berbeda sebelum menjadikannya pola.
 - H3 (sedang, 2 video, data YouTube Analytics 2026-11-26): **video terlaris (Q_wNa5JrUEk, 19.203 views) 69,6% datang dari Pencarian YouTube**, hanya 16,4% dari feed Shorts; video UMK (3.354 views) 81,2% dari feed Shorts. Artinya keunggulan video penduduk tiap pulau kemungkinan besar karena **permintaan pencarian** ("jumlah penduduk tiap pulau"), bukan karena feed Shorts menyukainya; ini merevisi H1. Retensi justru lebih baik di video UMK (rata-rata ditonton 84,4% vs 68,2%). Aksi: judul/deskripsi memakai frasa yang dicari orang; sebagian topik dipilih karena ada permintaan pencarian yang awet (evergreen).
+  - Revisi 2026-11-30 (8 Short baru): di d3, Short baru mendapat **96% trafik dari feed Shorts**, pencarian hanya 2-4% (istilah pencarian kebanyakan acak, kecuali 006 "pulau jawa"). Jadi pencarian adalah ekor panjang (dilihat di d28), bukan pendorong d3. Judul berfrasa pencarian tetap dipakai, tapi pembuka/feed yang menentukan d3.
+- H4 (sedang, 3 video K1/005, data d3 BELUM lengkap): durasi pendek 31-43 dtk menaikkan % rata-rata ditonton jauh (005 99,5%, 006 88,9%, 007 94,5%) vs K0 42-55 dtk (median 72,9%), sementara engagedPct tidak berubah (50,9-54,3% vs 53,7%). Artinya durasi pendek memperbaiki isi/penyelesaian, bukan pembuka. Diputuskan saat K1 punya 5+ d3 lengkap (sekitar 2026-12-03/04).
+- H5 (sedang, 6 video): konversi subscriber Short baru rendah: sub per 1.000 views d3 0-0,8 (median K0 0,47) vs video lama 2,4-3,5 (umur panjang). Rasio like juga turun di K1 (0,5-0,7% vs K0 1,1-1,7%). Views naik lewat feed, tapi penonton feed lebih "lewat". Pantau sebagai pengaman; ajakan subscribe/seri belum diuji.
+- H6 (sedang, 1 video kuat): penutup yang meminta penonton menyebut daerahnya ("provinsiku pecahan dari...", 007: 27 komentar, mayoritas "aku lahir di ...") memicu komentar terbanyak; 010 ("Provinsimu jadi negara apa") mengulang pola (nama negara di komentar). Angle `kamu-di-mana` layak jadi penutup default untuk topik per provinsi.
 
 ## Analisis mingguan (terbaru di atas)
 Jadwal: sekali seminggu, mencakup jendela yang sudah lengkap di data Analytics dan `analyzed`-nya kosong (Shorts d3/d28, video panjang d7/d28; `node scripts/yt-report.mjs --due`). Karena data Analytics tertinggal 2-3 hari, d3 sebuah Short siap sekitar hari ke-5/6. Analisis pertama: sekitar **2026-11-29/30** (001, 002, 004, lalu 005).
-(belum ada)
+
+### 2026-11-30 (analisis pertama)
+- **Shorts**, d3 lengkap: 001, 002, 004 (K0). Belum lengkap: 005-011 (7 jendela; data Analytics s.d. 2026-11-27). 003 belum terlihat di API.
+  - K0 median d3: views 1.825, engaged views 954, engagedPct 53,7%, % ditonton 72,9%, earlyRetention 1,17, sub/1k 0,47, trafik feed Shorts 96% / pencarian 3%. `idx` kosong (baseline n<5).
+  - Diagnosis: K0 di bawah ambang promosi (% ditonton 70%+ hanya tipis); pembuka rata (engagedPct 52-58%). Lonjakan sebenarnya ada di K1: 007 (23.811 views, 13x median hari ke-2) dan 006 (11.027, 6x), keduanya 31-32 dtk dengan % ditonton 89-95% (data d3 belum lengkap).
+  - Keputusan: tidak ada perubahan label resep (K0 = baseline, K1 belum 5 d3). Gaya referensi belum diisi (butuh `idx`); 007 tetap "gaya referensi sementara" untuk eksploitasi. searchDemand 001/002/004 = rendah.
+- **Video panjang**: L001 d7 belum lengkap (lengkap setelah data 2026-12-04); 116 views di hari ke-2.
 
 ## Jadwal awal K0 (sebelum sistem mingguan)
 **Arsip, sudah digantikan** (2026-11-28): jadwal analisis sekarang otomatis dari `node scripts/yt-report.mjs` (jendela lengkap di data Analytics, sekitar hari ke-5/6 untuk d3). "Viewed vs Swiped Away" di catatan per video di bawah sekarang opsional; proksinya `engagedPct` + `earlyRetention`.
@@ -56,7 +66,7 @@ Shorts. Mulai video 006: satu blok singkat per batch harian (2 video: tanggal ta
 - Yang dilihat nanti: Viewed vs Swiped Away dibanding 001-004 (apakah pembuka visual + tempo cepat menahan lebih banyak), % rata-rata ditonton (durasi pendek + tempo cepat: harapan di atas 80%, cek ada loop), titik jatuh retensi (saat globe pindah ke AS/Australia?), jumlah komentar dan isinya (kota asal/barat-timur), sumber trafik, subscriber didapat.
 
 ### 004 Total Bobotoh Persib (52,6 dtk)
-- Status: tayang 2026-11-25 [ecypH7HcFM8], belum dianalisis (jadwal 2026-11-28/29).
+- Status: tayang 2026-11-25 [ecypH7HcFM8], d3 dianalisis 2026-11-30 (lihat "Analisis mingguan").
 - Hal yang diuji: topik olahraga/komunitas (bukan data wilayah murni) untuk H1; format perbandingan klaim vs data BPS (H2, bukan peringkat); pembuka tanpa angka ("tidak ada yang tahu pasti") dan penutup ajakan komentar; judul berformat klaim ("Klaimnya 22 Juta") dengan catatan jujur klaim klub bukan survei; voice ElevenLabs eleven_v4; gaya papan skor LED gelap.
 - Yang dilihat nanti: Viewed vs Swiped Away dibanding 001-003, % rata-rata ditonton, titik jatuh retensi (sebelum atau sesudah stempel "klaim klub"), jumlah komentar (ajakan komentar) dan isinya (angka tandingan, sumber lain, protes soal "klaim"), sumber trafik (apakah komunitas Bobotoh/Persib membagikan), subscriber didapat.
 
@@ -66,12 +76,12 @@ Shorts. Mulai video 006: satu blok singkat per batch harian (2 video: tanggal ta
 - Yang dilihat nanti: Viewed vs Swiped Away dibanding 001 dan 002, % rata-rata ditonton, titik jatuh retensi (apakah bertahan sampai Kalimantan nomor 1), sumber trafik, subscriber didapat, komentar soal "luas wilayah vs daratan" atau pertanyaan kenapa Papua tidak nomor satu.
 
 ### 002 5 Provinsi Terpadat (kepadatan per km2) (48,6 dtk)
-- Status: tayang 2026-11-25 [CVpQYLpZKEQ], judul "5 Provinsi Terpadat di Indonesia (Jakarta Jauh di Atas Semuanya!)", belum dianalisis (jadwal 2026-11-28/29).
+- Status: tayang 2026-11-25 [CVpQYLpZKEQ], judul "5 Provinsi Terpadat di Indonesia (Jakarta Jauh di Atas Semuanya!)", d3 dianalisis 2026-11-30 (lihat "Analisis mingguan").
 - Hal yang diuji: pembuka kontras angka (16.165 vs 5) langsung di detik pertama (001: pembuka pelan), format hitung mundur peringkat (H2) dengan topik berbeda, caption per kata dan musik tipis (001 tanpa keduanya, jadi variabel bercampur), gaya terang 2D vs gelap 3D.
 - Yang dilihat nanti: Viewed vs Swiped Away dibanding 001, % rata-rata ditonton, titik jatuh retensi (apakah penonton bertahan sampai nomor 1), sumber trafik, subscriber didapat, komentar soal "kepadatan vs jumlah penduduk".
 
 ### 001 Top 5 Provinsi Penduduk Terbanyak (55 dtk)
-- Status: tayang 2026-11-25 [zDx3ss62WdE], belum dianalisis (jadwal 2026-11-28/29).
+- Status: tayang 2026-11-25 [zDx3ss62WdE], d3 dianalisis 2026-11-30 (lihat "Analisis mingguan").
 - Hal yang diuji: pembuka 4 dtk pelan ("280+ juta" + peta melayang), sorotan peta 3D "kertas bertumpuk", tanpa caption dan tanpa musik, ada 6 SFX. Judul upload "penduduk terbanyak" sedangkan overlay/narasi memakai kata "terpadat".
 - Yang dilihat nanti: Viewed vs Swiped Away (di bawah 60% = hook lemah), % rata-rata ditonton (70%+ = promosi agresif), titik jatuh di grafik retensi, sumber trafik, subscriber yang didapat.
 
