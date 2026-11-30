@@ -48,6 +48,10 @@ Satu blok singkat per video panjang (`L00N`, tayang Sabtu 19.00 WIB): Short sumb
 ## Catatan per batch Shorts (terbaru di atas)
 Shorts. Mulai video 006: satu blok singkat per batch harian (2 video: tanggal tayang, video + slot 18.45/19.45, kelompok, yang diuji). Blok per video di bawah = kelompok K0 (001-005).
 
+### Batch 2026-11-30: 012 (18.45, eksplorasi) + 013 (19.45, eksploitasi), kelompok K1 (penutup)
+- 012 Satu Provinsi Punya 326 Bahasa (34,4 dtk, budaya-komunitas/peringkat, Badan Bahasa); 013 Kabupaten/Kota Terbanyak (32,8 dtk, wilayah/peringkat, pola 007 + komentar "kamu dari mana", Kepmendagri 2025).
+- Diuji: K1 durasi pendek + tempo 2,4; **eksperimen [user]: peta layar penuh + animasi melayang di atas peta** (negara tetangga + graticule, kartu/rambu menempel ke peta), menggantikan jendela peta kotak 1000x580 di kedua video (013 menyimpang dari tata letak gaya referensi 007). Yang dilihat: engagedPct/earlyRetention 012-013 vs Short kotak (006-008, 010) dan % ditonton; komentar "bahasaku..." dan "kabupatenku...". Penilaian per kelompok: bila diteruskan, layar penuh jadi variabel K2.
+
 ### Batch 2026-11-29: 010 (18.45, eksploitasi) + 011 (19.45, eksplorasi), kelompok K1
 - 010 Kalau Provinsimu Jadi Negara (34,5 dtk, penduduk/perbandingan-dekat, sekuel gabungan lonjakan 006 + pola komentar 007 "aku lahir di...", gaya referensi sementara 007, boarding pass + peta dunia); 011 Benarkah IKN di Tengah Indonesia? (35,3 dtk, wilayah/mitos-vs-data pertama, hitungan sendiri, tata letak baru lensa bundar).
 - Diuji (K1): durasi pendek, sekarang 34-35 dtk; **tempo turun ke 2,4 kata/dtk [user]** mulai batch ini (006-009 sekitar 2,65), jadi K1 terbagi dua sub-kelompok tempo. Yang dilihat: apakah 010 mengulang lonjakan 006/007 (komentar "provinsiku setara..."), apakah IKN + mitos-vs-data dicari orang (searchDemand tinggi), retensi vs 006-009 dengan tempo lebih lambat. Slot dirotasi (eksploitasi di 18.45).

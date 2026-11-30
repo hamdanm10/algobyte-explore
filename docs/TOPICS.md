@@ -10,7 +10,7 @@ Setiap video dicatat `pillar` dan `angle`-nya di `docs/production-log.jsonl`, su
 | `wilayah` | luas, jarak, pulau, batas, zona waktu | 003, 005 menunggu data |
 | `indonesia-vs-dunia` | ukuran/penduduk Indonesia dibanding negara/benua lain | 005 sebagian; komentar terpopuler meminta ini |
 | `ekonomi` | UMP/UMK, harga, PDRB, kemiskinan | 1 video lama 3.361 views (H1: lebih lemah, belum pasti) |
-| `budaya-komunitas` | suku, bahasa, suporter, kuliner | 004 menunggu data |
+| `budaya-komunitas` | suku, bahasa, suporter, kuliner | 004 d3 1.505 views (rata K0); 012 bahasa daerah (2026-11-30) menunggu data |
 | `sejarah` | peta lama, kerajaan, pemekaran provinsi | 007 LONJAKAN 13x (23.811 views hari ke-2, d3 belum lengkap); sekuel 008 menunggu data |
 
 ## 2. Jenis angle (cara bercerita)
@@ -35,7 +35,6 @@ Skor tambahan yang dipertimbangkan: apakah topik **dicari orang di YouTube/Googl
 | Sekuel video lama: penduduk tiap pulau, data terbaru | penduduk | peringkat | 4 | 3 | 5 | 4 | 2 | 18 | video terlaris channel (19.290 views) |
 | Matahari terbit di Merauke vs Sabang: beda 3 zona waktu | wilayah | perbandingan-dekat | 4 | 4 | 5 | 4 | 2 | 19 | lanjutan 005 |
 | Provinsi dengan pulau terbanyak (Kemendagri/BIG) | wilayah | peringkat | 3 | 4 | 4 | 3 | 2 | 16 | usulan 2026-11-26 |
-| 718 bahasa daerah: provinsi dengan bahasa terbanyak (Badan Bahasa) | budaya-komunitas | peringkat | 4 | 5 | 4 | 5 | 2 | 20 | eksplorasi |
 | Kabupaten/kota termuda di provinsimu (pemekaran setelah 1999, Kemendagri) | sejarah | kamu-di-mana | 5 | 4 | 4 | 5 | 2 | 20 | pola komentar 007 "aku lahir di..." (2026-11-30) |
 | Provinsimu dulu bagian dari kerajaan apa? (peta kerajaan lama) | sejarah | kamu-di-mana | 4 | 4 | 3 | 5 | 2 | 18 | komentar 007 "sunda kecil" (2026-11-30) |
 | Luas laut vs darat Indonesia dibanding negara lain | indonesia-vs-dunia | perbandingan-dekat | 3 | 4 | 4 | 3 | 2 | 16 | eksplorasi |

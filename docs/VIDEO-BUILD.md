@@ -163,3 +163,11 @@ Kertas biru keabuan `#e4ecef` + grid, laut `#cddde4` bergelombang (`<pattern>`),
 - Semua titik/garis/label digambar di ruang layar dari `projectLonLat` x kamera; skala km ke px peta `map.ts` sekitar 0,4696 px/km (cincin jarak 500 km).
 - Hitungan sendiri: titik tengah kotak ujung wilayah (Sabang 95,32 BT, batas timur 141,02 BT, Miangas 5,57 LU, Ndana/Rote 11,0 LS) = (118,17; -2,715); rata-rata jarak haversine ke 38 ibu kota provinsi (IKN 1.256 km, Jakarta 1.431 km); pusat penduduk = rata-rata vektor 3D koordinat ibu kota berbobot penduduk SP2020 = (110,17; -4,83).
 - Label penutup yang saling menimpa: sembunyikan label km di peta saat papan skor sudah menampilkannya.
+
+## Peta layar penuh + kartu melayang (video 012-013, eksperimen [user] 2026-11-30)
+- **Peta penuh layar:** gambar negara tetangga dari `src/shared/lib/neighbors.ts` (`NEIGHBORS`, koordinat sama dengan `map.ts`) + `graticule(5)` putus-putus di laut, supaya tidak ada ruang kosong di atas/bawah Indonesia (Asia di atas, Australia di bawah). Zoom kamera lebih rapat (peta boleh terpotong di sisi layar). Kotak kamera dari `fitBox`, lalu kalikan `s` (mis. 1,45) untuk memenuhi tinggi.
+- **Animasi lain di atas peta, bukan panel terpisah:** kartu angka yang menempel ke titik peta dan ikut kamera (posisi layar = `AX + (x - cam.x) * cam.s`), garis penunjuk + titik; papan/rambu melayang di laut di bawah daratan (y sekitar 1035-1340, di atas caption 1390).
+- `Freeze` tidak bekerja di komposisi thumbnail 1 frame: buat komposisi thumbnail sepanjang video (`durationInFrames={T.total}`) dan render still di frame pilihan. Teks thumbnail di atas peta gelap perlu kartu latar.
+- `geoBounds` keliru untuk `world-countries.json` (ring dibalik): hitung kotak dari koordinat mentah (lihat `neighbors.ts`).
+- Data reusable: `src/shared/data/idn-kabkota.json` (514 kabupaten/kota, kode provinsi `p`, `kota`, lat/lon ibu kota; kode wilayah Kepmendagri 300.2.2-2138/2025 lewat dataset MIT cahyadsn/wilayah, `wilayah_level_1_2.sql` juga punya batas poligon kabupaten) dan `src/shared/data/idn-bahasa-daerah.json` (jumlah bahasa per provinsi lama, Badan Bahasa; ambil dengan `curl` halaman `provinsi.php?idp=<nama>`, angka di `bold;">N Bahasa`).
+- Overpass Mono membuat koma desimal renggang ("1 , 8"): pakai font sans untuk angka desimal.

@@ -29,6 +29,7 @@ Label asal tiap pengaturan:
 | Topik | data wilayah/penduduk Indonesia | [hipotesis] H1 (2 video lama) | - |
 | Tema terang/gelap | terang | [hipotesis] (002, 005) | 005 |
 | Jenis peta | bebas, tidak boleh sama dengan video sebelumnya (2D datar, 3D miring, globe) | belum diuji | - |
+| Tata letak peta | **eksperimen [user] 2026-11-30: peta layar penuh + animasi melayang di atas peta** (bukan jendela kotak/panel terpisah); diuji di 012-013, usulan variabel K2 | **[user]** eksperimen | 012 |
 | Caption | per kata, tengah bawah (y sekitar 1400), putih stroke gelap, sorot kuning | [hipotesis] (002-005) | 002 |
 | Musik | `calm-explainer-01`, **volume 0,20** (tulis `volume={0.2}` di `<Music>`; volume katalog 0,10 terlalu pelan, hampir tidak terdengar di HP). Voice tetap harus jelas di atas musik: cek dengar di HP/speaker kecil | **[user]** 2026-11-27 | 008 |
 | SFX | 8-14 cue: whoosh tiap pindah kamera, pop untuk label, impact di klimaks, sting di penutup | [hipotesis] | 005 |
@@ -60,7 +61,7 @@ Topik/pilar boleh berbeda di dalam kelompok (dicatat di log), tetapi variabel ya
 | Kelompok | Video | Yang diuji | Pembanding | Metrik utama | Status |
 |---|---|---|---|---|---|
 | K0 | 001-005 | campuran (variabel bercampur; tempo cepat mulai 005) | - | baseline | d3 lengkap 3 video (001, 002, 004; 2026-11-30): median engaged views 954, engagedPct 53,7%, % ditonton 72,9%, sub/1k 0,47; 005 menyusul |
-| K1 | 006-013 (mulai 2026-11-27) | durasi pendek: target 33-37 dtk (80-85 kata, 5 segmen), hasil sejauh ini sekitar 31 dtk karena tempo cepat; vs 42-55 dtk | K0 | % rata-rata ditonton, engagedPct | berjalan (006-011) |
+| K1 | 006-013 (mulai 2026-11-27, produksi selesai 2026-11-30) | durasi pendek: target 33-37 dtk (80-85 kata, 5 segmen), hasil sejauh ini sekitar 31 dtk karena tempo cepat; vs 42-55 dtk | K0 | % rata-rata ditonton, engagedPct | produksi selesai (006-013); 012-013 juga eksperimen layar penuh [user]; keputusan saat 5+ d3 lengkap (sekitar 2026-12-04) |
 Ide berikutnya (usulan 2026-11-30): **K2 = pembuka**, karena data awal K1 (H4 di `docs/PERFORMANCE.md`) menunjukkan durasi pendek menaikkan % ditonton tetapi tidak engagedPct (tetap sekitar 51-54%); penutup `kamu-di-mana` sebagai default untuk topik per provinsi (H6); ajakan subscribe/seri untuk sub per 1.000 views yang rendah (H5). Lainnya: tema gelap vs terang; judul pertanyaan vs judul angka; slot jam (otomatis terukur dari `uploadSlot`).
 
 ## 5. Aturan keputusan (dijalankan oleh `/analyze-video`)
@@ -75,6 +76,7 @@ Ide berikutnya (usulan 2026-11-30): **K2 = pembuka**, karena data awal K1 (H4 di
 - Bandingkan di umur yang sama (d3 dengan d3, d28 dengan d28). Video dalam satu hari saling berebut penonton: bandingkan per kelompok, bukan video satu lawan satu.
 
 ## 6. Riwayat perubahan resep (terbaru di atas)
+- 2026-11-30: **eksperimen [user] tata letak peta layar penuh + animasi melayang di atas peta** (kartu/rambu menempel ke peta, negara tetangga + graticule mengisi layar) di 012 dan 013, menggantikan jendela peta kotak. Alasan user: channel map animation umumnya memakai peta penuh layar. Belum masuk resep tetap: diusulkan jadi variabel K2 (semua video layar penuh vs K1 yang kebanyakan kotak), dinilai dengan engagedPct/earlyRetention dan `idx` d3. Teknik: `docs/VIDEO-BUILD.md` "Peta layar penuh + kartu melayang".
 - 2026-11-30: analisis mingguan pertama (d3 001, 002, 004). Tidak ada perubahan label: K0 adalah baseline dan K1 belum punya 5 d3 lengkap; `idx` belum bisa dihitung (baseline n<5). Gaya referensi belum diisi; 007 tetap gaya referensi sementara. Keputusan K1 di analisis berikutnya (sekitar 2026-12-04, saat 005-009 lengkap).
 - 2026-11-29: tempo voice Shorts turun dari 2,6-3,0 (target rapat 2,65) ke **2,4 kata/dtk** [user]: 010-011 versi 2,65 terasa terlalu cepat (010 butuh atempo 1,25, total sekitar 1,44x dari suara asli). Durasi jadi 34-35 dtk, pas dengan target K1. Mulai 010; bandingkan 010+ dengan 006-009 saat analisis K1 (tempo ikut berubah di tengah kelompok).
 - 2026-11-28: batch Short tayang di hari command dijalankan, bukan besok [user]; video panjang dibuat Jumat, tayang Sabtu [user]. Voice dirapatkan dengan `scripts/tighten-voice.mjs` (gratis).

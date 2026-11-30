@@ -6,7 +6,7 @@ import React from "react";
 // Contoh:
 //   import { Composition } from "remotion";
 //   <Composition id="008-slug" component={Video} durationInFrames={T.total} fps={T.fps} width={1080} height={1920} />
-//   <Composition id="008-thumbnail" component={Thumbnail} durationInFrames={1} fps={30} width={1080} height={1920} />
+//   <Composition id="008-thumbnail" component={Thumbnail} durationInFrames={T.total} fps={30} width={1080} height={1920} />  (render still di frame pilihan)
 export const RemotionRoot: React.FC = () => {
   return <></>;
 };
