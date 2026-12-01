@@ -171,3 +171,17 @@ Kertas biru keabuan `#e4ecef` + grid, laut `#cddde4` bergelombang (`<pattern>`),
 - `geoBounds` keliru untuk `world-countries.json` (ring dibalik): hitung kotak dari koordinat mentah (lihat `neighbors.ts`).
 - Data reusable: `src/shared/data/idn-kabkota.json` (514 kabupaten/kota, kode provinsi `p`, `kota`, lat/lon ibu kota; kode wilayah Kepmendagri 300.2.2-2138/2025 lewat dataset MIT cahyadsn/wilayah, `wilayah_level_1_2.sql` juga punya batas poligon kabupaten) dan `src/shared/data/idn-bahasa-daerah.json` (jumlah bahasa per provinsi lama, Badan Bahasa; ambil dengan `curl` halaman `provinsi.php?idp=<nama>`, angka di `bold;">N Bahasa`).
 - Overpass Mono membuat koma desimal renggang ("1 , 8"): pakai font sans untuk angka desimal.
+
+## Gaya halaman visa paspor + cap negara (video 014, peta dunia Equal Earth layar penuh, sekuel 010)
+Hijau visa `#e4efe3` + garis guilloche (gelombang sinus berlapis, statis di layar), marun sampul `#7a1f2b`, emas `#c9a227`, cap biru/ungu/hijau/oranye; Alfa Slab One + Sora.
+- Proyeksi dunia sekali (`geoEqualEarth().rotate([-40,0]).fitWidth(2400, Sphere)`, Antartika dibuang), kamera transform; kotak kamera per pasangan dari dua titik (`fitPts`, s minimal 0,4). Di 9:16, dunia penuh (Bolivia–Indonesia) tetap mengisi layar karena area bawah tertutup UI/caption.
+- Cap visa (border ganda `outline` + `outlineOffset`, miring ±6 derajat, masuk dengan skala 1,8 ke 1) menempel ke negara lewat garis putus-putus, posisi di-clamp ke y 400-1250. Cap yang muncul bersamaan (Slovenia/Latvia/Estonia) butuh offset manual atau cap lama dipudarkan.
+- Pembuka frame-0 (K2): kartu marun "BANTEN > BELGIA" langsung tampil (lengkung sudah 45%), pudar saat kalimat kedua; di 10 frame terakhir kartu + kamera kembali ke frame 0 (loop). `<Watermark fadeInSeconds={0} />` agar watermark tampil di frame 0.
+- Emoji (💬) tidak ada di font render (kotak kosong): jangan pakai emoji di teks video.
+
+## Gaya fajar + garis siang-malam (video 015, peta Indonesia layar penuh, tata letak baru)
+Indigo malam `#141a3d`, laut peach `#f3d2b8`, darat krem `#fff1dc` diberi tint zona waktu (WIB oranye, WITA kuning, WIT ungu, opacity 0,22), emas matahari `#ffc23d`; Instrument Serif + Rubik.
+- `src/shared/lib/sun.ts`: `nightPath(hari, jamUTC, alt)` = poligon malam di koordinat `map.ts`; 5 lapis alt (-0,833 … -12) fillOpacity 0,24-0,3 memberi senja bergradasi + garis emas di `morningTerminatorLon`. Desember garisnya sangat miring di Mercator (deklinasi -22): itu benar, bukan bug.
+- "Jam simulasi" WIB per frame = keyframe (frame, jam) dengan ease; ikon matahari kota muncul tepat saat jam simulasi melewati waktu terbitnya (konsisten dengan garis).
+- Tata letak: 3 jam analog (WIB/WITA/WIT) di panel atas y 214-450, pita waktu 03.00-07.00 WIB di y 1090-1320 (matahari kota jatuh di sumbu, kurung selisih "3 jam 24 menit"), label kota di-clamp ke layar dan dipindah ke atas titik bila y > 850. Label kota diberi `zIndex` agar tidak tertimpa ikon kota berikutnya.
+- Data: waktu terbit dihitung sendiri (NOAA, cek wajar Jakarta 05.28 WIB awal Desember); zona waktu Keppres 41/1987.

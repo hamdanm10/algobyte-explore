@@ -48,6 +48,10 @@ Satu blok singkat per video panjang (`L00N`, tayang Sabtu 19.00 WIB): Short sumb
 ## Catatan per batch Shorts (terbaru di atas)
 Shorts. Mulai video 006: satu blok singkat per batch harian (2 video: tanggal tayang, video + slot 18.45/19.45, kelompok, yang diuji). Blok per video di bawah = kelompok K0 (001-005).
 
+### Batch 2026-12-01: 014 (18.45, eksploitasi) + 015 (19.45, eksplorasi), kelompok K2 (pembuka)
+- 014 Provinsimu Jadi Negara bag. 2 (33,2 dtk, penduduk/perbandingan-dekat, menjawab komentar 010 "Banten/Riau/NTB/Sumut/Kepri mana?", peta dunia layar penuh + cap visa); 015 Merauke Pagi, Sabang Gelap (35,2 dtk, wilayah/perbandingan-dekat, hitungan sendiri NOAA, garis siang-malam + jam 3 zona + pita waktu, tema gelap ke terang).
+- Diuji (K2): pembuka frame-0 tanpa fade-in dengan kalimat klaim/kontras + penutup loop, peta layar penuh [user]. Yang dilihat: engagedPct (target 60%+) dan earlyRetention vs K1 dan 012-013; % ditonton (loop: 100%+); komentar daerah ("provinsiku...", "di kotaku terbit jam..."). Slot dirotasi (eksploitasi di 18.45).
+
 ### Batch 2026-11-30: 012 (18.45, eksplorasi) + 013 (19.45, eksploitasi), kelompok K1 (penutup)
 - 012 Satu Provinsi Punya 326 Bahasa (34,4 dtk, budaya-komunitas/peringkat, Badan Bahasa); 013 Kabupaten/Kota Terbanyak (32,8 dtk, wilayah/peringkat, pola 007 + komentar "kamu dari mana", Kepmendagri 2025).
 - Diuji: K1 durasi pendek + tempo 2,4; **eksperimen [user]: peta layar penuh + animasi melayang di atas peta** (negara tetangga + graticule, kartu/rambu menempel ke peta), menggantikan jendela peta kotak 1000x580 di kedua video (013 menyimpang dari tata letak gaya referensi 007). Yang dilihat: engagedPct/earlyRetention 012-013 vs Short kotak (006-008, 010) dan % ditonton; komentar "bahasaku..." dan "kabupatenku...". Penilaian per kelompok: bila diteruskan, layar penuh jadi variabel K2.

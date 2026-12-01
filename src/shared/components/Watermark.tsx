@@ -28,7 +28,9 @@ export const Watermark: React.FC<Props> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const fade = interpolate(frame, [0, fadeInSeconds * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  // fadeInSeconds 0 = langsung tampil di frame 0 (pembuka frame-0 K2, video loop)
+  const fade =
+    fadeInSeconds <= 0 ? 1 : interpolate(frame, [0, fadeInSeconds * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const place: React.CSSProperties = {
     position: "absolute",
     ...(corner.startsWith("top") ? { top: marginY } : { bottom: marginY }),

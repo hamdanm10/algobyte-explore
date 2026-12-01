@@ -33,12 +33,10 @@ Skor tambahan yang dipertimbangkan: apakah topik **dicari orang di YouTube/Googl
 | Kalau penduduk Jawa disebar rata ke semua pulau, Kalimantan jadi sepadat apa? | penduduk | kalau | 4 | 4 | 5 | 5 | 2 | 20 | komentar transmigrasi |
 | Provinsimu tumbuh paling cepat? Pertumbuhan penduduk per provinsi (BPS) | penduduk | kamu-di-mana | 5 | 3 | 5 | 5 | 2 | 20 | pola komentar "... hadir" |
 | Sekuel video lama: penduduk tiap pulau, data terbaru | penduduk | peringkat | 4 | 3 | 5 | 4 | 2 | 18 | video terlaris channel (19.290 views) |
-| Matahari terbit di Merauke vs Sabang: beda 3 zona waktu | wilayah | perbandingan-dekat | 4 | 4 | 5 | 4 | 2 | 19 | lanjutan 005 |
 | Provinsi dengan pulau terbanyak (Kemendagri/BIG) | wilayah | peringkat | 3 | 4 | 4 | 3 | 2 | 16 | usulan 2026-11-26 |
 | Kabupaten/kota termuda di provinsimu (pemekaran setelah 1999, Kemendagri) | sejarah | kamu-di-mana | 5 | 4 | 4 | 5 | 2 | 20 | pola komentar 007 "aku lahir di..." (2026-11-30) |
 | Provinsimu dulu bagian dari kerajaan apa? (peta kerajaan lama) | sejarah | kamu-di-mana | 4 | 4 | 3 | 5 | 2 | 18 | komentar 007 "sunda kecil" (2026-11-30) |
 | Seri "Provinsimu Ternyata...": provinsi terluas/terkecil disandingkan dengan negara (BIG/BPS luas wilayah) | wilayah | kamu-di-mana | 5 | 4 | 5 | 5 | 2 | 21 | usulan K2 (pola 006/007/010) |
-| Komentar "Banten mana?" (010): Banten jadi negara, setara negara apa (balas komentar dengan Short) | penduduk | perbandingan-dekat | 4 | 3 | 5 | 5 | 2 | 19 | komentar 010 |
 | Libur Nataru: provinsi tujuan wisata/mudik terpadat (data Kemenhub/BPS kunjungan wisatawan) | wilayah | peringkat | 4 | 3 | 3 | 4 | 5 | 19 | momen Desember |
 | Curah hujan/banjir per provinsi musim hujan (BMKG/BNPB) | wilayah | kamu-di-mana | 5 | 3 | 4 | 4 | 5 | 21 | momen Desember |
 | Luas laut vs darat Indonesia dibanding negara lain | indonesia-vs-dunia | perbandingan-dekat | 3 | 4 | 4 | 3 | 2 | 16 | eksplorasi |
