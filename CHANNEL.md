@@ -37,7 +37,7 @@ Biaya kuota kecil (sekitar 4 dari 10.000 unit per hari). Analytics privat (reten
 ## Aturan aset dan lisensi
 - Semua aset gratis dan boleh komersial. Peta digambar sendiri sebagai SVG dari Natural Earth (public domain), bukan tile Mapbox/Google (sengaja menyimpang dari skill `remotion-maps`).
 - ElevenLabs (SFX, musik): plan **Starter berbayar** per 2026-11-25 (lisensi komersial; atribusi tidak wajib). Content ID/monetisasi YouTube untuk musik AI tidak dijamin dokumentasi: lihat `skills/audio/music/SKILL.md`.
-- Voice: Shorts mengikuti `skills/workflow/recipe-short/SKILL.md` (sekarang ElevenLabs `eleven_v4`, lisensi komersial plan Starter). Video panjang: Gemini TTS lewat Google AI Studio (gratis, dibuat user); Google tidak mengklaim kepemilikan hasil dan tidak melarang pemakaian komersial, naskah jangan memuat data pribadi (detail `skills/audio/voiceover/SKILL.md` bagian 9). Font: Google Fonts (OFL).
+- Voice: Shorts mengikuti `skills/workflow/recipe-short/SKILL.md` (ElevenLabs, lisensi komersial plan Starter). Video panjang: Gemini TTS lewat Google AI Studio (gratis, dibuat user); Google tidak mengklaim kepemilikan hasil dan tidak melarang pemakaian komersial, naskah jangan memuat data pribadi (detail `skills/audio/voiceover/SKILL.md` bagian 9). Font: Google Fonts (OFL).
 
 ## Brand
 - **Setiap video wajib berwatermark**: `<Watermark />` (`src/shared/components/Watermark.tsx`, opacity 0,4, kiri atas) sebagai layer paling atas. Aset di `public/brand/watermark.png`; logo/banner lain ada di `D:\Hamdan\Contents\algobyte-explore\assets\images\`. Detail: `skills/animation/video-build/SKILL.md`. **Thumbnail tanpa watermark** (keputusan user).

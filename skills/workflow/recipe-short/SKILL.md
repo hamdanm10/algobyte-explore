@@ -6,6 +6,8 @@ description: >-
 
 # Resep aktif SHORTS (titik awal setiap Short baru)
 
+**Satu-satunya tempat angka Shorts** (tempo, kata, durasi, jeda, volume, SFX, ritme adegan, model voice). File lain hanya merujuk ke sini. Setelah mengubah angka, jalankan `node scripts/check-rules.mjs`.
+
 Dibaca oleh `/create-short-video` SEBELUM merancang video; diperbarui oleh `/analyze-video` dan oleh masukan user.
 **Khusus Shorts (9:16).** Video panjang memakai `skills/workflow/recipe-long/SKILL.md`; resep di file ini tidak berlaku untuk video panjang.
 Produksi: **batch 2 video per hari**, tayang **18.45 dan 19.45 WIB**. Setiap video = resep ini + perubahan yang sedang diuji oleh **kelompok eksperimen** (bagian 4).

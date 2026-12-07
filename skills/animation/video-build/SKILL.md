@@ -22,7 +22,7 @@ import { buildTimeline } from "../../shared/lib/timeline";
 const ORDER = ["hook", "r1", "r2", "outro"] as const;           // sama dengan id di voice-script.json
 export const T = buildTimeline(voice, ORDER);                    // T.segStart / T.segLen / T.total / T.fps / T.voiceLead
 ```
-Default `buildTimeline` = resep aktif (jeda 0,05 dtk, lead 1 frame). Bila video memakai nilai lain, tulis `"timeline": { "gapSeconds": ..., "voiceLead": ... }` di `voice-script.json` dan teruskan ke `buildTimeline` (import JSON-nya), supaya `.srt` tetap sinkron.
+Default `buildTimeline` = resep aktif. Bila video memakai nilai lain, tulis `"timeline": { "gapSeconds": ..., "voiceLead": ... }` di `voice-script.json` dan teruskan ke `buildTimeline` (import JSON-nya), supaya `.srt` tetap sinkron.
 Impor wav langsung (`import hookWav from "./voice/hook.wav"`, tipe di `src/assets.d.ts`). Durasi `<Composition durationInFrames={T.total}>`.
 Titik "angka disebut" / "fakta disebut" diambil dari `voice.json` (`pauses`: `[mulai, selesai]` detik, hasil silencedetect); ukur ulang bila voice dibuat ulang (`gen-voice.mjs <folder> --measure-only`).
 
@@ -32,7 +32,7 @@ Titik "angka disebut" / "fakta disebut" diambil dari `voice.json` (`pauses`: `[m
 3. Voice: `<Sequence from={T.segStart[id] + T.voiceLead} layout="none"><Audio src={wav} /></Sequence>` (`Audio` dari `@remotion/media`).
 4. Caption: `<Captions captions={captions[id]} startFrame={T.voiceLead} .../>` DI DALAM Sequence segmen yang sama. Kotak caption harus tidak menimpa teks lain (atur `style.top/left`, `fontSize`).
 5. SFX: `<Sfx id="whoosh-camera" from={frame} />` (id dari `sfx-index.json`; volume dari katalog).
-6. Musik: `<Music id="calm-explainer-01" volume={0.2} />` (Shorts: volume 0,20 sesuai resep [user]; volume katalog 0,10 terlalu pelan di HP; fade in/out otomatis; loop). Video panjang: lihat `skills/workflow/recipe-long/SKILL.md`.
+6. Musik: `<Music id={...} volume={...} />` dengan trek dan volume dari resep (baris Musik di `recipe-short` / `recipe-long`; jangan pakai volume katalog; fade in/out otomatis; loop).
 7. **Watermark (wajib, elemen TERAKHIR = paling atas):** `<Watermark />` (opacity 0,4, kiri atas x 44 y 130, lebar 300, fade in 0,6 dtk). Area kiri atas (x di bawah 400, y 120-200) dicadangkan: letakkan judul di bawah y 210 atau geser ke kanan. Latar terang: `tone="dark"` (logo dibalik jadi hitam). Aset: `public/brand/watermark.png` (684x103, putih transparan; asli di `D:\Hamdan\Contents\algobyte-explore\assets\images\`, di sana juga ada `logo.png` dan `banner.png`).
    Thumbnail tidak memakai watermark kecuali diminta.
 
@@ -111,7 +111,7 @@ Kertas `#efe3c8` + vignette radial, laut bergaris tipis, arsiran 45 derajat di a
 - `src/shared/lib/camera.ts`: `cameraAt(frame, stops)` (x,y linear, s logaritmik, ease inOut), `camTransform(cam, layarX, layarY)`, `fitBox(box, W, H, pad)`, `unionBox`. Dipakai ulang, jangan menulis interpolasi kamera sendiri (untuk putar/miring pakai `camera3d.ts`).
 - `src/shared/lib/cue.ts`: `cueFrame(captions, seg, "frasa")` = frame saat frasa diucapkan (dari `captions.json`; angka ditulis seperti caption, mis. "61juta" untuk "6,1 juta"). Di `data.ts`: `cue = (seg, frasa) => T.segStart[seg] + cueFrame(...)`. Frasa yang tidak ketemu melempar error.
 - Thumbnail dari komponen peta video: ekspor komponennya dan bungkus `<Sequence from={-frame} layout="none">`.
-- `scripts/tighten-voice.mjs`: merapatkan voice ElevenLabs ke 2,85 kata/dtk tanpa kredit (default sejak 016; 2,4 di 010-015; dulu 2,65: 008 atempo 1,14, 009 1,21, 010 sempat 1,25 dan terdengar terlalu cepat).
+- `scripts/tighten-voice.mjs`: merapatkan voice ElevenLabs ke tempo resep tanpa kredit (riwayat tempo ada di resep Shorts bagian 6).
 
 ## Gaya akta kelahiran + lilin umur (video 008, peta Indonesia 2D, tata letak gaya referensi 007)
 Mint pucat `#e6f2ec` + konfeti tipis, ungu tua `#5b2a86`/`#2e1a47`, kuning lilin `#f4b400`; Young Serif + Outfit. Jendela peta 1000x600 di y 400, panel kartu y 1040-1340, caption y 1395.
@@ -126,7 +126,7 @@ Peta Indonesia TANPA bingkai mengisi layar (laut bergaris diagonal), titik fokus
 - Isi slip berganti per segmen (angka berputar, batang 3 bulan terisi 2,36, daftar 5 terendah + lencana JAWA, catatan UMP vs UMK).
 
 ## Gerak kamera per adegan (Shorts, [user] 2026-12-07)
-Pergantian adegan tiap 4-5 dtk, masing-masing dengan gerak kamera sendiri; satu segmen voice boleh berisi beberapa adegan (waktu pindah dari `cueFrame`, [user] 2026-12-07). Pakai `src/shared/lib/camera3d.ts` (`camera3dAt`, `toScreen3d`: x, y, skala, putaran, kemiringan).
+Adegan berganti menurut ritme di resep Shorts (baris Gerak kamera), masing-masing dengan gerak kamera sendiri; satu segmen voice boleh berisi beberapa adegan (waktu pindah dari `cueFrame`, [user] 2026-12-07). Pakai `src/shared/lib/camera3d.ts` (`camera3dAt`, `toScreen3d`: x, y, skala, putaran, kemiringan).
 - Dua stop per adegan: tiba (sekitar 18 frame setelah adegan mulai, ease) lalu gerak lanjutan sampai akhir adegan (`linear: true`), sehingga kamera tidak pernah diam.
 - Contoh yang disetujui: menukik lalu geser ke kanan menyusuri Jawa; putar 43 derajat agar Sumatera berdiri tegak lalu meluncur; masuk sambil berputar (Sulawesi); mundur memperlihatkan luas (Kalimantan); miring 46 derajat sambil terbang ke timur (Bali-Nusa Tenggara); dari dekat lalu melebar (Papua); seluruh Indonesia di penutup. Ini contoh, variasikan antar video.
 - Lapisan peta dibuat jauh lebih besar dari layar (2600x4600) agar tepi tidak terlihat saat miring/berputar. Label dan ikon digambar di ruang layar dengan `toScreen3d`.
@@ -135,7 +135,7 @@ Pergantian adegan tiap 4-5 dtk, masing-masing dengan gerak kamera sendiri; satu 
 
 ## Video panjang (16:9, `/create-long-video`)
 - **Nama:** folder `src/videos/long-NNN-slug/` dan `out/long-NNN-slug/`; komposisi `long-NNN-slug` (1920x1080, 30 fps) dan `long-NNN-thumbnail` (1280x720, durasi 1 frame cukup). Awalan `long-` wajib: `package-video.mjs` memakai awalan ini untuk mengemas ke `videos\long\`.
-- **Voice:** file dari AI Studio di `voice-raw/<id>.wav` (milik user, jangan diubah) diproses `scripts/import-voice.mjs` menjadi `voice/<id>.wav` + `voice.json` (format sama dengan `gen-voice.mjs`). `voice-script.json` memuat `"format": "long"` dan `"timeline": { "gapSeconds": 0.6, "voiceLead": 1 }`; teruskan nilai yang sama ke `buildTimeline` agar `.srt` dan chapters sinkron.
+- **Voice:** file dari AI Studio di `voice-raw/<id>.wav` (milik user, jangan diubah) diproses `scripts/import-voice.mjs` menjadi `voice/<id>.wav` + `voice.json` (format sama dengan `gen-voice.mjs`). `voice-script.json` memuat `"format": "long"` dan `"timeline"` (jeda antar bab dari resep, `voiceLead` 1); teruskan nilai yang sama ke `buildTimeline` agar `.srt` dan chapters sinkron.
 - **Struktur:** satu komponen per bab (`Hook.tsx`, `B1.tsx`, ...), masing-masing di `<Sequence name="b1" from={T.segStart.b1} durationInFrames={T.segLen.b1}>`, sehingga tiap bab bisa dicek terpisah dengan `remotion still --frame=<T.segStart.b1 + n>`. Transisi bab: kartu judul bab 1-1,5 dtk di dalam jeda antar segmen (judul bab = judul chapter di deskripsi).
 - **Waktu reveal:** dari `pauses` di `voice.json` (jeda kalimat Gemini cukup jelas) atau dari kata di `captions.json` (Whisper) untuk angka tertentu.
 - **Tata letak 16:9:** area aman judul/teks di tengah 1700x900; jangan taruh teks penting di 120 px bawah (bilah progres pemutar). Watermark: `<Watermark width={260} marginX={48} marginY={40} />` (kiri atas), cadangkan x di bawah 340, y di bawah 100. **Caption wajib tampil** [user 2026-11-27]: `<PhraseCaptions>` (`src/shared/components/PhraseCaptions.tsx`; BUKAN `<Captions>` gaya Shorts yang memotong di tengah kalimat) di dalam Sequence tiap segmen dengan `pauses={voice[id].pauses}` (frasa dipotong di jeda asli audio, maks 7 kata, potongan 1 kata digabung), `startFrame={T.voiceLead}`, `fontSize` 46, `maxWidth` 1400, `style={{ position: "absolute", left: 260, top: 888 }}` (bawah kotak sekitar y 950, di atas 120 px bilah progres). Area y sekitar 880-960 dicadangkan untuk caption: angka, batang, garis waktu, legenda ditaruh di atas y 860; keterangan sumber kecil di kanan atas (top 70).
