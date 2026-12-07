@@ -1,3 +1,9 @@
+---
+name: voiceover
+description: >-
+  Voice narasi: tempo, Gemini TTS / Google AI Studio, praktik terbaik dan lisensi. Baca sebelum membuat atau mengubah voice.
+---
+
 # Google AI Studio (Gemini TTS): praktik terbaik voice
 
 Dibaca dari dokumentasi resmi pada 2026-11-25. Pakai ini sebelum membuat/mengubah voice.

@@ -1,6 +1,6 @@
 // Usage: node scripts/yt-report.mjs [mode] [--format=short|long] [--json]
 // Membaca data/youtube.db + docs/production-log.jsonl dan mencetak RINGKASAN berukuran kecil (hemat token: data mentah
-// tidak pernah dicetak). Tanpa jaringan; jalankan scripts/yt-sync.mjs dulu agar datanya baru. Definisi: docs/DATA.md.
+// tidak pernah dicetak). Tanpa jaringan; jalankan scripts/yt-sync.mjs dulu agar datanya baru. Definisi: skills/analyze/data/SKILL.md.
 // Mode:
 //   (kosong)            status untuk tahap 0: kesegaran data, subscriber, analisis jatuh tempo, lonjakan video muda
 //   --due               video yang jatuh tempo dianalisis + metrik jendelanya + ciri konten (untuk /analyze-video)

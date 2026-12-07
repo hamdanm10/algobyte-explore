@@ -21,7 +21,7 @@ Pola: data Indonesia yang relatable divisualkan di peta. Deskripsi video lama mi
 Kira-kira 500 subscriber + 3 upload publik dalam 90 hari + 3 juta views Shorts atau 3.000 jam tonton dalam 90 hari untuk tahap awal. Konsistensi upload adalah masalah terbesar saat ini.
 
 ## Cara mengambil data channel lagi
-**Cara utama (tanpa Python):** `node --env-file=.env scripts/yt-sync.mjs` (sinkron publik + Analytics privat ke `data/youtube.db`), lalu `node scripts/yt-report.mjs` (status, `--table`, `--video=<no>`, `--comments`). Detail: `docs/DATA.md`. Dipakai otomatis di tahap 0 kedua command dan oleh `/analyze-video`.
+**Cara utama (tanpa Python):** `node --env-file=.env scripts/yt-sync.mjs` (sinkron publik + Analytics privat ke `data/youtube.db`), lalu `node scripts/yt-report.mjs` (status, `--table`, `--video=<no>`, `--comments`). Detail: `skills/analyze/data/SKILL.md`. Dipakai otomatis di tahap 0 kedua command dan oleh `/analyze-video`.
 Cara lama lewat skrip Python skill `youtube` (butuh venv, hanya bila perlu fitur skill yang tidak ada di skrip di atas):
 Butuh `YOUTUBE_API_KEY` di `.env` (sudah ada) dan paket Python `google-api-python-client` di venv:
 ```

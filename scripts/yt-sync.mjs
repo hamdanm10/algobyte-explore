@@ -1,5 +1,5 @@
 // Usage: node --env-file=.env scripts/yt-sync.mjs [--public-only] [--backup] [--quiet]
-// Sinkronisasi INKREMENTAL semua data YouTube channel ke data/youtube.db (skema: docs/DATA.md). Aman dijalankan kapan saja
+// Sinkronisasi INKREMENTAL semua data YouTube channel ke data/youtube.db (skema: skills/analyze/data/SKILL.md). Aman dijalankan kapan saja
 // dan berkali-kali; dipanggil di tahap 0 /create-short-video dan /create-long-video, serta /analyze-video.
 //  1. Publik (YOUTUBE_API_KEY): statistik channel, semua video (judul, tayang, durasi), snapshot views/like/komentar
 //     (hanya disimpan bila berubah), komentar baru (hanya video yang jumlah komentarnya berubah; tanpa nama/ID penulis).

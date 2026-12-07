@@ -8,7 +8,7 @@ Data mentah: `docs/production-log.jsonl` (baris dengan `"format": "long"`). Ceri
 Label asal: **[user]** = keputusan user (hanya diubah bila user minta) · **[terbukti N]** = didukung data N video · **[hipotesis]** = sementara.
 
 ## 1. Identitas tetap (sama dengan Shorts, tidak diuji)
-- Watermark `<Watermark />` kiri atas, opacity 0,4, layer paling atas **[user]**; posisi 16:9 di `docs/VIDEO-BUILD.md` bagian "Video panjang". Thumbnail tanpa watermark **[user]**.
+- Watermark `<Watermark />` kiri atas, opacity 0,4, layer paling atas **[user]**; posisi 16:9 di `skills/animation/video-build/SKILL.md` bagian "Video panjang". Thumbnail tanpa watermark **[user]**.
 - Bahasa Indonesia, nada narator penasaran dan santai, angka resmi diverifikasi, **sumber data tampil di akhir** **[user]**.
 - Selalu **map animation** sebagai visual utama; boleh dicampur grafik, garis waktu, foto/arsip berlisensi bebas **[user]**.
 - 1920x1080, 30 fps.
@@ -37,7 +37,7 @@ Label asal: **[user]** = keputusan user (hanya diubah bila user minta) · **[ter
 ## 3. Gaya visual
 - Kulit visual (palet + pasangan font + elemen khas) wajib beda dari **5 video panjang terakhir** dan dari Short yang tayang di minggu yang sama.
 - Variasi DI DALAM video: tiap bab boleh ganti jenis visual (peta 2D, globe, peta titik, grafik, garis waktu) agar 10 menit tidak monoton; palet dan font tetap satu.
-- Teknik yang bisa dipakai ulang ada di `docs/VIDEO-BUILD.md`.
+- Teknik yang bisa dipakai ulang ada di `skills/animation/video-build/SKILL.md`.
 
 ## 4. Antrian eksperimen
 Satu video per minggu, jadi satu kelompok = **1 variabel untuk 3-4 video panjang (3-4 minggu)**, dibandingkan dengan kelompok sebelumnya.
@@ -49,7 +49,7 @@ Satu video per minggu, jadi satu kelompok = **1 variabel untuk 3-4 video panjang
 Ide berikutnya: durasi 8-10 vs 10-14 menit (setelah LK1, dengan syarat di tabel bagian 2); hook dengan cuplikan hasil akhir vs pertanyaan saja; satu voice AI Studio vs voice lain.
 
 ## 5. Aturan keputusan (dijalankan oleh `/analyze-video`)
-**Metrik utama video panjang [2026-11-28]: jam tonton d7 (awal) dan d28 (utama) sebagai `idx`** terhadap median video panjang sebelumnya (`docs/DATA.md` bagian 3; `idx` baru terisi setelah 5 video panjang), pengaman: subscriber per 1.000 views. Diagnosis: **klik** = CTR impresi thumbnail (hanya dari YouTube Studio, ditempel user bila diminta, disimpan dengan `scripts/yt-manual.mjs`) dan **isi** = rata-rata durasi ditonton + % ditonton + `retention30s` + `dropSec`; sumber trafik (pencarian vs disarankan vs Shorts), istilah pencarian, komentar. Data: `node scripts/yt-report.mjs --due --format=long` dan `--video=L00N`.
+**Metrik utama video panjang [2026-11-28]: jam tonton d7 (awal) dan d28 (utama) sebagai `idx`** terhadap median video panjang sebelumnya (`skills/analyze/data/SKILL.md` bagian 3; `idx` baru terisi setelah 5 video panjang), pengaman: subscriber per 1.000 views. Diagnosis: **klik** = CTR impresi thumbnail (hanya dari YouTube Studio, ditempel user bila diminta, disimpan dengan `scripts/yt-manual.mjs`) dan **isi** = rata-rata durasi ditonton + % ditonton + `retention30s` + `dropSec`; sumber trafik (pencarian vs disarankan vs Shorts), istilah pencarian, komentar. Data: `node scripts/yt-report.mjs --due --format=long` dan `--video=L00N`.
 - Dinilai di **d7** (hari ke-7) dan **d28**, bukan d3: video panjang tumbuh lebih lambat dari Shorts.
 - Kurang dari 3 video panjang berdata: semua tetap [hipotesis]. Bandingkan median kelompok; selisih kecil tetap [hipotesis].
 - Jangan bandingkan angka video panjang dengan Shorts (views, % ditonton) secara langsung; yang boleh dibandingkan lintas format hanya subscriber per 1.000 views.

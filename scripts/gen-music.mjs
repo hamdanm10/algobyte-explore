@@ -5,7 +5,7 @@
 //   public/music/music-detail.json : lengkap (file, prompt, volume, catatan, sumber, tanggal)
 // Biaya teramati 750 kredit per menit (plan Starter; halaman harga menyebut sekitar 900) dari pool kredit yang sama dengan SFX. Dicatat otomatis ke docs/usage/elevenlabs.jsonl.
 // Id yang file-nya sudah ada DILEWATI (tidak membuang kredit); pakai --only=<id> untuk membuat ulang.
-// Lihat docs/ELEVENLABS-MUSIC.md (lisensi, prompt, parameter).
+// Lihat skills/audio/music/SKILL.md (lisensi, prompt, parameter).
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { trackEleven } from "./lib/usage.mjs";

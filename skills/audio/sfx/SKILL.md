@@ -1,3 +1,9 @@
+---
+name: sfx
+description: >-
+  Efek suara dengan ElevenLabs Sound Effects dan katalog public/sfx. Baca sebelum menambah atau mengubah SFX.
+---
+
 # ElevenLabs Sound Effects: praktik terbaik
 
 Dibaca dari dokumentasi resmi pada 2026-11-25. Pakai ini sebelum menambah/mengubah SFX.

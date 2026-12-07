@@ -1,3 +1,9 @@
+---
+name: music
+description: >-
+  Musik latar dengan Eleven Music, katalog public/music, lisensi dan pelacakan kredit. Baca sebelum menambah atau membuat musik.
+---
+
 # ElevenLabs Eleven Music + pelacakan kredit
 
 Dibaca dari dokumentasi resmi 2026-11-25. Skrip: `scripts/gen-music.mjs`. Katalog: `public/music/music-index.json` (ringkas) + `music-detail.json` (lengkap). Komponen: `src/shared/components/Music.tsx`.

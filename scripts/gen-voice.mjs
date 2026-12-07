@@ -9,7 +9,7 @@
 // Menulis <folder-video>/voice/<id>.wav dan <folder-video>/voice.json:
 //   { "<id>": { "dur": detik, "pauses": [[mulai, selesai], ...] } }  (jeda dipakai untuk sinkron animasi)
 // Key dibaca dari env GEMINI_API_KEY, tidak pernah dicetak.
-// Lihat docs/GEMINI-TTS-VOICE.md untuk catatan praktik terbaik.
+// Lihat skills/audio/voiceover/SKILL.md untuk catatan praktik terbaik.
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";

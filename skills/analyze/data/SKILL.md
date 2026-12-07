@@ -1,3 +1,9 @@
+---
+name: data
+description: >-
+  Data video YouTube: penyimpanan, sinkron, metrik utama, baseline, lonjakan, ciri konten. Baca sebelum sinkron atau analisis.
+---
+
 # Data video YouTube: penyimpanan, metrik, dan ciri konten
 
 Tujuan: semua keputusan konten (resep, topik, gaya) diambil dari data yang **tidak hilang**, sebanding antar video, dan tetap hemat token walaupun videonya ribuan. Prinsip: **data mentah tidak pernah masuk ke konteks Claude**. Skrip yang menghitung, Claude hanya membaca ringkasannya.
@@ -7,7 +13,7 @@ Tujuan: semua keputusan konten (resep, topik, gaya) diambil dari data yang **tid
 |---|---|---|---|
 | Keputusan produksi | `docs/production-log.jsonl` | pengaturan yang dikendalikan per video: format, kelompok, pilar/angle, `features`, voice, visual, audio, `analyzed` | ya (tidak bisa diambil ulang dari mana pun) |
 | Data mentah | `data/youtube.db` (SQLite bawaan Node 24) | metrik harian, sumber trafik, retensi, istilah pencarian, snapshot publik, komentar, metrik tempelan user | **tidak** (`.gitignore`); cadangan `D:\Hamdan\Contents\algobyte-explore\data\youtube.db` lewat `yt-sync.mjs --backup` |
-| Kesimpulan | `docs/RECIPE*.md`, `docs/TOPICS.md`, `docs/PERFORMANCE.md` | keputusan dan hipotesis | ya |
+| Kesimpulan | `docs/RECIPE*.md`, `topics/TOPICS.md`, `docs/PERFORMANCE.md` | keputusan dan hipotesis | ya |
 
 Metrik **tidak lagi ditulis ke log**. Log hanya mencatat kapan sebuah jendela sudah dianalisis: `analyzed: {d3, d28}` (Shorts) atau `{d7, d28}` (video panjang), berisi tanggal analisis atau `null`.
 Sebagian besar isi database bisa diambil ulang dari API bila hilang (Analytics menyimpan riwayat harian). Yang **tidak bisa**: snapshot publik lama, komentar yang sudah dihapus penulisnya, dan angka tempelan user (`manual_metrics`). Karena itu cadangan tetap wajib.
@@ -47,7 +53,7 @@ Semua mode punya `--json` bila perlu diolah lebih lanjut. Jangan membaca `data/y
 Reaksi terhadap lonjakan (tidak menunggu d3, karena hanya memanfaatkan momentum):
 1. Buka `yt-report.mjs --video=<no>` untuk melihat sumbernya (feed Shorts, pencarian, istilah pencarian, komentar).
 2. Batch berikutnya: topik/angle video itu dijadikan **eksploitasi** (sekuel, sudut lain, tempat/data lain).
-3. Tambahkan ke kandidat video panjang (`docs/TOPICS.md` bagian 7).
+3. Tambahkan ke kandidat video panjang (`topics/TOPICS.md` bagian 7).
 4. **Resep tidak diubah** karena satu lonjakan. Pengaruhnya ke gaya, hook, dan tata letak tetap diputuskan lewat median kelompok di d3/d28.
 
 ## 5. Ciri konten (`features` di log)

@@ -1,5 +1,5 @@
 // Database lokal data YouTube (SQLite bawaan Node, tanpa dependensi). File: data/youtube.db (tidak di-commit;
-// cadangan ke D: lewat `yt-sync.mjs --backup`). Skema dan arti kolom: docs/DATA.md.
+// cadangan ke D: lewat `yt-sync.mjs --backup`). Skema dan arti kolom: skills/analyze/data/SKILL.md.
 import fs from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
@@ -61,7 +61,7 @@ export const wibDate = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia
 export const addDays = (ymd, n) => new Date(Date.parse(`${ymd}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 export const daysBetween = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 864e5);
 
-// Jendela metrik: dN = hari 0..N-1 sejak tanggal tayang (waktu Pacific). Lihat docs/DATA.md.
+// Jendela metrik: dN = hari 0..N-1 sejak tanggal tayang (waktu Pacific). Lihat skills/analyze/data/SKILL.md.
 export const WINDOWS = { d1: 1, d3: 3, d7: 7, d28: 28, d90: 90, d365: 365 };
 
 export function readLog(path = LOG_PATH) {

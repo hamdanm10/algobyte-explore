@@ -1,5 +1,5 @@
 // Usage: node scripts/tighten-voice.mjs <folder-video> [--target=2.4] [--max-pause=0.25] [--min=1.0] [--max=1.25]
-// Merapatkan voice TANPA kredit (docs/GEMINI-TTS-VOICE.md bagian 0, resep Shorts "jeda dalam segmen maks 0,25 dtk"):
+// Merapatkan voice TANPA kredit (skills/audio/voiceover/SKILL.md bagian 0, resep Shorts "jeda dalam segmen maks 0,25 dtk"):
 //   1. hening di dalam segmen yang lebih panjang dari --max-pause dipotong menjadi --max-pause (silenceremove, -40 dB);
 //   2. satu faktor atempo untuk SEMUA segmen agar rata-rata tempo = --target kata/dtk (dibatasi --min..--max).
 // File asli disalin sekali ke <folder>/voice-orig/ (dijalankan ulang selalu mulai dari file asli).

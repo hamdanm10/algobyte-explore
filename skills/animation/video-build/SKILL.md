@@ -1,3 +1,9 @@
+---
+name: video-build
+description: >-
+  Pola membangun komposisi video (peta, tata letak, watermark, video panjang, mengambil data resmi). Baca saat tahap visual.
+---
+
 # Pola membangun komposisi video
 
 Dibaca saat tahap Visual di `/create-short-video` dan `/create-long-video`. Folder video dihapus setelah dikemas ke D:, jadi pola reusable ada di sini dan di `src/shared/`.
