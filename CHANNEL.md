@@ -1,7 +1,7 @@
 # Konteks channel (dibaca saat pakai skill `youtube` atau merencanakan video)
 
 Skill `youtube` mewajibkan tiga input; jawabannya sudah ada di sini, jangan tanya ulang ke user:
-- **Niche:** map animation / edukasi visual berbasis data Indonesia (geografi, penduduk, ekonomi, sejarah), format Shorts, bahasa Indonesia.
+- **Niche:** map animation / edukasi visual berbasis data Indonesia (geografi, penduduk, ekonomi, sejarah), format Shorts + video panjang, bahasa Indonesia.
 - **Tier ukuran:** New (di bawah 1K subscriber). 99 subscriber per 2026-11-25.
 - **Tujuan utama:** Growth (monetisasi masih jauh).
 - **Channel:** https://www.youtube.com/@algobyte.explore (ID: UCiM2lNuiMKrpqH4o4lKsGkg), dibuat 2025-09-27, negara ID.
@@ -31,7 +31,7 @@ bash -c 'set -a; source .env; set +a; cd ~/.claude/skills/youtube && /tmp/yt-ven
 Biaya kuota kecil (sekitar 4 dari 10.000 unit per hari). Analytics privat (retensi, sumber trafik, engaged views, istilah pencarian) sudah otomatis lewat OAuth read-only (`scripts/yt-oauth.mjs`). Yang tetap manual dari YouTube Studio: Viewed vs Swiped Away dan CTR impresi thumbnail (`scripts/yt-manual.mjs`).
 
 ## Tujuan dan kekhawatiran
-- Shorts 1080x1920, 30 fps, di bawah 60 detik; video panjang 1920x1080, 30 fps, 6-10 menit; narasi Indonesia. Channel kecil (99 subscriber per 2026-11-25), tujuan **pertumbuhan**.
+- Shorts 1080x1920, 30 fps, di bawah 60 detik; video panjang 1920x1080, 30 fps, durasi sesuai `skills/workflow/recipe-long/SKILL.md`; narasi Indonesia. Channel kecil (99 subscriber per 2026-11-25), tujuan **pertumbuhan**.
 - User khawatir monetisasi ditolak karena dianggap *inauthentic/template massal* (makin penting dengan 2 Short/hari + video panjang mingguan): kulit visual divariasikan tiap video, identitas channel konsisten (nada, struktur hook, sumber data di akhir), nilai tambah di angle cerita. Boleh campur peta + grafik lain.
 
 ## Aturan aset dan lisensi

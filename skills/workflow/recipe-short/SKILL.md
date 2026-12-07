@@ -10,7 +10,7 @@ Dibaca oleh `/create-short-video` SEBELUM merancang video; diperbarui oleh `/ana
 **Khusus Shorts (9:16).** Video panjang memakai `skills/workflow/recipe-long/SKILL.md`; resep di file ini tidak berlaku untuk video panjang.
 Produksi: **batch 2 video per hari**, tayang **18.45 dan 19.45 WIB**. Setiap video = resep ini + perubahan yang sedang diuji oleh **kelompok eksperimen** (bagian 4).
 Topik dan tema: `topics/TOPICS.md`.
-Data mentah per video: `records/production-log.jsonl` (satu baris JSON per video, pengaturan + metrik; Shorts = `"format": "short"`). Cerita/diagnosis: `records/PERFORMANCE.md`.
+Data mentah per video: `records/production-log.jsonl` (satu baris JSON per video, pengaturan + ciri konten; Shorts = `"format": "short"`; metrik di `data/youtube.db`, dibaca lewat `scripts/yt-report.mjs`). Cerita/diagnosis: `records/PERFORMANCE.md`.
 
 Label asal tiap pengaturan:
 - **[user]** = keputusan/preferensi user, langsung berlaku tanpa menunggu data. Hanya diubah bila user minta.
@@ -26,15 +26,15 @@ Label asal tiap pengaturan:
 ## 2. Pengaturan yang dioptimalkan oleh data
 | Dimensi | Nilai aktif | Asal | Diganti terakhir |
 |---|---|---|---|
-| Tempo voice | **2,4 kata/dtk** setelah dirapatkan (`tighten-voice.mjs` default), jeda antar segmen 0,12 dtk, jeda dalam segmen maks 0,25 dtk. Hindari atempo di atas sekitar 1,2 (suara terdengar terjepit) | **[user]** "jangan banyak jeda" (005); 2026-11-29: 2,65 "terlalu cepat" | 010 |
-| Voice | ElevenLabs `eleven_v4`, voice W8aRyPTvOnlcvcu0uYX3, `speed` 1,15, lalu `atempo` 1,1 + potong jeda (gratis) | [hipotesis] (004, 005) | 005 |
-| Durasi | 33-37 dtk, 80-85 kata, 5 segmen | [hipotesis] (K1: % ditonton median 90% vs K0 74%) | 006 |
+| Tempo voice | **2,55 kata/dtk** setelah dirapatkan (`tighten-voice.mjs` default), jeda antar segmen 0,05 dtk, jeda dalam segmen maks 0,15 dtk. Hindari atempo di atas sekitar 1,2 (suara terdengar terjepit) | **[user]** 2026-12-07 "terlalu banyak jeda, penonton bisa kabur"; 2026-11-29: 2,65 "terlalu cepat" | 016 |
+| Voice | ElevenLabs `eleven_v4`, voice W8aRyPTvOnlcvcu0uYX3, `speed` 1,15, lalu dirapatkan gratis dengan `tighten-voice.mjs` (potong jeda + `atempo` dihitung dari target tempo) | [hipotesis] (004, 005) | 005 |
+| Durasi | 33-37 dtk, 85-92 kata (pada 2,55 kata/dtk), 5 segmen | [hipotesis] (K1: % ditonton median 90% vs K0 74%) | 006 |
 | Hook | visual langsung + pertanyaan yang jawabannya baru muncul di tengah | [hipotesis] (005) | 005 |
 | Penutup | pertanyaan pilihan sederhana untuk komentar ("barat atau timur?") | [hipotesis] (004, 005) | 005 |
 | Format isi | perbandingan yang terasa dekat (overlay/penggaris, kontras angka) | [hipotesis] H2 | 005 |
 | Topik | data wilayah/penduduk Indonesia | [hipotesis] H1 (2 video lama) | - |
 | Tema terang/gelap | terang | [hipotesis] (002, 005) | 005 |
-| Jenis peta | bebas, tidak boleh sama dengan video sebelumnya (2D datar, 3D miring, globe) | belum diuji | - |
+| Jenis peta | bebas (2D datar, 3D miring, globe). Video eksplorasi tidak boleh sama dengan Short sebelumnya; video eksploitasi mengikuti keluarga gaya referensi, jadi boleh sama | belum diuji | - |
 | Tata letak peta | **eksperimen [user] 2026-11-30: peta layar penuh + animasi melayang di atas peta** (bukan jendela kotak/panel terpisah); diuji di 012-013, usulan variabel K2 | **[user]** eksperimen | 012 |
 | Caption | per kata, tengah bawah (y sekitar 1400), putih stroke gelap, sorot kuning | [hipotesis] (002-005) | 002 |
 | Musik | `calm-explainer-01`, **volume 0,20** (tulis `volume={0.2}` di `<Music>`; volume katalog 0,10 terlalu pelan, hampir tidak terdengar di HP). Voice tetap harus jelas di atas musik: cek dengar di HP/speaker kecil | **[user]** 2026-11-27 | 008 |
@@ -52,6 +52,7 @@ Label asal tiap pengaturan:
 - **Pembagian per batch [user 2026-11-27]**, sejalan dengan topik di `topics/TOPICS.md` bagian 3:
   - **Video eksploitasi** mengikuti data: memakai **keluarga gaya + tata letak dari gaya referensi** terbaik (tabel di bawah). Selama tabel masih kosong, ambil dari Short dengan `idx` d3 tertinggi sejauh ini (`node scripts/yt-report.mjs --table --format=short`) dan tulis "gaya referensi sementara: NNN" di GATE 1.
   - **Video eksplorasi** bereksperimen dengan gaya: **keluarga gaya ATAU tata letak baru** yang belum pernah dipakai (tetap map animation).
+- **Selama K2 [user 2026-12-07]:** semua video memakai peta layar penuh, dan ini mengalahkan tata letak gaya referensi. Video eksploitasi hanya mengambil **keluarga gaya** dari referensi. Aturan variasi tata letak di bawah dinilai dari susunan di atas peta (judul, panel, kartu, caption).
 - **Gaya referensi:** video yang views/retensinya jauh di atas median (aturan bagian 5) masuk tabel di bawah. Video eksperimen gaya yang menang (eksplorasi) juga bisa naik jadi gaya referensi.
 - **Variasi tata letak [user 2026-11-27]:** tata letak 2 video dalam satu batch wajib berbeda, dan video eksplorasi tidak boleh memakai tata letak yang sama dengan Short mana pun dalam 10 video terakhir. Catatan tata letak di `skills/animation/video-build/SKILL.md` adalah contoh teknik, BUKAN template untuk disalin. Batasan tetap yang berlaku untuk semua tata letak: area watermark kiri atas, sekitar 15-20% bawah layar dan sisi kanan tertutup UI Shorts (jangan taruh teks penting di sana), caption tidak menimpa teks lain.
 - **Kulit visual wajib beda dari 10 Short terakhir**, termasuk video eksploitasi yang meniru gaya referensi: kombinasi palet + pasangan font + elemen khas tidak boleh sama dengan salah satu dari 10 Short terakhir (`node scripts/recent-styles.mjs`). Dalam satu batch harian, 2 video berbeda kulitnya.
@@ -67,9 +68,9 @@ Topik/pilar boleh berbeda di dalam kelompok (dicatat di log), tetapi variabel ya
 
 | Kelompok | Video | Yang diuji | Pembanding | Metrik utama | Status |
 |---|---|---|---|---|---|
-| K0 | 001-005 | campuran (variabel bercampur; tempo cepat mulai 005) | - | baseline | d3 lengkap 3 video (001, 002, 004; 2026-11-30): median engaged views 954, engagedPct 53,7%, % ditonton 72,9%, sub/1k 0,47; 005 menyusul |
+| K0 | 001-005 | campuran (variabel bercampur; tempo cepat mulai 005) | - | baseline | d3 lengkap 4 video (001, 002, 004, 005; 2026-12-07): median engaged views 1.103, engagedPct 54,2%, % ditonton 74%, sub/1k 0,46; 003 belum terlihat di API |
 | K1 | 006-013 (mulai 2026-11-27, produksi selesai 2026-11-30) | durasi pendek: target 33-37 dtk (80-85 kata, 5 segmen), hasil sejauh ini sekitar 31 dtk karena tempo cepat; vs 42-55 dtk | K0 | % rata-rata ditonton, engagedPct | produksi selesai (006-013); 012-013 juga eksperimen layar penuh [user]; dinilai 2026-12-07 (8 d3): % ditonton 90% vs 74%, engaged views 1.909 vs 1.103, engagedPct 51% vs 54%, `idx` K0 tidak ada; tetap [hipotesis] |
-| K2 | 014-021 (mulai batch berikutnya; disetujui user 2026-11-30) | **pembuka frame-0 + penutup loop**: (1) frame 0 sudah "jadi": teks besar 3-6 kata + peta sudah bergerak, TANPA fade-in; kalimat pertama = kontras/klaim ("Papua: 326 bahasa. Jawa Tengah: 2."), pengantar pindah ke detik ke-2; (2) kalimat penutup menyambung ke kalimat pembuka (loop). Tetap: durasi 33-37 dtk, tempo 2,4 [user], peta layar penuh + animasi melayang [user] | K1 (006-013) | engagedPct (target 60%+) dan earlyRetention; % ditonton (loop: target 100%+); `idx` d3 | berjalan: 014-015 (d3: engagedPct 52/47%, % ditonton 55/75%, `idx` 0,59/0,43; n=2, belum diputuskan); 016-021 belum dibuat |
+| K2 | 014-021 (mulai batch berikutnya; disetujui user 2026-11-30) | **pembuka frame-0 + penutup loop**: (1) frame 0 sudah "jadi": teks besar 3-6 kata + peta sudah bergerak, TANPA fade-in; kalimat pertama = kontras/klaim ("Papua: 326 bahasa. Jawa Tengah: 2."), pengantar pindah ke detik ke-2; (2) kalimat penutup menyambung ke kalimat pembuka (loop). Tetap: durasi 33-37 dtk, tempo 2,4 [user; 2,55 mulai 016], peta layar penuh + animasi melayang [user] | K1 (006-013) | engagedPct (target 60%+) dan earlyRetention; % ditonton (loop: target 100%+); `idx` d3 | berjalan: 014-015 (d3: engagedPct 52/47%, % ditonton 55/75%, `idx` 0,59/0,43; n=2, belum diputuskan); 016-021 belum dibuat |
 Catatan K2: dibanding K1, K2 berbeda di pembuka, penutup, DAN tata letak layar penuh (K1 kebanyakan kotak). Untuk memisahkan pengaruhnya, bandingkan juga K2 dengan 012-013 (layar penuh, pembuka lama). Penutup `kamu-di-mana` (H6) dipakai untuk topik per provinsi; tema per provinsi dikemas sebagai **seri bernama tetap** (mis. "Provinsimu Ternyata...") untuk sub per 1.000 views (H5).
 Usulan di luar produksi (dikerjakan user saat upload, disetujui 2026-11-30): pasang **"video terkait"** di tiap Short (Short sejenis dalam seri atau L001); **balas komentar dengan Short** (stiker komentar) untuk pertanyaan penonton yang bisa dijadikan video; unggah ulang paket yang sama ke **TikTok dan Instagram Reels**.
 Ide kelompok berikutnya: tema gelap vs terang; judul pertanyaan vs judul angka; slot jam (otomatis terukur dari `uploadSlot`).
@@ -86,6 +87,8 @@ Ide kelompok berikutnya: tema gelap vs terang; judul pertanyaan vs judul angka; 
 - Bandingkan di umur yang sama (d3 dengan d3, d28 dengan d28). Video dalam satu hari saling berebut penonton: bandingkan per kelompok, bukan video satu lawan satu.
 
 ## 6. Riwayat perubahan resep (terbaru di atas)
+- 2026-12-07: dua aturan yang bentrok diselaraskan [user]: selama K2 peta layar penuh mengalahkan tata letak gaya referensi; jumlah kata 80-85 menjadi 85-92 agar durasi 33-37 dtk tercapai pada 2,55 kata/dtk.
+- 2026-12-07: tempo voice Shorts naik dari 2,4 ke **2,55 kata/dtk**, jeda antar segmen 0,12 ke 0,05 dtk, jeda dalam segmen 0,25 ke 0,15 dtk [user]: terlalu banyak jeda, penonton bisa kabur. Mulai 016, di tengah K2: saat menilai K2, pisahkan 014-015 (2,4) dari 016+.
 - 2026-12-07: analisis mingguan kedua (d3 005-015). Durasi aktif jadi 33-37 dtk [hipotesis] (% ditonton +16 poin; belum [terbukti] karena K0 hanya 4 video tanpa `idx`). Gaya referensi pertama: 007 dan 005. K2 diteruskan (baru 2 video). Peta layar penuh [user] menunjukkan sinyal lebih lemah (H7), menunggu keputusan user; tidak diubah.
 - 2026-11-30: **K2 disetujui user** (views tertahan di ribuan): pembuka frame-0 tanpa fade-in + kalimat kontras di awal, penutup loop, seri "provinsimu". Dasar data: engagedPct K0/K1 sekitar 51-58% (hampir separuh penonton feed swipe di awal) sementara % ditonton K1 89-95%, jadi yang bocor adalah pembuka, bukan isi; 96% trafik dari feed Shorts.
 - 2026-11-30: **eksperimen [user] tata letak peta layar penuh + animasi melayang di atas peta** (kartu/rambu menempel ke peta, negara tetangga + graticule mengisi layar) di 012 dan 013, menggantikan jendela peta kotak. Alasan user: channel map animation umumnya memakai peta penuh layar. Belum masuk resep tetap: diusulkan jadi variabel K2 (semua video layar penuh vs K1 yang kebanyakan kotak), dinilai dengan engagedPct/earlyRetention dan `idx` d3. Teknik: `skills/animation/video-build/SKILL.md` "Peta layar penuh + kartu melayang".

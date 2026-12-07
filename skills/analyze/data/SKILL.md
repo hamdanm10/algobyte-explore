@@ -8,11 +8,12 @@ description: >-
 
 Tujuan: semua keputusan konten (resep, topik, gaya) diambil dari data yang **tidak hilang**, sebanding antar video, dan tetap hemat token walaupun videonya ribuan. Prinsip: **data mentah tidak pernah masuk ke konteks Claude**. Skrip yang menghitung, Claude hanya membaca ringkasannya.
 
-## 1. Tiga lapis penyimpanan
+## 1. Lapis penyimpanan
 | Lapis | Tempat | Isi | Git |
 |---|---|---|---|
 | Keputusan produksi | `records/production-log.jsonl` | pengaturan yang dikendalikan per video: format, kelompok, pilar/angle, `features`, voice, visual, audio, `analyzed` | ya (tidak bisa diambil ulang dari mana pun) |
 | Data mentah | `data/youtube.db` (SQLite bawaan Node 24) | metrik harian, sumber trafik, retensi, istilah pencarian, snapshot publik, komentar, metrik tempelan user | **tidak** (`.gitignore`); cadangan `D:\Hamdan\Contents\algobyte-explore\data\youtube.db` lewat `yt-sync.mjs --backup` |
+| Sumber data | `records/sources.jsonl` | sumber angka per video (nama, URL/metode, tanggal akses), ditulis otomatis oleh `package-video.mjs`; mulai video 016 | ya |
 | Kesimpulan | `skills/workflow/recipe-*/SKILL.md`, `topics/TOPICS.md`, `records/PERFORMANCE.md` | keputusan dan hipotesis | ya |
 
 Metrik **tidak lagi ditulis ke log**. Log hanya mencatat kapan sebuah jendela sudah dianalisis: `analyzed: {d3, d28}` (Shorts) atau `{d7, d28}` (video panjang), berisi tanggal analisis atau `null`.

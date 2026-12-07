@@ -6,12 +6,12 @@ Setiap video dicatat `pillar` dan `angle`-nya di `records/production-log.jsonl`,
 ## 1. Pilar konten (tema besar, semuanya map animation)
 | Pilar | Contoh | Status data |
 |---|---|---|
-| `penduduk` | jumlah, kepadatan, pertumbuhan, sebaran | terkuat sejauh ini: video lama 19.290 views (H1, 2 video) |
-| `wilayah` | luas, jarak, pulau, batas, zona waktu | 003, 005 menunggu data |
-| `indonesia-vs-dunia` | ukuran/penduduk Indonesia dibanding negara/benua lain | 005 sebagian; komentar terpopuler meminta ini |
-| `ekonomi` | UMP/UMK, harga, PDRB, kemiskinan | 1 video lama 3.361 views (H1: lebih lemah, belum pasti) |
-| `budaya-komunitas` | suku, bahasa, suporter, kuliner | 004 d3 1.505 views (rata K0); 012 bahasa daerah (2026-11-30) menunggu data |
-| `sejarah` | peta lama, kerajaan, pemekaran provinsi | 007 LONJAKAN 13x (23.811 views hari ke-2, d3 belum lengkap); sekuel 008 menunggu data |
+| `penduduk` | jumlah, kepadatan, pertumbuhan, sebaran | video lama 19.290 views; `idx` d3 006 5,07, 010 1,91, 014 0,59 (bagian 5) |
+| `wilayah` | luas, jarak, pulau, batas, zona waktu | `idx` d3 011 2,94, 013 1,38, 015 0,43; 003 belum terlihat di API |
+| `indonesia-vs-dunia` | ukuran/penduduk Indonesia dibanding negara/benua lain | `idx` d3 005 2,58 (baru 1 video); komentar terpopuler meminta ini |
+| `ekonomi` | UMP/UMK, harga, PDRB, kemiskinan | video lama 3.361 views; `idx` d3 009 0,36 (lemah, baru 1 video) |
+| `budaya-komunitas` | suku, bahasa, suporter, kuliner | 004 d3 1.505 views (rata K0); 012 praktis tidak didistribusikan, jangan dipakai menilai pilar |
+| `sejarah` | peta lama, kerajaan, pemekaran provinsi | `idx` d3 007 10,45; sekuel 008 0,57 |
 
 ## 2. Jenis angle (cara bercerita)
 `peringkat` (hitung mundur) · `perbandingan-dekat` (bandingkan dengan yang dikenal: "Jawa vs Rusia", "Sabang–Merauke di Eropa") · `kalau` (skenario: "kalau penduduk Jawa disebar rata") · `mitos-vs-data` · `klaim-vs-data` · `kamu-di-mana` (penonton menyebut daerahnya; komentar "Madura hadir", "Sumatera Utara hadir").

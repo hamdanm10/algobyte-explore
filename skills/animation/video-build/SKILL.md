@@ -7,7 +7,7 @@ description: >-
 # Pola membangun komposisi video
 
 Dibaca saat tahap Visual di `/create-short-video` dan `/create-long-video`. Folder video dihapus setelah dikemas ke D:, jadi pola reusable ada di sini dan di `src/shared/`.
-**Koordinat dan tata letak di bagian gaya per video (002, 003, 004, 005, 006, 007) adalah CONTOH teknik, bukan template:** tata letak wajib divariasikan (`skills/workflow/recipe-short/SKILL.md` bagian 3). Video 002-007 hampir semuanya memakai susunan yang sama (judul atas, peta di jendela kotak tengah, panel angka, caption): jangan diulang kecuali video eksploitasi yang sengaja mengikuti gaya referensi.
+**Koordinat dan tata letak di bagian gaya per video (002, 003, 004, 005, 006, 007) adalah CONTOH teknik, bukan template:** tata letak wajib divariasikan (`skills/workflow/recipe-short/SKILL.md` bagian 3). Video 002-007 hampir semuanya memakai susunan yang sama (judul atas, peta di jendela kotak tengah, panel angka, caption): jangan diulang kecuali video eksploitasi yang sengaja mengikuti gaya referensi (selama K2 tetap peta layar penuh, resep bagian 3).
 Bagian di bawah ditulis untuk **Shorts 1080x1920** (koordinat, area aman, watermark). Untuk video panjang 1920x1080, bagian "Video panjang" di akhir menimpa aturan tata letak Shorts; teknik peta/kamera/gaya tetap bisa dipakai.
 
 ## Struktur folder video `src/videos/NNN-slug/`
@@ -22,7 +22,7 @@ import { buildTimeline } from "../../shared/lib/timeline";
 const ORDER = ["hook", "r1", "r2", "outro"] as const;           // sama dengan id di voice-script.json
 export const T = buildTimeline(voice, ORDER);                    // T.segStart / T.segLen / T.total / T.fps / T.voiceLead
 ```
-Default `buildTimeline` = resep aktif (jeda 0,12 dtk, lead 1 frame). Bila video memakai nilai lain, tulis `"timeline": { "gapSeconds": ..., "voiceLead": ... }` di `voice-script.json` dan teruskan ke `buildTimeline` (import JSON-nya), supaya `.srt` tetap sinkron.
+Default `buildTimeline` = resep aktif (jeda 0,05 dtk, lead 1 frame). Bila video memakai nilai lain, tulis `"timeline": { "gapSeconds": ..., "voiceLead": ... }` di `voice-script.json` dan teruskan ke `buildTimeline` (import JSON-nya), supaya `.srt` tetap sinkron.
 Impor wav langsung (`import hookWav from "./voice/hook.wav"`, tipe di `src/assets.d.ts`). Durasi `<Composition durationInFrames={T.total}>`.
 Titik "angka disebut" / "fakta disebut" diambil dari `voice.json` (`pauses`: `[mulai, selesai]` detik, hasil silencedetect); ukur ulang bila voice dibuat ulang (`gen-voice.mjs <folder> --measure-only`).
 
@@ -111,7 +111,7 @@ Kertas `#efe3c8` + vignette radial, laut bergaris tipis, arsiran 45 derajat di a
 - `src/shared/lib/camera.ts`: `cameraAt(frame, stops)` (x,y linear, s logaritmik, ease inOut), `camTransform(cam, layarX, layarY)`, `fitBox(box, W, H, pad)`, `unionBox`. Dipakai ulang, jangan menulis interpolasi kamera sendiri.
 - `src/shared/lib/cue.ts`: `cueFrame(captions, seg, "frasa")` = frame saat frasa diucapkan (dari `captions.json`; angka ditulis seperti caption, mis. "61juta" untuk "6,1 juta"). Di `data.ts`: `cue = (seg, frasa) => T.segStart[seg] + cueFrame(...)`. Frasa yang tidak ketemu melempar error.
 - Thumbnail dari komponen peta video: ekspor komponennya dan bungkus `<Sequence from={-frame} layout="none">`.
-- `scripts/tighten-voice.mjs`: merapatkan voice ElevenLabs ke 2,4 kata/dtk tanpa kredit (default sejak 010; dulu 2,65: 008 atempo 1,14, 009 1,21, 010 sempat 1,25 dan terdengar terlalu cepat).
+- `scripts/tighten-voice.mjs`: merapatkan voice ElevenLabs ke 2,55 kata/dtk tanpa kredit (default sejak 016; 2,4 di 010-015; dulu 2,65: 008 atempo 1,14, 009 1,21, 010 sempat 1,25 dan terdengar terlalu cepat).
 
 ## Gaya akta kelahiran + lilin umur (video 008, peta Indonesia 2D, tata letak gaya referensi 007)
 Mint pucat `#e6f2ec` + konfeti tipis, ungu tua `#5b2a86`/`#2e1a47`, kuning lilin `#f4b400`; Young Serif + Outfit. Jendela peta 1000x600 di y 400, panel kartu y 1040-1340, caption y 1395.

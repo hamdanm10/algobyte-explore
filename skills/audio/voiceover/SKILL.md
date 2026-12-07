@@ -14,13 +14,14 @@ Sumber:
 - https://aistudio.google.com/docs/models/gemini-3.8-flash-tts
 - https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts
 
-## 0. Preferensi tempo user (2026-11-26, berlaku untuk semua video)
+## 0. Preferensi tempo user, KHUSUS SHORTS (2026-11-26)
+Video panjang mengikuti `skills/workflow/recipe-long/SKILL.md` (tempo lebih santai, jeda antar bab 0,6 dtk), bukan angka di bagian ini.
 User menilai voice video sebelumnya **terlalu banyak jeda**. Mulai video 005 tempo dibuat **agak cepat dan rapat**:
-- Target Shorts **2,4 kata/detik** setelah dirapatkan [user 2026-11-29: 2,65 terasa terlalu cepat di 010-011] (sebelumnya 2,6-3,0). Naskah 80-85 kata, sekitar 34-35 detik.
+- Target Shorts **2,55 kata/detik** setelah dirapatkan [user 2026-12-07: terlalu banyak jeda; 2026-11-29: 2,65 terasa terlalu cepat]. Naskah 85-92 kata, sekitar 33-36 detik.
 - ElevenLabs: `voiceSettings.speed` **1,15-1,2** (1,0 terlalu lambat). Gemini: `style` "speaking rapidly" (uji dulu).
-- **Jeda antar segmen dipersingkat:** `buildTimeline(voice, ORDER, { gapSeconds: 0.12, voiceLead: 1 })` (default lama 0,45 dtk + 3 frame terasa seperti jeda tiap segmen). Segmen lebih sedikit dan lebih panjang (4-6 segmen), jangan satu segmen per kalimat pendek.
+- **Jeda antar segmen dipersingkat:** `buildTimeline(voice, ORDER, { gapSeconds: 0.05, voiceLead: 1 })` (default lama 0,45 dtk + 3 frame terasa seperti jeda tiap segmen). Segmen lebih sedikit dan lebih panjang (4-6 segmen), jangan satu segmen per kalimat pendek.
 - Hindari elipsis ("...") dan koma berlebihan di naskah, karena TTS menjadikannya jeda panjang. Pakai satu titik/koma saja.
-- Merapatkan tanpa kredit: `node scripts/tighten-voice.mjs <folder> [--target=2.4]` (jeda dalam segmen dipotong ke 0,25 dtk, lalu satu faktor `atempo` untuk semua segmen; 008: 1,14, 009: 1,21 dengan target lama 2,65; target 2,4 sejak 010: 1,145 dan 1,067. atempo di atas sekitar 1,2 terdengar "terjepit"), lalu `gen-voice.mjs <folder> --measure-only`.
+- Merapatkan tanpa kredit: `node scripts/tighten-voice.mjs <folder> [--target=2.55]` (jeda dalam segmen dipotong ke 0,15 dtk, lalu satu faktor `atempo` untuk semua segmen; 008: 1,14, 009: 1,21 dengan target lama 2,65; target 2,4 sejak 010: 1,145 dan 1,067. atempo di atas sekitar 1,2 terdengar "terjepit"), lalu `gen-voice.mjs <folder> --measure-only`.
 - `voice-qa.mjs`: anggap hening di dalam segmen di atas 0,4 dtk sebagai masalah; bila ada, rapatkan naskah atau naikkan `speed`.
 
 ## 1. Model
@@ -28,7 +29,7 @@ User menilai voice video sebelumnya **terlalu banyak jeda**. Mulai video 005 tem
 |---|---|
 | `gemini-3.8-flash-tts` | Flagship: narasi studio, dialog multi-speaker, pelafalan sulit. 130+ bahasa |
 | `gemini-3.8-flash-lite-tts` | Cepat dan murah untuk produksi massal. 101 bahasa |
-| `gemini-2.5-flash-preview-tts` | Lama. **Yang kami pakai sekarang** (lihat bagian 6) |
+| `gemini-2.5-flash-preview-tts` | Lama. Dipakai 001-002 (lihat bagian 6); cadangan gratis. Voice aktif: Shorts ElevenLabs `eleven_v4`, video panjang `gemini-3.8-flash-tts` (resep) |
 Bahasa Indonesia didukung dan dideteksi otomatis (tidak perlu kode `id-ID`). API wajib `v1beta`. Input maks 8.192 token, output maks 16.384 token (sekitar 11 menit audio; audio = 25 token per detik).
 
 ## 2. Cara mengatur gaya TANPA dibacakan
@@ -68,7 +69,7 @@ WAV 24 kHz mono 16-bit (non-streaming 3.8). Model lama mengembalikan PCM mentah 
 
 ## 8. Alternatif: ElevenLabs TTS (dipakai video 003, 2026-11-25)
 Dipakai saat kuota Gemini preview habis (HTTP 429 setelah beberapa permintaan) dan karena user tidak suka timbre voice pertama.
-- `gen-voice.mjs` mendukung `"provider": "elevenlabs"` di `voice-script.json`: `model` `eleven_multilingual_v2`, `voiceId`, `voice` (nama), `voiceSettings` (`stability` 0,45, `similarity_boost` 0,8, `style` 0,3, `speed`). Key: `ELEVEN_LABS_API_KEY`. Keluaran `pcm_24000` masuk pipeline ffmpeg yang sama. Kredit dicatat ke `records/usage/elevenlabs.jsonl` (`action: tts`, sekitar 0,4 kredit per karakter di plan Starter: 655 karakter = 262 kredit).
+- `gen-voice.mjs` mendukung `"provider": "elevenlabs"` di `voice-script.json`: `model` (Shorts sekarang `eleven_v4`, lihat resep; 003 memakai `eleven_multilingual_v2`), `voiceId`, `voice` (nama), `voiceSettings` (`stability` 0,45, `similarity_boost` 0,8, `style` 0,3, `speed`). Key: `ELEVEN_LABS_API_KEY`. Keluaran `pcm_24000` masuk pipeline ffmpeg yang sama. Kredit dicatat ke `records/usage/elevenlabs.jsonl` (`action: tts`, sekitar 0,4 kredit per karakter di plan Starter: 655 karakter = 262 kredit).
 - Daftar voice akun: `GET /v2/voices?page_size=100` (header `xi-api-key`). Voice Indonesia: honeypie (perempuan muda), Putra (pria, bersemangat), Meraki (perempuan, tenang), Mahaputra (pria, formal), DK (pria, dokumenter), Uncle Mizan (pria, matang), Depa.
 - `speed` 1,0 membuat tempo lambat (honeypie 1,8 kata/dtk). 1,15 pada honeypie = 2,1 kata/dtk; Putra 1,1 = 2,5 kata/dtk. Naskah 105 kata: 50 dtk (honeypie) vs 42 dtk (Putra).
 - ElevenLabs hampir tanpa hening antar kalimat, jadi `pauses` di `voice.json` bisa kosong; ambil timing dari kata Whisper (`captions.json`). Loudness antar segmen bisa selisih 3-4 LU: ratakan dengan gain per segmen ke -16 LUFS + `alimiter=limit=0.84` (tanpa kredit).
@@ -88,7 +89,7 @@ Keputusan user 2026-11-27: voice **video panjang** dibuat user sendiri di Google
 **Langkah di AI Studio (ditulis ke `naskah-ai-studio.md` tiap video):**
 1. Buka https://aistudio.google.com, pilih fitur **Generate speech** (mode single-speaker).
 2. Pilih model dan voice yang tercatat di `skills/workflow/recipe-long/SKILL.md` (sama untuk semua bab dan semua video).
-3. Isi **style instructions** di kolom gaya (BUKAN di dalam teks naskah, kalau tidak ikut terbaca; lihat bagian 2 dan 6). Contoh: "Narrate in Indonesian like a curious, relaxed documentary storyteller, warm and clear, moderate pace."
+3. Isi **style instructions** di kolom gaya (BUKAN di dalam teks naskah, kalau tidak ikut terbaca; lihat bagian 2 dan 6). Salin persis style instruction yang dikunci di `skills/workflow/recipe-long/SKILL.md` bagian 2.
 4. Tempel teks satu segmen (satu bab) apa adanya, generate, dengarkan, lalu unduh. **Tanpa tag ekspresi** (`<laugh>` dsb.): dicoba di L001, hasilnya jelek menurut user [user 2026-11-27]. **Satu audio per bab**, jangan satu audio penuh: file penuh dari AI Studio di L001 punya header WAV salah (byterate 96000 untuk mono 24 kHz, jadi `ffmpeg -ss` meleset 2x) dan sulit dipotong.
 5. Simpan sebagai `src/videos/long-NNN-slug/voice-raw/<id>.wav` (nama = id segmen; mp3/m4a juga diterima). Ulangi per segmen.
 6. Beri tahu Claude; segmen yang salah baca cukup dibuat ulang lalu diimpor dengan `--only=<id>`.

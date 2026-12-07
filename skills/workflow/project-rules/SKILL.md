@@ -7,12 +7,12 @@ description: >-
 # Aturan kerja project
 
 Channel YouTube (Shorts + video panjang) "map animation, edukasi visual" bahasa Indonesia (@algobyte.explore), dibuat dengan Remotion. Komunikasi dengan user: **Indonesia**.
-`CLAUDE.md` hanya berisi rujukan karena dimuat tiap prompt. **Jangan taruh status, TODO, atau data per video di sini.**
+`CLAUDE.md` hanya berisi rujukan karena dimuat tiap prompt. **Jangan taruh status, TODO, atau data per video di sana.**
 
 ## Perilaku yang user minta
 - Jangan tampilkan nilai `.env`; jalankan skrip dengan `node --env-file=.env`.
 - **Jangan menjalankan Remotion Studio (localhost:3000) kecuali untuk koreksi tampilan interaktif; matikan setelah dipakai** (`pkill -f "[r]emotion studio"`). Cek tampilan dengan `npx remotion still`; render tidak butuh Studio.
-- Jangan scaffold ke subfolder. Jangan menaruh status per video di file ini.
+- Jangan scaffold ke subfolder. Jangan menaruh status per video di `CLAUDE.md`.
 - Hook memblokir `rm` dengan wildcard: jangan diakali; hapus dengan path eksplisit atau beri user perintahnya.
 - Render: `npx remotion render <id> out/<folder>/<nama>.mp4 --timeout=120000`; **cek file hasilnya ada** (jangan percaya exit code dari pipa ke `tail`). Bila puncak audio 0 dB, pasang limiter tanpa render ulang:
   `ffmpeg -i in.mp4 -c:v copy -af "alimiter=limit=0.89:attack=5:release=50:level=disabled" -c:a aac -b:a 192k tmp.mp4` lalu `mv tmp.mp4 in.mp4`.
@@ -32,12 +32,12 @@ Channel YouTube (Shorts + video panjang) "map animation, edukasi visual" bahasa 
 ## Struktur
 ```
 src/Root.tsx            daftarkan video yang sedang dikerjakan (dihapus saat video dikemas)
-src/shared/             reusable: lib/{map,color,timeline,sphere}.ts, components/{Sfx,Music,Captions,DotMap,Watermark}.tsx, data/{idn-provinces,world-countries}.json
+src/shared/             reusable: lib/ (peta, kamera, timeline, cue, dsb.), components/ (Sfx, Music, Captions, PhraseCaptions, DotMap, Watermark), data/ (GeoJSON dan data wilayah)
 src/videos/NNN-slug/    SEMENTARA selama Short dikerjakan; video panjang: src/videos/long-NNN-slug/ (dihapus setelah dikemas ke D:)
 public/sfx/ public/music/   perpustakaan bersama + katalog index/detail (dua JSON)
-scripts/                alat generik (gen-voice, import-voice, verify-voice, voice-qa, gen-captions, gen-srt, gen-sfx, gen-music, package-video, usage-report, yt-sync, yt-report, yt-manual, recent-styles, build-geo, build-world)
+scripts/                alat generik (gen-voice, import-voice, verify-voice, voice-qa, gen-captions, gen-srt, gen-sfx, gen-music, check-video, package-video, tighten-voice, yt-oauth, usage-report, yt-sync, yt-report, yt-manual, recent-styles, build-geo, build-world)
 out/NNN-slug/ out/long-NNN-slug/   hasil render sementara
-skills/<kategori>/<nama>/SKILL.md   panduan teknis (animation, audio, analyze)
+skills/<kategori>/<nama>/SKILL.md   panduan (workflow, animation, audio, analyze)
 topics/TOPICS.md        strategi dan backlog topik
 CHANNEL.md              konteks channel
 records/                performa, daftar video, log produksi, pemakaian kredit; .claude/commands/ command project; .env berisi API key
@@ -53,4 +53,4 @@ records/                performa, daftar video, log produksi, pemakaian kredit; 
 - Cara membangun komposisi: `skills/animation/video-build/SKILL.md`. Caption: `skills/animation/captions/SKILL.md`.
 - Praktik terbaik API: `skills/audio/sfx/SKILL.md`, `skills/audio/music/SKILL.md` (juga lisensi + kredit), `skills/audio/voiceover/SKILL.md` (bagian 9: AI Studio untuk video panjang + lisensinya).
 - Pemakaian kredit: `node --env-file=.env scripts/usage-report.mjs` (log di `records/usage/`).
-- Setelah selesai sesuatu: perbarui `records/VIDEOS.md` atau dokumen terkait, BUKAN file ini.
+- Setelah selesai sesuatu: perbarui `records/VIDEOS.md` atau dokumen terkait, BUKAN `CLAUDE.md`.
