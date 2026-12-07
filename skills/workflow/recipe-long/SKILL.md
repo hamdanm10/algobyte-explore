@@ -6,6 +6,8 @@ description: >-
 
 # Resep aktif VIDEO PANJANG (titik awal setiap video panjang baru)
 
+**Satu-satunya tempat angka video panjang** (tempo, kata, durasi, jeda, volume, SFX, ritme visual, model voice). File lain hanya merujuk ke sini.
+
 Dibaca oleh `/create-long-video` SEBELUM merancang video; diperbarui oleh `/analyze-video` dan oleh masukan user.
 **Khusus video panjang (16:9).** Resep Shorts ada di `skills/workflow/recipe-short/SKILL.md` dan TIDAK berlaku di sini, kecuali identitas channel yang disebut di bagian 1.
 Produksi: **1 video panjang per minggu**, tayang **Sabtu 19.00 WIB** [user]. Shorts tetap jalan terpisah (2 per hari, `/create-short-video`); kedua alur tidak saling membuat konten secara otomatis.

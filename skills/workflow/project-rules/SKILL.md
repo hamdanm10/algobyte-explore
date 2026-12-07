@@ -35,7 +35,7 @@ src/Root.tsx            daftarkan video yang sedang dikerjakan (dihapus saat vid
 src/shared/             reusable: lib/ (peta, kamera, timeline, cue, dsb.), components/ (Sfx, Music, Captions, PhraseCaptions, DotMap, Watermark), data/ (GeoJSON dan data wilayah)
 src/videos/NNN-slug/    SEMENTARA selama Short dikerjakan; video panjang: src/videos/long-NNN-slug/ (dihapus setelah dikemas ke D:)
 public/sfx/ public/music/   perpustakaan bersama + katalog index/detail (dua JSON)
-scripts/                alat generik (gen-voice, import-voice, verify-voice, voice-qa, gen-captions, gen-srt, gen-sfx, gen-music, check-video, package-video, tighten-voice, yt-oauth, usage-report, yt-sync, yt-report, yt-manual, recent-styles, build-geo, build-world)
+scripts/                alat generik (gen-voice, import-voice, verify-voice, voice-qa, gen-captions, gen-srt, gen-sfx, gen-music, check-video, check-rules, package-video, tighten-voice, yt-oauth, usage-report, yt-sync, yt-report, yt-manual, recent-styles, build-geo, build-world)
 out/NNN-slug/ out/long-NNN-slug/   hasil render sementara
 skills/<kategori>/<nama>/SKILL.md   panduan (workflow, animation, audio, analyze)
 topics/TOPICS.md        strategi dan backlog topik

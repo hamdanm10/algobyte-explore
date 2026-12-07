@@ -16,20 +16,19 @@ Sumber:
 
 ## 0. Preferensi tempo user, KHUSUS SHORTS (2026-11-26)
 Video panjang mengikuti `skills/workflow/recipe-long/SKILL.md` (tempo lebih santai, jeda antar bab 0,6 dtk), bukan angka di bagian ini.
-User menilai voice video sebelumnya **terlalu banyak jeda**. Mulai video 005 tempo dibuat **agak cepat dan rapat**:
-- Target Shorts **2,85 kata/detik** setelah dirapatkan [user 2026-12-07, dipilih dari contoh dengar]. Naskah 94-104 kata, sekitar 33-37 detik. Cara: `speed` 1,15 di ElevenLabs, sisanya `atempo` lewat `tighten-voice.mjs` (contoh: 1,137).
-- ElevenLabs: `voiceSettings.speed` **1,15-1,2** (1,0 terlalu lambat). Gemini: `style` "speaking rapidly" (uji dulu).
-- **Jeda antar segmen dipersingkat:** `buildTimeline(voice, ORDER, { gapSeconds: 0.05, voiceLead: 1 })` (default lama 0,45 dtk + 3 frame terasa seperti jeda tiap segmen). Segmen lebih sedikit dan lebih panjang (4-6 segmen), jangan satu segmen per kalimat pendek.
+Angka aktif (tempo, jumlah kata, `speed`, jeda, batas `atempo`) ada di `skills/workflow/recipe-short/SKILL.md` bagian 2. Di sini hanya tekniknya:
+- Tempo dicapai dengan `speed` di ElevenLabs, sisanya `atempo` lewat `node scripts/tighten-voice.mjs <folder>` (gratis: memotong jeda dalam segmen lalu satu faktor `atempo` untuk semua segmen), lalu `gen-voice.mjs <folder> --measure-only`. `atempo` berlebihan terdengar "terjepit".
+- Gemini: `style` "speaking rapidly" (uji dulu).
+- Jeda antar segmen diatur `buildTimeline` (default = resep). Segmen sedikit dan panjang, jangan satu segmen per kalimat pendek.
 - Hindari elipsis ("...") dan koma berlebihan di naskah, karena TTS menjadikannya jeda panjang. Pakai satu titik/koma saja.
-- Merapatkan tanpa kredit: `node scripts/tighten-voice.mjs <folder> [--target=2.85]` (jeda dalam segmen dipotong ke 0,15 dtk, lalu satu faktor `atempo` untuk semua segmen; 008: 1,14, 009: 1,21 dengan target lama 2,65; target 2,4 sejak 010: 1,145 dan 1,067. atempo di atas sekitar 1,2 terdengar "terjepit"), lalu `gen-voice.mjs <folder> --measure-only`.
-- `voice-qa.mjs`: anggap hening di dalam segmen di atas 0,4 dtk sebagai masalah; bila ada, rapatkan naskah atau naikkan `speed`.
+- Bila `voice-qa.mjs` menandai hening panjang di dalam segmen: rapatkan naskah atau naikkan `speed`.
 
 ## 1. Model
 | Model | Untuk |
 |---|---|
 | `gemini-3.8-flash-tts` | Flagship: narasi studio, dialog multi-speaker, pelafalan sulit. 130+ bahasa |
 | `gemini-3.8-flash-lite-tts` | Cepat dan murah untuk produksi massal. 101 bahasa |
-| `gemini-2.5-flash-preview-tts` | Lama. Dipakai 001-002 (lihat bagian 6); cadangan gratis. Voice aktif: Shorts ElevenLabs `eleven_v4`, video panjang `gemini-3.8-flash-tts` (resep) |
+| `gemini-2.5-flash-preview-tts` | Lama. Dipakai 001-002 (lihat bagian 6); cadangan gratis. Voice aktif ada di resep Shorts dan video panjang |
 Bahasa Indonesia didukung dan dideteksi otomatis (tidak perlu kode `id-ID`). API wajib `v1beta`. Input maks 8.192 token, output maks 16.384 token (sekitar 11 menit audio; audio = 25 token per detik).
 
 ## 2. Cara mengatur gaya TANPA dibacakan
@@ -45,7 +44,7 @@ Teks yang dikirim dianggap **transkrip yang dibaca apa adanya**. Instruksi biasa
 ## 3. Voice prebuilt (30)
 Zephyr Bright, Puck Upbeat, Charon Informative, Kore Firm, Fenrir Excitable, Leda Youthful, Orus Firm, Aoede Breezy, Callirrhoe Easy-going, Autonoe Bright, Enceladus Breathy, Iapetus Clear, Umbriel Easy-going, Algieba Smooth, Despina Smooth, Erinome Clear, Algenib Gravelly, Rasalgethi Informative, Laomedeia Upbeat, Achernar Soft, Alnilam Firm, Schedar Even, Gacrux Mature, Pulcherrima Forward, Achird Friendly, Zubenelgenubi Casual, Vindemiatrix Gentle, Sadachbia Lively, Sadaltager Knowledgeable, Sulafat Warm.
 - Kandidat narator edukasi energik (penilaian sendiri dari deskripsi): Puck, Laomedeia, Fenrir, Sadachbia, Zephyr, Achird, Leda. Narator tenang: Sulafat, Charon, Rasalgethi.
-- Voice aktif channel ditentukan di `skills/workflow/recipe-short/SKILL.md` (sekarang ElevenLabs, bukan Gemini). Kore (Firm) dipakai 001-002 dan tetap jadi cadangan gratis. Satu channel sebaiknya konsisten satu voice.
+- Voice aktif channel ditentukan di `skills/workflow/recipe-short/SKILL.md` (bukan di file ini). Kore (Firm) dipakai 001-002 dan tetap jadi cadangan gratis. Satu channel sebaiknya konsisten satu voice.
 - Voice Indonesia khusus bisa dicari lewat `GET /v1beta/voices` (filter `language_code`). Belum diperiksa.
 
 ## 4. Format output
@@ -69,7 +68,7 @@ WAV 24 kHz mono 16-bit (non-streaming 3.8). Model lama mengembalikan PCM mentah 
 
 ## 8. Alternatif: ElevenLabs TTS (dipakai video 003, 2026-11-25)
 Dipakai saat kuota Gemini preview habis (HTTP 429 setelah beberapa permintaan) dan karena user tidak suka timbre voice pertama.
-- `gen-voice.mjs` mendukung `"provider": "elevenlabs"` di `voice-script.json`: `model` (Shorts sekarang `eleven_v4`, lihat resep; 003 memakai `eleven_multilingual_v2`), `voiceId`, `voice` (nama), `voiceSettings` (`stability` 0,45, `similarity_boost` 0,8, `style` 0,3, `speed`). Key: `ELEVEN_LABS_API_KEY`. Keluaran `pcm_24000` masuk pipeline ffmpeg yang sama. Kredit dicatat ke `records/usage/elevenlabs.jsonl` (`action: tts`, sekitar 0,4 kredit per karakter di plan Starter: 655 karakter = 262 kredit).
+- `gen-voice.mjs` mendukung `"provider": "elevenlabs"` di `voice-script.json`: `model` (yang aktif ada di resep Shorts; 003 memakai `eleven_multilingual_v2`), `voiceId`, `voice` (nama), `voiceSettings` (`stability` 0,45, `similarity_boost` 0,8, `style` 0,3, `speed`). Key: `ELEVEN_LABS_API_KEY`. Keluaran `pcm_24000` masuk pipeline ffmpeg yang sama. Kredit dicatat ke `records/usage/elevenlabs.jsonl` (`action: tts`, sekitar 0,4 kredit per karakter di plan Starter: 655 karakter = 262 kredit).
 - Daftar voice akun: `GET /v2/voices?page_size=100` (header `xi-api-key`). Voice Indonesia: honeypie (perempuan muda), Putra (pria, bersemangat), Meraki (perempuan, tenang), Mahaputra (pria, formal), DK (pria, dokumenter), Uncle Mizan (pria, matang), Depa.
 - `speed` 1,0 membuat tempo lambat (honeypie 1,8 kata/dtk). 1,15 pada honeypie = 2,1 kata/dtk; Putra 1,1 = 2,5 kata/dtk. Naskah 105 kata: 50 dtk (honeypie) vs 42 dtk (Putra).
 - ElevenLabs hampir tanpa hening antar kalimat, jadi `pauses` di `voice.json` bisa kosong; ambil timing dari kata Whisper (`captions.json`). Loudness antar segmen bisa selisih 3-4 LU: ratakan dengan gain per segmen ke -16 LUFS + `alimiter=limit=0.84` (tanpa kredit).
