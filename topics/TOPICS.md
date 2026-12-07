@@ -30,17 +30,14 @@ Skor tambahan yang dipertimbangkan: apakah topik **dicari orang di YouTube/Googl
 
 | Ide | Pilar | Angle | Dekat | Kejut | Data | Komen | Momen | Total | Asal |
 |---|---|---|---|---|---|---|---|---|---|
-| Kalau penduduk Jawa disebar rata ke semua pulau, Kalimantan jadi sepadat apa? | penduduk | kalau | 4 | 4 | 5 | 5 | 2 | 20 | komentar transmigrasi |
 | Provinsimu tumbuh paling cepat? Pertumbuhan penduduk per provinsi (BPS) | penduduk | kamu-di-mana | 5 | 3 | 5 | 5 | 2 | 20 | pola komentar "... hadir" |
 | Sekuel video lama: penduduk tiap pulau, data terbaru | penduduk | peringkat | 4 | 3 | 5 | 4 | 2 | 18 | video terlaris channel (19.290 views) |
-| Provinsi dengan pulau terbanyak (Kemendagri/BIG) | wilayah | peringkat | 3 | 4 | 4 | 3 | 2 | 16 | usulan 2026-11-26 |
 | Kabupaten/kota termuda di provinsimu (pemekaran setelah 1999, Kemendagri) | sejarah | kamu-di-mana | 5 | 4 | 4 | 5 | 2 | 20 | pola komentar 007 "aku lahir di..." (2026-11-30) |
 | Provinsimu dulu bagian dari kerajaan apa? (peta kerajaan lama) | sejarah | kamu-di-mana | 4 | 4 | 3 | 5 | 2 | 18 | komentar 007 "sunda kecil" (2026-11-30) |
 | Seri "Provinsimu Ternyata...": provinsi terluas/terkecil disandingkan dengan negara (BIG/BPS luas wilayah) | wilayah | kamu-di-mana | 5 | 4 | 5 | 5 | 2 | 21 | usulan K2 (pola 006/007/010) |
 | Libur Nataru: provinsi tujuan wisata/mudik terpadat (data Kemenhub/BPS kunjungan wisatawan) | wilayah | peringkat | 4 | 3 | 3 | 4 | 5 | 19 | momen Desember |
 | Curah hujan/banjir per provinsi musim hujan (BMKG/BNPB) | wilayah | kamu-di-mana | 5 | 3 | 4 | 4 | 5 | 21 | momen Desember |
 | Provinsimu Jadi Negara bag. 3 (Lampung, Bali, provinsi lain yang diminta) | penduduk | kamu-di-mana | 5 | 3 | 5 | 5 | 2 | 20 | komentar 010/014 (2026-12-07) |
-| Benarkah Indonesia punya 17.000 pulau? Hitungan resmi per provinsi | wilayah | mitos-vs-data | 4 | 4 | 4 | 4 | 2 | 18 | pola 011 (`idx` 2,94) |
 | Luas laut vs darat Indonesia dibanding negara lain | indonesia-vs-dunia | perbandingan-dekat | 3 | 4 | 4 | 3 | 2 | 16 | eksplorasi |
 
 Hapus baris yang sudah dibuat (pindahkan ke `records/VIDEOS.md`). Tambah ide baru dari komentar (`node scripts/yt-report.mjs --comments`), istilah pencarian (`--video=<no>`), berita, dan hasil analisis.
