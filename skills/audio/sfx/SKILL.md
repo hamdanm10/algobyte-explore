@@ -58,4 +58,4 @@ Batas: maks 30 detik per generasi. Konkurensi SFX: Free 4, Starter 4, Creator 6,
   - `sfx-index.json`: `id`, `tags`, `mood`, `fit` (cocok untuk apa), `dur`. Dibaca AI untuk memilih.
   - `sfx-detail.json`: `file`, `prompt`, `volume`, `note`, `source`, `created`. Dibaca hanya untuk id terpilih (komponen `src/shared/components/Sfx.tsx` mengambil dari sini).
   - Bila index mencapai ratusan item, pecah per kategori (`sfx-index-ui.json`, `sfx-index-impact.json`, ...) tanpa mengubah format.
-- Pakai SFX hemat. Impact besar cukup 1 sampai 2 kali per video agar tetap terasa. Volume SFX jangan menutupi voice (lihat `volume` di detail).
+- Jumlah cue per video mengikuti resep (`skills/workflow/recipe-short/SKILL.md`, `skills/workflow/recipe-long/SKILL.md`). Impact besar cukup 1 sampai 2 kali per Short (per bab di video panjang) agar tetap terasa. Volume SFX jangan menutupi voice (lihat `volume` di detail).

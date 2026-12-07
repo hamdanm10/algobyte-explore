@@ -62,7 +62,7 @@ WAV 24 kHz mono 16-bit (non-streaming 3.8). Model lama mengembalikan PCM mentah 
 - Konsistensi antar-panggilan: pakai voice dan string `style` yang sama di semua segmen. Jangan kirim blok persona panjang dan jangan tulis "pertahankan timbre yang sama" (justru menambah drift). Untuk persona tetap pakai Voice Design lalu simpan `voice_...` (maks 200 per project).
 - Tulis angka dengan kata ("dua belas koma empat juta") agar tidak salah baca.
 - Segmen dipotong per kalimat/bagian supaya sinkron dengan animasi. Jeda antar-kalimat diukur otomatis (`voice.json`, field `pauses`) lewat `ffmpeg silencedetect` dan dipakai untuk menentukan kapan angka/fakta muncul.
-- Skrip verifikasi: `node --env-file=.env scripts/verify-voice.mjs <folder-video>` mentranskripsi tiap wav lewat `gemini-flash-latest` dan membandingkan dengan naskah. (`gemini-2.5-flash` terdaftar tapi menjawab 404.)
+- Skrip verifikasi: `node --env-file=.env scripts/verify-voice.mjs <folder-video>` mentranskripsi tiap wav lewat `gemini-flash-lite-latest` dan membandingkan dengan naskah. (`gemini-2.5-flash` terdaftar tapi menjawab 404.)
 
 ## 7. Rencana perbaikan
 - Coba `gemini-3.8-flash-tts` dengan **anotasi `speech_metadata`** (Interactions API) atau tanpa `style`, lalu bandingkan kualitas dengan 2.5. Skrip saat ini memakai `generateContent` biasa dan belum mendukung anotasi.

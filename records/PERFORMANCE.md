@@ -24,7 +24,7 @@ Jadwal: sekali seminggu, mencakup jendela yang sudah lengkap di data Analytics d
   - Median K0 / K1 / K2 (n=4 / 8 / 2): engaged views 1.103 / 1.909 / 652; engagedPct 54,2 / 51,2 / 49,7%; % ditonton 74 / 90 / 65%; sub/1k 0,46 / 0,35 / 1,56; `idx` d3 - (hanya 005: 2,58) / 1,65 / 0,51.
   - Diagnosis: pembuka tetap titik bocor (engagedPct tidak bergerak). K1 menang di isi (% ditonton +16 poin). K2 awalnya lebih lemah (jatuh di detik 5-8, loop tidak terjadi), baru 2 video.
   - Anomali 012: 26 views, hanya 12% dari feed Shorts (praktis tidak didistribusikan); sebab tidak diketahui.
-  - Keputusan: K1 tetap [hipotesis] (K0 baru 4 video, `idx` K0 tidak ada), durasi 33-37 dtk jadi nilai aktif. K2 lanjut sampai 5+ video. Gaya referensi: 007 dan 005.
+  - Keputusan: K1 tetap [hipotesis] (K0 baru 4 video, `idx` K0 tidak ada), durasi 33-37 dtk jadi nilai aktif. K2 lanjut sampai 5+ video (kemudian ditutup di 015 pada hari yang sama atas keputusan user; K3 mulai 016). Gaya referensi: 007 dan 005.
 - **Video panjang**: L001 d7: 217 views, sekitar 4,1 jam tonton, 29% ditonton, retention30s 0,71, `dropSec` 22, trafik sub 72% / disarankan 21% / pencarian 4%, 0 subscriber. `idx` kosong (n=1). LK1 belum mulai (L002 belum dibuat).
 
 ### 2026-11-30 (analisis pertama)
