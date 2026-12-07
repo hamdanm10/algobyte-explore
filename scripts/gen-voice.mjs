@@ -114,6 +114,8 @@ for (const [si, seg] of cfg.segments.entries()) {
       "-ar", "44100", wav,
     ]);
     fs.unlinkSync(raw); // hanya file .pcm sementara yang baru dibuat skrip ini
+    // Rekaman baru: buang salinan lama agar tighten-voice.mjs tidak menimpanya dengan rekaman sebelumnya
+    fs.rmSync(path.join(dir, "voice-orig", `${seg.id}.wav`), { force: true });
     if (!eleven) logUsage("gemini.jsonl", {
       service: "gemini",
       action: "tts",
