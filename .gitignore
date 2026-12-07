@@ -15,4 +15,4 @@ records/performance/comments.jsonl
 records/performance/analytics-latest.json
 
 # Local YouTube data database (backed up to D: by scripts/yt-sync.mjs --backup)
-data/
+/data/

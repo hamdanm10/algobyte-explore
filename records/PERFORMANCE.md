@@ -55,7 +55,11 @@ Satu blok singkat per video panjang (`L00N`, tayang Sabtu 19.00 WIB): Short sumb
 - Yang dilihat d7/d28: CTR impresi (thumbnail B, peta titik + "Kenapa semua di Jawa?"), rata-rata durasi ditonton dan % ditonton, retensi detik ke-30 (hook), titik jatuh retensi per bab (chapter), sumber trafik (pencarian "kenapa pulau jawa padat" vs disarankan), subscriber per 1.000 views, komentar "Jawa atau luar Jawa / pindah ke mana".
 
 ## Catatan per batch Shorts (terbaru di atas)
-Shorts. Mulai video 006: satu blok singkat per batch harian (2 video: tanggal tayang, video + slot 18.45/19.45, kelompok, yang diuji). Blok per video di bawah = kelompok K0 (001-005).
+Shorts. Mulai video 006: satu blok singkat per batch harian (2 video: tanggal tayang, video + slot 18.45/20.45 (sampai batch 2026-12-01: 18.45/19.45), kelompok, yang diuji). Blok per video di bawah = kelompok K0 (001-005).
+
+### Batch 2026-12-08: 016 (18.45, eksplorasi) + 017 (20.45, eksploitasi), kelompok K3 (paket baru)
+- 016 Penduduk Disebar Rata (33,7 dtk, penduduk/kalau pertama kali, BPS proyeksi 2026, titik penduduk berpindah, tema gelap); 017 Provinsi Pulau Terbanyak (33,7 dtk, wilayah/mitos-vs-data pola 011, seri "Provinsimu Ternyata...", 1 titik = 1 pulau).
+- Diuji (K3): pembuka frame-0 + penutup loop, tempo 2,85 (017 mentok atempo 1,2 = 2,80), adegan tiap 4-5 dtk, 16-17 SFX, peta penuh layar. Yang dilihat: engagedPct (target 60%+), earlyRetention, % ditonton, `idx` d3 vs K1; komentar "pindah ke ..." dan "provinsiku ... pulau"; sub/1k dari seri.
 
 ### Batch 2026-12-01: 014 (18.45, eksploitasi) + 015 (19.45, eksplorasi), kelompok K2 (pembuka)
 - 014 Provinsimu Jadi Negara bag. 2 (33,2 dtk, penduduk/perbandingan-dekat, menjawab komentar 010 "Banten/Riau/NTB/Sumut/Kepri mana?", peta dunia layar penuh + cap visa); 015 Merauke Pagi, Sabang Gelap (35,2 dtk, wilayah/perbandingan-dekat, hitungan sendiri NOAA, garis siang-malam + jam 3 zona + pita waktu, tema gelap ke terang).

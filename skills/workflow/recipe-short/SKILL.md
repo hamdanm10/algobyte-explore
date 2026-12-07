@@ -10,7 +10,7 @@ description: >-
 
 Dibaca oleh `/create-short-video` SEBELUM merancang video; diperbarui oleh `/analyze-video` dan oleh masukan user.
 **Khusus Shorts (9:16).** Video panjang memakai `skills/workflow/recipe-long/SKILL.md`; resep di file ini tidak berlaku untuk video panjang.
-Produksi: **batch 2 video per hari**, tayang **18.45 dan 19.45 WIB**. Setiap video = resep ini + perubahan yang sedang diuji oleh **kelompok eksperimen** (bagian 4).
+Produksi: **batch 2 video per hari**, tayang **18.45 dan 20.45 WIB**. Setiap video = resep ini + perubahan yang sedang diuji oleh **kelompok eksperimen** (bagian 4).
 Topik dan tema: `topics/TOPICS.md`.
 Data mentah per video: `records/production-log.jsonl` (satu baris JSON per video, pengaturan + ciri konten; Shorts = `"format": "short"`; metrik di `data/youtube.db`, dibaca lewat `scripts/yt-report.mjs`). Cerita/diagnosis: `records/PERFORMANCE.md`.
 
@@ -44,7 +44,7 @@ Baris berlabel [hipotesis] adalah titik awal untuk video eksploitasi. Video eksp
 | Musik | `calm-explainer-01`, **volume 0,20** (tulis `volume={0.2}` di `<Music>`; volume katalog 0,10 terlalu pelan, hampir tidak terdengar di HP). Voice tetap harus jelas di atas musik: cek dengar di HP/speaker kecil | **[user]** 2026-11-27 | 008 |
 | SFX | 12-18 cue (mengikuti adegan tiap 4-5 dtk): whoosh tiap pindah kamera, pop untuk label, impact di klimaks, sting di penutup | [hipotesis] | 005 |
 | Judul | pertanyaan/klaim + angka atau tempat yang dikenal, maks sekitar 60 karakter | [hipotesis] | 005 |
-| Jadwal upload | **2 video/hari, 18.45 dan 19.45 WIB, tayang HARI ITU JUGA** (batch dibuat dan tayang di hari `/create-short-video` dijalankan, user 2026-11-28) (dijadwalkan di YouTube Studio; tanggal+jam ditulis di `metadata.md`); slot dicatat di log (`uploadSlot`) | **[user]** 2026-11-27; Claude boleh mengusulkan jam lain dari data, user yang memutuskan | - |
+| Jadwal upload | **2 video/hari, 18.45 dan 20.45 WIB, tayang HARI ITU JUGA** (batch dibuat dan tayang di hari `/create-short-video` dijalankan, user 2026-11-28) (dijadwalkan di YouTube Studio; tanggal+jam ditulis di `metadata.md`); slot dicatat di log (`uploadSlot`) | **[user]** 2026-12-07; Claude boleh mengusulkan jam lain dari data, user yang memutuskan | - |
 | Ekspor | `.mp4`, `.srt` (bahasa Indonesia), `thumbnail.png`, `metadata.md` ke `D:\Hamdan\Contents\algobyte-explore\videos\short\NNN-nama\` | **[user]** 2026-11-27 | - |
 
 ## 3. Gaya visual: referensi dari data + variasi
@@ -75,7 +75,7 @@ Topik/pilar boleh berbeda di dalam kelompok (dicatat di log), tetapi variabel ya
 | K0 | 001-005 | campuran (variabel bercampur; tempo cepat mulai 005) | - | baseline | d3 lengkap 4 video (001, 002, 004, 005; 2026-12-07): median engaged views 1.103, engagedPct 54,2%, % ditonton 74%, sub/1k 0,46; 003 belum terlihat di API |
 | K1 | 006-013 (mulai 2026-11-27, produksi selesai 2026-11-30) | durasi pendek: target 33-37 dtk (80-85 kata, 5 segmen), hasil sejauh ini sekitar 31 dtk karena tempo cepat; vs 42-55 dtk | K0 | % rata-rata ditonton, engagedPct | produksi selesai (006-013); 012-013 juga eksperimen layar penuh [user]; dinilai 2026-12-07 (8 d3): % ditonton 90% vs 74%, engaged views 1.909 vs 1.103, engagedPct 51% vs 54%, `idx` K0 tidak ada; tetap [hipotesis] |
 | K2 | 014-015 (disetujui user 2026-11-30) | **pembuka frame-0 + penutup loop**: (1) frame 0 sudah "jadi": teks besar 3-6 kata + peta sudah bergerak, TANPA fade-in; kalimat pertama = kontras/klaim ("Papua: 326 bahasa. Jawa Tengah: 2."), pengantar pindah ke detik ke-2; (2) kalimat penutup menyambung ke kalimat pembuka (loop). Tetap: durasi 33-37 dtk, tempo 2,4 [user], peta layar penuh + animasi melayang [user] | K1 (006-013) | engagedPct (target 60%+) dan earlyRetention; % ditonton (loop: target 100%+); `idx` d3 | **ditutup di 015 tanpa kesimpulan** [user 2026-12-07]: d3 engagedPct 52/47%, % ditonton 55/75%, `idx` 0,59/0,43; n=2 |
-| K3 | 016-023 (disetujui user 2026-12-07) | **paket baru**: pembuka frame-0 (frame 0 sudah jadi: teks besar 3-6 kata + peta sudah bergerak, tanpa fade-in termasuk watermark `fadeInSeconds={0}`; kalimat pertama = kontras/klaim) + penutup loop (kalimat penutup menyambung ke pembuka), tempo 2,85, peta penuh layar, adegan berganti tiap 4-5 dtk, SFX 12-18. Tetap: durasi 33-37 dtk | K1 (006-013) | engagedPct (target 60%+) dan earlyRetention; % ditonton (loop: target 100%+); `idx` d3 | belum mulai |
+| K3 | 016-023 (disetujui user 2026-12-07) | **paket baru**: pembuka frame-0 (frame 0 sudah jadi: teks besar 3-6 kata + peta sudah bergerak, tanpa fade-in termasuk watermark `fadeInSeconds={0}`; kalimat pertama = kontras/klaim) + penutup loop (kalimat penutup menyambung ke pembuka), tempo 2,85, peta penuh layar, adegan berganti tiap 4-5 dtk, SFX 12-18. Tetap: durasi 33-37 dtk | K1 (006-013) | engagedPct (target 60%+) dan earlyRetention; % ditonton (loop: target 100%+); `idx` d3 | berjalan: 016-017 (tayang 2026-12-08) |
 Catatan K3: berbeda dari K1 di banyak hal sekaligus (melebihi aturan 1-2 variabel), jadi dinilai sebagai **satu paket**; pengaruh tiap bagian tidak bisa dipisahkan. Selama K3 berjalan, jangan mengubah isi paket. Penutup `kamu-di-mana` (H6) dipakai untuk topik per provinsi; tema per provinsi dikemas sebagai **seri bernama tetap** (mis. "Provinsimu Ternyata...") untuk sub per 1.000 views (H5).
 Usulan di luar produksi (dikerjakan user saat upload, disetujui 2026-11-30): pasang **"video terkait"** di tiap Short (Short sejenis dalam seri atau L001); **balas komentar dengan Short** (stiker komentar) untuk pertanyaan penonton yang bisa dijadikan video; unggah ulang paket yang sama ke **TikTok dan Instagram Reels**.
 Ide kelompok berikutnya: tema gelap vs terang; judul pertanyaan vs judul angka; slot jam (otomatis terukur dari `uploadSlot`).
@@ -85,13 +85,14 @@ Ide kelompok berikutnya: tema gelap vs terang; judul pertanyaan vs judul angka; 
 - Bandingkan **median kelompok** dengan median kelompok sebelumnya (minimal 5 video berdata per kelompok; kurang dari itu tetap [hipotesis]).
 - Kelompok yang diuji **lebih baik** bila median `idx` d3 naik 0,25 atau lebih dibanding kelompok pembanding DAN subscriber per 1.000 views tidak turun. Metrik diagnosis menjelaskan sebabnya (patokan selisih berarti: metrik pembuka +5 poin, % ditonton +8 poin); diagnosis yang membaik tanpa `idx` naik tetap [hipotesis]. Bila lebih baik: label naik ke [terbukti 1]. Bila terulang di kelompok lain: [terbukti 2] dan **masuk resep tetap**.
 - **Gaya referensi / sekuel topik:** video dengan `idx` d3 2,0 atau lebih DAN `engagedPct` (atau Viewed vs Swiped Away) tidak di bawah median. Lonjakan di hari 0-7 (`yt-report.mjs` status) cukup untuk sekuel topik, belum untuk gaya referensi.
-- **Slot jam:** setelah minimal 2 minggu, bandingkan median `idx` d3 per slot (18.45/19.45); usulkan jam lain ke user hanya bila selisihnya konsisten.
+- **Slot jam:** setelah minimal 2 minggu, bandingkan median `idx` d3 per slot (18.45/20.45; data slot 19.45 sampai video 015 tidak digabung dengan 20.45); usulkan jam lain ke user hanya bila selisihnya konsisten.
 - **Lebih buruk** dengan selisih yang sama: kembalikan ke nilai sebelumnya, catat di "Riwayat" sebagai "sudah dicoba, kurang".
 - Selisih kecil: tetap [hipotesis], boleh diuji lagi dengan topik lain.
 - Masukan user selalu menang atas data; data hanya mengusulkan perubahan, user memutuskan di GATE 1.
 - Bandingkan di umur yang sama (d3 dengan d3, d28 dengan d28). Video dalam satu hari saling berebut penonton: bandingkan per kelompok, bukan video satu lawan satu.
 
 ## 6. Riwayat perubahan resep (terbaru di atas)
+- 2026-12-07: slot kedua Shorts pindah dari 19.45 ke **20.45 WIB** [user], agar dua video tidak terlalu berdekatan. Berlaku mulai 017.
 - 2026-12-07: **K2 ditutup di 015, K3 mulai 016** [user]: tempo dan gerak kamera berubah, jadi 014-015 tidak bisa digabung dengan video berikutnya. SFX naik dari 8-14 ke 12-18 cue mengikuti adegan tiap 4-5 dtk.
 - 2026-12-07: **peta penuh satu layar jadi aturan tetap** dan **gerak kamera berbeda tiap adegan** [user], setelah melihat demo 30 dtk "Indonesia cuma 100 orang". Diputuskan walau data awal layar penuh lebih lemah (H7, bercampur topik). Layar penuh bukan lagi variabel K2; gerak per adegan berlaku mulai 016.
 - 2026-12-07: tempo voice Shorts menjadi **2,85 kata/dtk** [user], dipilih setelah mendengar contoh (ElevenLabs `speed` 1,15 + `atempo` 1,137); jumlah kata menjadi 94-104 agar durasi tetap 33-37 dtk. Menggantikan 2,55 sebelum sempat dipakai di video. Saat menilai K2, pisahkan 014-015 (2,4) dari 016+.

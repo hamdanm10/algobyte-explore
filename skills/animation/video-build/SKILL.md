@@ -133,6 +133,14 @@ Adegan berganti menurut ritme di resep Shorts (baris Gerak kamera), masing-masin
 - Penghitung besar menampilkan "?" sampai angkanya diucapkan, bukan "0".
 - Kelemahan yang terlihat di demo: angka besar di atas menutupi ujung pulau yang tegak (Sumatera), dan pulau tipis (Nusa Tenggara) membuat layar terasa kosong.
 
+## Lapisan peta miring/berputar siap pakai + titik berpindah (video 016-017)
+- `src/shared/components/MapStage3d.tsx`: `<MapStage3d cam sea>` (isi = SVG koordinat `map.ts`), `at(frame, lon, lat, s, rot, tilt, linear)` untuk stop `camera3dAt`, `screenOf(cam, lon, lat)` untuk label di ruang layar. Lapisan miring tanpa pembungkus yang meratakan (`filter`, `isolation`) bisa **menembus dan menutupi overlay** (judul terpotong hitam di still); sudah ditangani di komponen.
+- Titik penduduk berpindah (016, 287 titik): titik per pulau diacak dengan jarak minimum di dalam poligon; tiap titik punya `depart`/`arrive` (dari cue) dan lintasan lengkung. Waktu berangkat ikut kalimat asal, waktu tiba ikut kalimat yang menyebut tujuan.
+- 17 ribu pulau (017): `src/shared/data/idn-pulau.json` (kode provinsi -> [lon, lat]; Gazeter 2024 lewat dataset MIT cahyadsn/wilayah `db/wilayah_pulau.sql`; Papua Barat Daya = kode `96`, Papua Barat = `92`). Digambar satu `<path>` per provinsi (`M x,y h0` + `strokeLinecap="round"`), jauh lebih ringan daripada lingkaran. Total 17.369 titik; angka di layar pakai tabel BPS (17.380).
+- Loop: isi penutup dihilangkan lebih dulu (6 frame), baru kartu pembuka muncul, agar teks tidak bertumpuk.
+- Font lebar (Syne): kartu teks diberi `whiteSpace: nowrap` dan ukuran dicek di still.
+- Data penduduk terbaru per provinsi: tabel BPS tipe 3 "Penduduk, laju pertumbuhan, ... menurut provinsi" (`?year=2026`, proyeksi); luas + jumlah pulau: tabel "Luas Daerah dan Jumlah Pulau" (`?year=2025`). Keduanya bisa diambil dengan `curl` + `RSC: 1`, nilai ada di `"label_raw"` + `"variables"`.
+
 ## Video panjang (16:9, `/create-long-video`)
 - **Nama:** folder `src/videos/long-NNN-slug/` dan `out/long-NNN-slug/`; komposisi `long-NNN-slug` (1920x1080, 30 fps) dan `long-NNN-thumbnail` (1280x720, durasi 1 frame cukup). Awalan `long-` wajib: `package-video.mjs` memakai awalan ini untuk mengemas ke `videos\long\`.
 - **Voice:** file dari AI Studio di `voice-raw/<id>.wav` (milik user, jangan diubah) diproses `scripts/import-voice.mjs` menjadi `voice/<id>.wav` + `voice.json` (format sama dengan `gen-voice.mjs`). `voice-script.json` memuat `"format": "long"` dan `"timeline"` (jeda antar bab dari resep, `voiceLead` 1); teruskan nilai yang sama ke `buildTimeline` agar `.srt` dan chapters sinkron.
