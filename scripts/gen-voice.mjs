@@ -1,5 +1,5 @@
 // Usage:
-//   node --env-file=.env scripts/gen-voice.mjs <folder-video> [--only=id1,id2] [--measure-only]
+//   node --env-file=.env scripts/gen-voice.mjs <folder-video> [--only=id1,id2] [--measure-only] [--skip-check]
 // Contoh: node --env-file=.env scripts/gen-voice.mjs src/videos/001-top-provinsi-terpadat
 //
 // Membaca <folder-video>/voice-script.json:
@@ -14,11 +14,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { logUsage, elevenSnapshot, waitForBalanceChange } from "./lib/usage.mjs";
+import { checkScript, report } from "./lib/check.mjs";
 
 const dir = process.argv[2];
 if (!dir || dir.startsWith("--")) throw new Error("Pakai: node --env-file=.env scripts/gen-voice.mjs <folder-video>");
 const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7).split(",");
 const measureOnly = process.argv.includes("--measure-only");
+
+// Naskah diperiksa sebelum kredit/kuota dipakai. --skip-check hanya bila user sudah setuju.
+if (!measureOnly && !process.argv.includes("--skip-check") && !report("Cek naskah", checkScript(dir))) process.exit(1);
 
 const cfg = JSON.parse(fs.readFileSync(path.join(dir, "voice-script.json"), "utf8"));
 const outDir = path.join(dir, "voice");

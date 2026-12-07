@@ -13,7 +13,7 @@ const slug = path.basename(dir);
 const outDir = path.join("out", slug);
 fs.mkdirSync(outDir, { recursive: true });
 
-const limits = { wpsMin: 1.8, wpsMax: 3.6, lufsMin: -19, lufsMax: -13, peakMax: -1, silenceMax: 1.0 };
+const limits = { wpsMin: 1.8, wpsMax: 3.6, lufsMin: -19, lufsMax: -13, peakMax: -1, silenceMax: cfg.format === "long" ? 1.0 : 0.4 };
 const rows = [];
 for (const seg of cfg.segments) {
   const wav = path.join(dir, "voice", `${seg.id}.wav`);
@@ -55,7 +55,7 @@ console.log(
 const inputs = cfg.segments.flatMap((s) => ["-i", path.join(dir, "voice", `${s.id}.wav`)]);
 const n = cfg.segments.length;
 const filter =
-  cfg.segments.map((_, i) => `[${i}:a]apad=pad_dur=${process.env.QA_GAP ?? 0.12}[a${i}]`).join(";") + ";" + cfg.segments.map((_, i) => `[a${i}]`).join("") + `concat=n=${n}:v=0:a=1[out]`;
+  cfg.segments.map((_, i) => `[${i}:a]apad=pad_dur=${process.env.QA_GAP ?? 0.05}[a${i}]`).join(";") + ";" + cfg.segments.map((_, i) => `[a${i}]`).join("") + `concat=n=${n}:v=0:a=1[out]`;
 const preview = path.join(outDir, "voice-preview.mp3");
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...inputs, "-filter_complex", filter, "-map", "[out]", "-b:a", "128k", preview]);
 console.log(`\nPratinjau untuk didengar: ${preview}`);

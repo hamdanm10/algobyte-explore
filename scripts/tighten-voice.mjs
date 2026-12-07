@@ -1,5 +1,5 @@
-// Usage: node scripts/tighten-voice.mjs <folder-video> [--target=2.4] [--max-pause=0.25] [--min=1.0] [--max=1.25]
-// Merapatkan voice TANPA kredit (skills/audio/voiceover/SKILL.md bagian 0, resep Shorts "jeda dalam segmen maks 0,25 dtk"):
+// Usage: node scripts/tighten-voice.mjs <folder-video> [--target=2.55] [--max-pause=0.15] [--min=1.0] [--max=1.2]
+// Merapatkan voice TANPA kredit (skills/audio/voiceover/SKILL.md bagian 0, resep Shorts "jeda dalam segmen maks 0,15 dtk"):
 //   1. hening di dalam segmen yang lebih panjang dari --max-pause dipotong menjadi --max-pause (silenceremove, -40 dB);
 //   2. satu faktor atempo untuk SEMUA segmen agar rata-rata tempo = --target kata/dtk (dibatasi --min..--max).
 // File asli disalin sekali ke <folder>/voice-orig/ (dijalankan ulang selalu mulai dari file asli).
@@ -9,12 +9,12 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const dir = process.argv[2];
-if (!dir || dir.startsWith("--")) throw new Error("Pakai: node scripts/tighten-voice.mjs <folder-video> [--target=2.4]");
+if (!dir || dir.startsWith("--")) throw new Error("Pakai: node scripts/tighten-voice.mjs <folder-video> [--target=2.55]");
 const arg = (name, def) => parseFloat(process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1] ?? def);
-const target = arg("target", 2.4);
-const maxPause = arg("max-pause", 0.25);
+const target = arg("target", 2.55);
+const maxPause = arg("max-pause", 0.15);
 const minF = arg("min", 1.0);
-const maxF = arg("max", 1.25);
+const maxF = arg("max", 1.2);
 
 const cfg = JSON.parse(fs.readFileSync(path.join(dir, "voice-script.json"), "utf8"));
 const voiceDir = path.join(dir, "voice");
@@ -47,4 +47,5 @@ for (const seg of cfg.segments) {
   console.log(`${seg.id.padEnd(8)} ${d.toFixed(2)}s`);
 }
 console.log(`hening dipotong ke ${maxPause} dtk, atempo ${factor.toFixed(3)}; tempo ${(words / total).toFixed(2)} kata/dtk, total ${total.toFixed(1)} dtk`);
+if (factor === maxF && (target * cutTotal) / words > maxF) console.log(`(!) atempo mentok di ${maxF}: tempo di bawah target. Sebut ke user di GATE 2 (naikkan speed atau pangkas naskah).`);
 console.log(`Lanjut: node --env-file=.env scripts/gen-voice.mjs ${dir} --measure-only`);

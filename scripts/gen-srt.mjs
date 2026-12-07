@@ -6,7 +6,7 @@
 //   <folder>/voice.json      (durasi voice per segmen)
 //   <folder>/voice-script.json (urutan segmen + "timeline": { "gapSeconds", "voiceLead", "fps" })
 // Waktu dihitung dengan rumus yang SAMA dengan src/shared/lib/timeline.ts (buildTimeline), jadi data.ts video harus
-// memakai nilai timeline yang sama (baca dari voice-script.json). Default = resep aktif: gap 0,12 dtk, lead 1 frame, 30 fps.
+// memakai nilai timeline yang sama (baca dari voice-script.json). Default = resep aktif: gap 0,05 dtk, lead 1 frame, 30 fps.
 // Satu cue = frasa pendek: maks 7 kata / 42 karakter / 3 dtk, putus di tanda tanya/seru atau jeda > 0,35 dtk.
 import fs from "node:fs";
 import path from "node:path";
@@ -16,7 +16,7 @@ if (!dir || !outFile) throw new Error("Pakai: node scripts/gen-srt.mjs <folder-v
 const cfg = JSON.parse(fs.readFileSync(path.join(dir, "voice-script.json"), "utf8"));
 const voice = JSON.parse(fs.readFileSync(path.join(dir, "voice.json"), "utf8"));
 const caps = JSON.parse(fs.readFileSync(path.join(dir, "captions.json"), "utf8"));
-const { gapSeconds = 0.12, voiceLead = 1, fps = 30 } = cfg.timeline ?? {};
+const { gapSeconds = 0.05, voiceLead = 1, fps = 30 } = cfg.timeline ?? {};
 
 const ts = (ms) => {
   const t = Math.max(0, Math.round(ms));
