@@ -29,3 +29,15 @@ python3 -m venv /tmp/yt-venv && /tmp/yt-venv/bin/pip install -q google-api-pytho
 bash -c 'set -a; source .env; set +a; cd ~/.claude/skills/youtube && /tmp/yt-venv/bin/python execution/fetch_channel_data.py @algobyte.explore --videos 10'
 ```
 Biaya kuota kecil (sekitar 4 dari 10.000 unit per hari). Analytics privat (retensi, sumber trafik, engaged views, istilah pencarian) sudah otomatis lewat OAuth read-only (`scripts/yt-oauth.mjs`). Yang tetap manual dari YouTube Studio: Viewed vs Swiped Away dan CTR impresi thumbnail (`scripts/yt-manual.mjs`).
+
+## Tujuan dan kekhawatiran
+- Shorts 1080x1920, 30 fps, di bawah 60 detik; video panjang 1920x1080, 30 fps, 6-10 menit; narasi Indonesia. Channel kecil (99 subscriber per 2026-11-25), tujuan **pertumbuhan**.
+- User khawatir monetisasi ditolak karena dianggap *inauthentic/template massal* (makin penting dengan 2 Short/hari + video panjang mingguan): kulit visual divariasikan tiap video, identitas channel konsisten (nada, struktur hook, sumber data di akhir), nilai tambah di angle cerita. Boleh campur peta + grafik lain.
+
+## Aturan aset dan lisensi
+- Semua aset gratis dan boleh komersial. Peta digambar sendiri sebagai SVG dari Natural Earth (public domain), bukan tile Mapbox/Google (sengaja menyimpang dari skill `remotion-maps`).
+- ElevenLabs (SFX, musik): plan **Starter berbayar** per 2026-11-25 (lisensi komersial; atribusi tidak wajib). Content ID/monetisasi YouTube untuk musik AI tidak dijamin dokumentasi: lihat `skills/audio/music/SKILL.md`.
+- Voice: Shorts mengikuti `docs/RECIPE.md` (sekarang ElevenLabs `eleven_v4`, lisensi komersial plan Starter). Video panjang: Gemini TTS lewat Google AI Studio (gratis, dibuat user); Google tidak mengklaim kepemilikan hasil dan tidak melarang pemakaian komersial, naskah jangan memuat data pribadi (detail `skills/audio/voiceover/SKILL.md` bagian 9). Font: Google Fonts (OFL).
+
+## Brand
+- **Setiap video wajib berwatermark**: `<Watermark />` (`src/shared/components/Watermark.tsx`, opacity 0,4, kiri atas) sebagai layer paling atas. Aset di `public/brand/watermark.png`; logo/banner lain ada di `D:\Hamdan\Contents\algobyte-explore\assets\images\`. Detail: `skills/animation/video-build/SKILL.md`. **Thumbnail tanpa watermark** (keputusan user).

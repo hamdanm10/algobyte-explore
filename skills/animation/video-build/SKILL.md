@@ -54,7 +54,7 @@ Komposisi `NNN-thumbnail` dengan durasi sama; render satu frame yang memperlihat
 `npx remotion still NNN-thumbnail out/NNN-slug/thumbnail.png --frame=<frame>`. Teks harus muat satu baris (`whiteSpace: nowrap`) dan tidak menimpa visual utama.
 
 ## Render dan audio
-`npx remotion render NNN-slug out/NNN-slug/<nama>.mp4 --timeout=120000`. Setelah render: `volumedetect`; bila puncak 0 dB pasang limiter (lihat CLAUDE.md).
+`npx remotion render NNN-slug out/NNN-slug/<nama>.mp4 --timeout=120000`. Setelah render: `volumedetect`; bila puncak 0 dB pasang limiter (lihat `skills/workflow/project-rules/SKILL.md`).
 
 ## Peta titik "1 titik = orang" (video 002, 2D datar, kamera lurus)
 Komponen reusable: `src/shared/components/DotMap.tsx` (`DotMap`, `DENSITY` = kepadatan BPS 2024 per poligon lama). Satu `<svg>` dengan `<g transform=translate scale>`; titik = grid ber-jitter di bbox provinsi dipotong `clipPath` poligon,
