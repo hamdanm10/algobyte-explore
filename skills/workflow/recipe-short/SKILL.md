@@ -36,7 +36,7 @@ Label asal tiap pengaturan:
 | Tema terang/gelap | terang | [hipotesis] (002, 005) | 005 |
 | Jenis peta | bebas (2D datar, 3D miring, globe). Video eksplorasi tidak boleh sama dengan Short sebelumnya; video eksploitasi mengikuti keluarga gaya referensi, jadi boleh sama | belum diuji | - |
 | Tata letak peta | **peta penuh satu layar** + animasi melayang di atas peta (bukan jendela kotak/panel terpisah) | **[user]** 2026-12-07 (tetap, bukan eksperimen lagi) | 012 |
-| Gerak kamera | **tiap adegan berbeda** agar penonton tidak jenuh, tetap map animation: menukik/zoom in, geser menyusuri pulau, putar, miring 3D, mundur memperlihatkan luas, dsb. Pilihan gerak bebas ditentukan Claude; dua adegan berurutan tidak memakai gerak yang sama | **[user]** 2026-12-07 (disetujui dari demo "100 orang") | 016 |
+| Gerak kamera | **tiap adegan berbeda** agar penonton tidak jenuh, tetap map animation: menukik/zoom in, geser menyusuri pulau, putar, miring 3D, mundur memperlihatkan luas, dsb. Pilihan gerak bebas ditentukan Claude; dua adegan berurutan tidak memakai gerak yang sama. **Pergantian adegan tiap 4-5 dtk**: naskah tetap 5 segmen, satu segmen boleh berisi beberapa adegan | **[user]** 2026-12-07 (disetujui dari demo "100 orang") | 016 |
 | Caption | per kata, tengah bawah (y sekitar 1400), putih stroke gelap, sorot kuning | [hipotesis] (002-005) | 002 |
 | Musik | `calm-explainer-01`, **volume 0,20** (tulis `volume={0.2}` di `<Music>`; volume katalog 0,10 terlalu pelan, hampir tidak terdengar di HP). Voice tetap harus jelas di atas musik: cek dengar di HP/speaker kecil | **[user]** 2026-11-27 | 008 |
 | SFX | 8-14 cue: whoosh tiap pindah kamera, pop untuk label, impact di klimaks, sting di penutup | [hipotesis] | 005 |

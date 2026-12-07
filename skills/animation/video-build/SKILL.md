@@ -126,8 +126,8 @@ Peta Indonesia TANPA bingkai mengisi layar (laut bergaris diagonal), titik fokus
 - Isi slip berganti per segmen (angka berputar, batang 3 bulan terisi 2,36, daftar 5 terendah + lencana JAWA, catatan UMP vs UMK).
 
 ## Gerak kamera per adegan (Shorts, [user] 2026-12-07)
-Tiap segmen voice = satu adegan dengan gerak kamera sendiri. Pakai `src/shared/lib/camera3d.ts` (`camera3dAt`, `toScreen3d`: x, y, skala, putaran, kemiringan).
-- Dua stop per adegan: tiba (`segStart + 18`, ease) lalu gerak lanjutan sampai akhir adegan (`linear: true`), sehingga kamera tidak pernah diam.
+Pergantian adegan tiap 4-5 dtk, masing-masing dengan gerak kamera sendiri; satu segmen voice boleh berisi beberapa adegan (waktu pindah dari `cueFrame`, [user] 2026-12-07). Pakai `src/shared/lib/camera3d.ts` (`camera3dAt`, `toScreen3d`: x, y, skala, putaran, kemiringan).
+- Dua stop per adegan: tiba (sekitar 18 frame setelah adegan mulai, ease) lalu gerak lanjutan sampai akhir adegan (`linear: true`), sehingga kamera tidak pernah diam.
 - Contoh yang disetujui: menukik lalu geser ke kanan menyusuri Jawa; putar 43 derajat agar Sumatera berdiri tegak lalu meluncur; masuk sambil berputar (Sulawesi); mundur memperlihatkan luas (Kalimantan); miring 46 derajat sambil terbang ke timur (Bali-Nusa Tenggara); dari dekat lalu melebar (Papua); seluruh Indonesia di penutup. Ini contoh, variasikan antar video.
 - Lapisan peta dibuat jauh lebih besar dari layar (2600x4600) agar tepi tidak terlihat saat miring/berputar. Label dan ikon digambar di ruang layar dengan `toScreen3d`.
 - Penghitung besar menampilkan "?" sampai angkanya diucapkan, bukan "0".
