@@ -6,7 +6,7 @@ import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 
 const LIMITS = {
-  short: { words: [85, 92], segments: 5, size: [1080, 1920], thumb: [1080, 1920], seconds: [33, 37], hardMaxSeconds: 60 },
+  short: { words: [94, 104], segments: 5, size: [1080, 1920], thumb: [1080, 1920], seconds: [33, 37], hardMaxSeconds: 60 },
   long: { size: [1920, 1080], thumb: [1280, 720], seconds: [480, 840] },
 };
 

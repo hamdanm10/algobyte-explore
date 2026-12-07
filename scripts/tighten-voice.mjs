@@ -1,4 +1,4 @@
-// Usage: node scripts/tighten-voice.mjs <folder-video> [--target=2.55] [--max-pause=0.15] [--min=1.0] [--max=1.2]
+// Usage: node scripts/tighten-voice.mjs <folder-video> [--target=2.85] [--max-pause=0.15] [--min=1.0] [--max=1.2]
 // Merapatkan voice TANPA kredit (skills/audio/voiceover/SKILL.md bagian 0, resep Shorts "jeda dalam segmen maks 0,15 dtk"):
 //   1. hening di dalam segmen yang lebih panjang dari --max-pause dipotong menjadi --max-pause (silenceremove, -40 dB);
 //   2. satu faktor atempo untuk SEMUA segmen agar rata-rata tempo = --target kata/dtk (dibatasi --min..--max).
@@ -9,9 +9,9 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const dir = process.argv[2];
-if (!dir || dir.startsWith("--")) throw new Error("Pakai: node scripts/tighten-voice.mjs <folder-video> [--target=2.55]");
+if (!dir || dir.startsWith("--")) throw new Error("Pakai: node scripts/tighten-voice.mjs <folder-video> [--target=2.85]");
 const arg = (name, def) => parseFloat(process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1] ?? def);
-const target = arg("target", 2.55);
+const target = arg("target", 2.85);
 const maxPause = arg("max-pause", 0.15);
 const minF = arg("min", 1.0);
 const maxF = arg("max", 1.2);

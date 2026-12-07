@@ -17,11 +17,11 @@ Sumber:
 ## 0. Preferensi tempo user, KHUSUS SHORTS (2026-11-26)
 Video panjang mengikuti `skills/workflow/recipe-long/SKILL.md` (tempo lebih santai, jeda antar bab 0,6 dtk), bukan angka di bagian ini.
 User menilai voice video sebelumnya **terlalu banyak jeda**. Mulai video 005 tempo dibuat **agak cepat dan rapat**:
-- Target Shorts **2,55 kata/detik** setelah dirapatkan [user 2026-12-07: terlalu banyak jeda; 2026-11-29: 2,65 terasa terlalu cepat]. Naskah 85-92 kata, sekitar 33-36 detik.
+- Target Shorts **2,85 kata/detik** setelah dirapatkan [user 2026-12-07, dipilih dari contoh dengar]. Naskah 94-104 kata, sekitar 33-37 detik. Cara: `speed` 1,15 di ElevenLabs, sisanya `atempo` lewat `tighten-voice.mjs` (contoh: 1,137).
 - ElevenLabs: `voiceSettings.speed` **1,15-1,2** (1,0 terlalu lambat). Gemini: `style` "speaking rapidly" (uji dulu).
 - **Jeda antar segmen dipersingkat:** `buildTimeline(voice, ORDER, { gapSeconds: 0.05, voiceLead: 1 })` (default lama 0,45 dtk + 3 frame terasa seperti jeda tiap segmen). Segmen lebih sedikit dan lebih panjang (4-6 segmen), jangan satu segmen per kalimat pendek.
 - Hindari elipsis ("...") dan koma berlebihan di naskah, karena TTS menjadikannya jeda panjang. Pakai satu titik/koma saja.
-- Merapatkan tanpa kredit: `node scripts/tighten-voice.mjs <folder> [--target=2.55]` (jeda dalam segmen dipotong ke 0,15 dtk, lalu satu faktor `atempo` untuk semua segmen; 008: 1,14, 009: 1,21 dengan target lama 2,65; target 2,4 sejak 010: 1,145 dan 1,067. atempo di atas sekitar 1,2 terdengar "terjepit"), lalu `gen-voice.mjs <folder> --measure-only`.
+- Merapatkan tanpa kredit: `node scripts/tighten-voice.mjs <folder> [--target=2.85]` (jeda dalam segmen dipotong ke 0,15 dtk, lalu satu faktor `atempo` untuk semua segmen; 008: 1,14, 009: 1,21 dengan target lama 2,65; target 2,4 sejak 010: 1,145 dan 1,067. atempo di atas sekitar 1,2 terdengar "terjepit"), lalu `gen-voice.mjs <folder> --measure-only`.
 - `voice-qa.mjs`: anggap hening di dalam segmen di atas 0,4 dtk sebagai masalah; bila ada, rapatkan naskah atau naikkan `speed`.
 
 ## 1. Model

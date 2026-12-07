@@ -111,7 +111,7 @@ Kertas `#efe3c8` + vignette radial, laut bergaris tipis, arsiran 45 derajat di a
 - `src/shared/lib/camera.ts`: `cameraAt(frame, stops)` (x,y linear, s logaritmik, ease inOut), `camTransform(cam, layarX, layarY)`, `fitBox(box, W, H, pad)`, `unionBox`. Dipakai ulang, jangan menulis interpolasi kamera sendiri.
 - `src/shared/lib/cue.ts`: `cueFrame(captions, seg, "frasa")` = frame saat frasa diucapkan (dari `captions.json`; angka ditulis seperti caption, mis. "61juta" untuk "6,1 juta"). Di `data.ts`: `cue = (seg, frasa) => T.segStart[seg] + cueFrame(...)`. Frasa yang tidak ketemu melempar error.
 - Thumbnail dari komponen peta video: ekspor komponennya dan bungkus `<Sequence from={-frame} layout="none">`.
-- `scripts/tighten-voice.mjs`: merapatkan voice ElevenLabs ke 2,55 kata/dtk tanpa kredit (default sejak 016; 2,4 di 010-015; dulu 2,65: 008 atempo 1,14, 009 1,21, 010 sempat 1,25 dan terdengar terlalu cepat).
+- `scripts/tighten-voice.mjs`: merapatkan voice ElevenLabs ke 2,85 kata/dtk tanpa kredit (default sejak 016; 2,4 di 010-015; dulu 2,65: 008 atempo 1,14, 009 1,21, 010 sempat 1,25 dan terdengar terlalu cepat).
 
 ## Gaya akta kelahiran + lilin umur (video 008, peta Indonesia 2D, tata letak gaya referensi 007)
 Mint pucat `#e6f2ec` + konfeti tipis, ungu tua `#5b2a86`/`#2e1a47`, kuning lilin `#f4b400`; Young Serif + Outfit. Jendela peta 1000x600 di y 400, panel kartu y 1040-1340, caption y 1395.
