@@ -5,18 +5,27 @@ Data (publik + privat) disinkronkan otomatis ke `data/youtube.db` oleh `scripts/
 
 ## Pelajaran aktif
 Aturan: maksimal 10 butir; perbarui atau hapus yang usang. Tiap butir diberi tingkat keyakinan dan jumlah video yang mendukungnya.
-**Status data (2026-11-30): d3 lengkap baru 3 Short baru (001, 002, 004; semua K0) + 2 video lama; `idx` belum ada (baseline butuh 5). Semua butir di bawah HIPOTESIS.** Jangan menyimpulkan dari kurang dari 5 video.
+**Status data (2026-12-07): d3 lengkap 14 Short baru (001, 002, 004-015) + 2 video lama; video panjang baru 1. Pelajaran HIPOTESIS kecuali disebut lain.** Jangan menyimpulkan dari kurang dari 5 video.
 
-- H1 (rendah, 2 video): topik jumlah penduduk/wilayah per pulau (19.228 views) jauh lebih laku daripada ekonomi/gaji kota (3.354 views). Rasio like hampir sama (2,4% vs 2,7%), jadi bedanya ada di jangkauan feed, bukan kualitas yang dirasakan penonton. Penyebab belum diketahui: topik, pembuka, durasi (1:18 vs 0:53), atau waktu upload. Butuh data Viewed vs Swiped Away untuk memisahkannya.
-- H2 (rendah): format "peringkat/perbandingan data Indonesia di peta" relatable; uji lagi dengan topik berbeda sebelum menjadikannya pola.
-- H3 (sedang, 2 video, data YouTube Analytics 2026-11-26): **video terlaris (Q_wNa5JrUEk, 19.203 views) 69,6% datang dari Pencarian YouTube**, hanya 16,4% dari feed Shorts; video UMK (3.354 views) 81,2% dari feed Shorts. Artinya keunggulan video penduduk tiap pulau kemungkinan besar karena **permintaan pencarian** ("jumlah penduduk tiap pulau"), bukan karena feed Shorts menyukainya; ini merevisi H1. Retensi justru lebih baik di video UMK (rata-rata ditonton 84,4% vs 68,2%). Aksi: judul/deskripsi memakai frasa yang dicari orang; sebagian topik dipilih karena ada permintaan pencarian yang awet (evergreen).
-  - Revisi 2026-11-30 (8 Short baru): di d3, Short baru mendapat **96% trafik dari feed Shorts**, pencarian hanya 2-4% (istilah pencarian kebanyakan acak, kecuali 006 "pulau jawa"). Jadi pencarian adalah ekor panjang (dilihat di d28), bukan pendorong d3. Judul berfrasa pencarian tetap dipakai, tapi pembuka/feed yang menentukan d3.
-- H4 (sedang, 3 video K1/005, data d3 BELUM lengkap): durasi pendek 31-43 dtk menaikkan % rata-rata ditonton jauh (005 99,5%, 006 88,9%, 007 94,5%) vs K0 42-55 dtk (median 72,9%), sementara engagedPct tidak berubah (50,9-54,3% vs 53,7%). Artinya durasi pendek memperbaiki isi/penyelesaian, bukan pembuka. Diputuskan saat K1 punya 5+ d3 lengkap (sekitar 2026-12-03/04).
-- H5 (sedang, 6 video): konversi subscriber Short baru rendah: sub per 1.000 views d3 0-0,8 (median K0 0,47) vs video lama 2,4-3,5 (umur panjang). Rasio like juga turun di K1 (0,5-0,7% vs K0 1,1-1,7%). Views naik lewat feed, tapi penonton feed lebih "lewat". Pantau sebagai pengaman; ajakan subscribe/seri belum diuji.
-- H6 (sedang, 1 video kuat): penutup yang meminta penonton menyebut daerahnya ("provinsiku pecahan dari...", 007: 27 komentar, mayoritas "aku lahir di ...") memicu komentar terbanyak; 010 ("Provinsimu jadi negara apa") mengulang pola (nama negara di komentar). Angle `kamu-di-mana` layak jadi penutup default untuk topik per provinsi.
+- H1 (rendah, `idx` d3): topik yang meledak = pemekaran provinsi (007: 10,5), "Jawa jadi negara" (006: 5,1), IKN di tengah? (011: 2,9), skala Sabang-Merauke (005: 2,6). Pilar saja tidak menjelaskan: sekuel di pilar yang sama bisa jatuh (008: 0,6; 014: 0,6).
+- H2 (sedang, 14 video): **durasi 31-36 dtk menaikkan % rata-rata ditonton** (K1 median 90% vs K0 74%), tetapi tidak memperbaiki pembuka (engagedPct 51% vs 54%).
+- H3 (sedang, 14 video): d3 ditentukan feed Shorts (92-96% trafik); pencarian 2-6% (ekor panjang, nilai di d28). Video lama terlaris 70% dari pencarian, jadi judul berfrasa pencarian tetap dipakai.
+- H4 (sedang, 14 video): engagedPct mentok di 47-58% (di luar 009 dan 012) apa pun hook-nya; pembuka belum terpecahkan (target 60%+).
+- H5 (rendah): sub per 1.000 views rendah (median K0 0,46, K1 0,35); lebih tinggi di 010, 014, 015 (1,4-1,8) tetapi hanya 2-6 subscriber per video.
+- H6 (sedang, 3 video: 007, 010, 013): penutup yang meminta penonton menyebut daerahnya memicu komentar terbanyak (0,1-0,5% views). Pakai untuk topik per provinsi/kabupaten.
+- H7 (rendah, bercampur topik dan tanggal): peta layar penuh (009, 012-015) `idx` median 0,43 vs jendela kotak (006-008, 010) 3,49; % ditonton 84% vs 91%. Perlu diuji bersih sebelum disimpulkan.
+- H8 (panjang, rendah, 1 video): L001 d7 29% ditonton (rata-rata 68 dtk), retensi 30 dtk 0,71, jatuh di detik ke-22 (masih di hook).
 
 ## Analisis mingguan (terbaru di atas)
 Jadwal: sekali seminggu, mencakup jendela yang sudah lengkap di data Analytics dan `analyzed`-nya kosong (Shorts d3/d28, video panjang d7/d28; `node scripts/yt-report.mjs --due`). Karena data Analytics tertinggal 2-3 hari, d3 sebuah Short siap sekitar hari ke-5/6. Analisis pertama: sekitar **2026-11-29/30** (001, 002, 004, lalu 005).
+
+### 2026-12-07
+- **Shorts**, d3 baru: 005-015 (11). 003 belum terlihat di API.
+  - Median K0 / K1 / K2 (n=4 / 8 / 2): engaged views 1.103 / 1.909 / 652; engagedPct 54,2 / 51,2 / 49,7%; % ditonton 74 / 90 / 65%; sub/1k 0,46 / 0,35 / 1,56; `idx` d3 - (hanya 005: 2,58) / 1,65 / 0,51.
+  - Diagnosis: pembuka tetap titik bocor (engagedPct tidak bergerak). K1 menang di isi (% ditonton +16 poin). K2 awalnya lebih lemah (jatuh di detik 5-8, loop tidak terjadi), baru 2 video.
+  - Anomali 012: 26 views, hanya 12% dari feed Shorts (praktis tidak didistribusikan); sebab tidak diketahui.
+  - Keputusan: K1 tetap [hipotesis] (K0 baru 4 video, `idx` K0 tidak ada), durasi 33-37 dtk jadi nilai aktif. K2 lanjut sampai 5+ video. Gaya referensi: 007 dan 005.
+- **Video panjang**: L001 d7: 217 views, sekitar 4,1 jam tonton, 29% ditonton, retention30s 0,71, `dropSec` 22, trafik sub 72% / disarankan 21% / pencarian 4%, 0 subscriber. `idx` kosong (n=1). LK1 belum mulai (L002 belum dibuat).
 
 ### 2026-11-30 (analisis pertama)
 - **Shorts**, d3 lengkap: 001, 002, 004 (K0). Belum lengkap: 005-011 (7 jendela; data Analytics s.d. 2026-11-27). 003 belum terlihat di API.

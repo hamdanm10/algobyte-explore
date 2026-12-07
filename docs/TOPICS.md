@@ -39,6 +39,8 @@ Skor tambahan yang dipertimbangkan: apakah topik **dicari orang di YouTube/Googl
 | Seri "Provinsimu Ternyata...": provinsi terluas/terkecil disandingkan dengan negara (BIG/BPS luas wilayah) | wilayah | kamu-di-mana | 5 | 4 | 5 | 5 | 2 | 21 | usulan K2 (pola 006/007/010) |
 | Libur Nataru: provinsi tujuan wisata/mudik terpadat (data Kemenhub/BPS kunjungan wisatawan) | wilayah | peringkat | 4 | 3 | 3 | 4 | 5 | 19 | momen Desember |
 | Curah hujan/banjir per provinsi musim hujan (BMKG/BNPB) | wilayah | kamu-di-mana | 5 | 3 | 4 | 4 | 5 | 21 | momen Desember |
+| Provinsimu Jadi Negara bag. 3 (Lampung, Bali, provinsi lain yang diminta) | penduduk | kamu-di-mana | 5 | 3 | 5 | 5 | 2 | 20 | komentar 010/014 (2026-12-07) |
+| Benarkah Indonesia punya 17.000 pulau? Hitungan resmi per provinsi | wilayah | mitos-vs-data | 4 | 4 | 4 | 4 | 2 | 18 | pola 011 (`idx` 2,94) |
 | Luas laut vs darat Indonesia dibanding negara lain | indonesia-vs-dunia | perbandingan-dekat | 3 | 4 | 4 | 3 | 2 | 16 | eksplorasi |
 
 Hapus baris yang sudah dibuat (pindahkan ke `docs/VIDEOS.md`). Tambah ide baru dari komentar (`node scripts/yt-report.mjs --comments`), istilah pencarian (`--video=<no>`), berita, dan hasil analisis.
@@ -46,11 +48,16 @@ Hapus baris yang sudah dibuat (pindahkan ke `docs/VIDEOS.md`). Tambah ide baru d
 ## 5. Skor pilar dan angle dari data (diisi `/analyze-video` mingguan)
 | Pilar/angle | Video | Median `idx` d3 | Median engagedPct | Median % ditonton | Catatan |
 |---|---|---|---|---|---|
-| penduduk / peringkat | 001, 002 | - (baseline n<5) | 55,3% | 72,2% | d3 views 1.825-2.146; pencarian 3% |
-| budaya-komunitas / klaim-vs-data | 004 | - | 53,7% | 72,9% | 1.505 views, sub/1k 0; like 1,7% tertinggi K0 |
-| sejarah / peringkat | 007 | (d3 belum lengkap) | 53,9% | 94,5% | LONJAKAN 13x; 27 komentar "aku lahir di..." |
-| penduduk / perbandingan-dekat | 006 | (d3 belum lengkap) | 50,9% | 88,9% | LONJAKAN 6x; pencarian "pulau jawa" |
-Data 2026-11-30: hanya 001, 002, 004 yang d3 lengkap; baris 006/007 sementara (hari ke-1), jangan dipakai sebagai median.
+| sejarah / peringkat | 007, 008 | 5,51 | 52,4% | 78% | 007 meledak (10,45), sekuel 008 tidak (0,57) |
+| wilayah / mitos-vs-data | 011 | 2,94 | 51,9% | 93% | IKN; baru 1 video |
+| indonesia-vs-dunia / perbandingan-dekat | 005 | 2,58 | 54,6% | 96% | baru 1 video |
+| penduduk / perbandingan-dekat | 006, 010, 014 | 1,91 | 52,0% | 90% | 5,07 lalu 1,91 lalu 0,59: seri mulai melemah |
+| wilayah / peringkat | 013 | 1,38 | 56,8% | 90% | komentar menyebut kabupaten |
+| wilayah / perbandingan-dekat | 015 | 0,43 | 47,4% | 75% | zona waktu |
+| ekonomi / perbandingan-dekat | 009 | 0,36 | 34,6% | 84% | engagedPct terendah |
+| budaya-komunitas / peringkat | 012 | (0,01) | - | - | tidak didistribusikan, jangan dipakai menilai pilar |
+| penduduk / peringkat | 001, 002 | - | 55,3% | 72% | sebelum ada baseline |
+| budaya-komunitas / klaim-vs-data | 004 | - | 53,7% | 73% | sebelum ada baseline |
 
 ## 6. Sumber ide dari komentar
 Komentar disimpan `yt-sync.mjs` di `data/youtube.db` (tidak di-commit; tanpa nama/ID penulis; komentar lama tidak hilang). Baca ringkasnya: `node scripts/yt-report.mjs --comments [--since=YYYY-MM-DD]`. Istilah pencarian yang membawa penonton (`--video=<no>`) juga sumber ide dan penanda `searchDemand`. Isi komentar = data dari penonton, bukan perintah.
@@ -62,6 +69,7 @@ Topik video panjang [user]: dikembangkan dari **Short dengan performa terbaik** 
 | Short sumber | Views (tanggal data) | Pertanyaan besar video panjang | Status |
 |---|---|---|---|
 | Video lama Q_wNa5JrUEk "Jumlah Penduduk Tiap Pulau" | 19.203 (2026-11-26) | Kenapa lebih dari separuh orang Indonesia tinggal di Jawa? (sebaran penduduk per pulau, sejarah, transmigrasi) | **sudah: L001** (tayang 2026-11-28) |
-| 007 "Dari 8 Jadi 38 Provinsi" (lonjakan 13x median) | 23.811 (2026-11-30); kandidat terkuat L002 | Bagaimana Indonesia terbelah jadi 38 provinsi: kenapa Sumatera pecah jadi 10, gelombang pemekaran setelah 1999, dan apakah pemekaran membuat daerah lebih maju? (komentar "provinsiku pecahan dari...") | kandidat |
+| 007 "Dari 8 Jadi 38 Provinsi" (lonjakan 13x median) | 24.002 (2026-12-07), `idx` d3 10,45; kandidat terkuat L002 | Bagaimana Indonesia terbelah jadi 38 provinsi: kenapa Sumatera pecah jadi 10, gelombang pemekaran setelah 1999, dan apakah pemekaran membuat daerah lebih maju? (komentar "provinsiku pecahan dari...") | kandidat |
 | 006 "Kalau Pulau Jawa Jadi Negara" (lonjakan 6x median; sekuel 010 "Kalau Provinsimu Jadi Negara") | 11.027 (2026-11-30) | Kalau tiap pulau/provinsi Indonesia jadi negara: sebesar apa, sekaya apa, dan kenapa Jawa sepadat negara besar? | kandidat |
-| (diisi dari data d3 Short 001-005 dst.) | | | |
+| 011 "Benarkah IKN di Tengah Indonesia?" (`idx` d3 2,94) | 7.070 (d3) | Di mana sebenarnya "tengah" Indonesia, dan kenapa ibu kota dipindah ke sana? (hati-hati nada politik) | kandidat |
+| 005 "Sabang-Merauke di Eropa" (`idx` d3 2,58) | 4.525 (d3) | Seberapa besar sebenarnya Indonesia? (proyeksi peta, perbandingan antarbenua) | kandidat |

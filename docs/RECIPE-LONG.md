@@ -44,8 +44,8 @@ Satu video per minggu, jadi satu kelompok = **1 variabel untuk 3-4 video panjang
 
 | Kelompok | Video | Yang diuji | Pembanding | Metrik utama | Status |
 |---|---|---|---|---|---|
-| LK0 | L001 | baseline (resep awal: animasi jarang, SFX 2-4/menit, 7:21) | - | baseline | selesai produksi (2026-11-28) |
-| LK1 | L002-L004 (mulai L002, 2026-12-04) | **visual hidup**: kerapatan animasi + SFX 6-10/menit [user], durasi 8-10 menit (L003+ boleh 10-14 bila syarat durasi terpenuhi) | LK0 (L001) | % ditonton, rata-rata durasi ditonton, retention30s, `dropSec`; jam tonton d7/d28 | rencana |
+| LK0 | L001 | baseline (resep awal: animasi jarang, SFX 2-4/menit, 7:21) | - | baseline | d7 dianalisis 2026-12-07: 217 views, 4,1 jam tonton, 29% ditonton (68 dtk), retention30s 0,71, `dropSec` 22, sub/1k 0 |
+| LK1 | L002-L004 (mulai L002, 2026-12-04) | **visual hidup**: kerapatan animasi + SFX 6-10/menit [user], durasi 8-10 menit (L003+ boleh 10-14 bila syarat durasi terpenuhi) | LK0 (L001) | % ditonton, rata-rata durasi ditonton, retention30s, `dropSec`; jam tonton d7/d28 | belum mulai (L002 belum dibuat per 2026-12-07) |
 Ide berikutnya: durasi 8-10 vs 10-14 menit (setelah LK1, dengan syarat di tabel bagian 2); hook dengan cuplikan hasil akhir vs pertanyaan saja; satu voice AI Studio vs voice lain.
 
 ## 5. Aturan keputusan (dijalankan oleh `/analyze-video`)
@@ -56,6 +56,7 @@ Ide berikutnya: durasi 8-10 vs 10-14 menit (setelah LK1, dengan syarat di tabel 
 - Masukan user selalu menang atas data.
 
 ## 6. Riwayat perubahan resep (terbaru di atas)
+- 2026-12-07: L001 d7 dianalisis (1 video, tidak ada perubahan label). Catatan untuk hook L002 [hipotesis]: retensi jatuh di detik ke-22, jadi beri potongan jawaban pertama sebelum detik ke-20. Syarat naik durasi di L003 tidak berubah.
 - 2026-12-01: [user] video panjang L001 terasa kaku/banyak scene diam: aturan **kerapatan animasi** baru (tak ada frame diam, perubahan tiap 3-5 dtk, ganti scene tiap 15-25 dtk, reveal per kata) dan SFX naik dari 2-4 ke 6-10 cue/menit + ambience. Durasi bertahap: L002 8-10 menit, 10-14 menit di L003 bila % ditonton 45%+ dan rata-rata tonton di atas 3 menit (L001: 37,5%, 1:44).
 - 2026-11-27: caption wajib tampil di video panjang [user] (sebelumnya [hipotesis] tanpa caption di layar, hanya .srt); L001 dirender ulang dengan caption.
 - 2026-11-27: tag ekspresi DIHAPUS dari naskah video panjang [user: hasilnya jelek]; sempat diwajibkan di hari yang sama. Audio wajib per bab.
