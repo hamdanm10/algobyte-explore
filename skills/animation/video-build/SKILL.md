@@ -7,7 +7,7 @@ description: >-
 # Pola membangun komposisi video
 
 Dibaca saat tahap Visual di `/create-short-video` dan `/create-long-video`. Folder video dihapus setelah dikemas ke D:, jadi pola reusable ada di sini dan di `src/shared/`.
-**Koordinat dan tata letak di bagian gaya per video (002, 003, 004, 005, 006, 007) adalah CONTOH teknik, bukan template:** tata letak wajib divariasikan (`skills/workflow/recipe-short/SKILL.md` bagian 3). Video 002-007 hampir semuanya memakai susunan yang sama (judul atas, peta di jendela kotak tengah, panel angka, caption): jangan diulang kecuali video eksploitasi yang sengaja mengikuti gaya referensi (selama K2 tetap peta layar penuh, resep bagian 3).
+**Koordinat dan tata letak di bagian gaya per video (002, 003, 004, 005, 006, 007) adalah CONTOH teknik, bukan template:** tata letak wajib divariasikan (`skills/workflow/recipe-short/SKILL.md` bagian 3). Video 002-007 hampir semuanya memakai susunan yang sama (judul atas, peta di jendela kotak tengah, panel angka, caption): jangan diulang. Semua Short sekarang memakai peta penuh satu layar [user], termasuk video eksploitasi.
 Bagian di bawah ditulis untuk **Shorts 1080x1920** (koordinat, area aman, watermark). Untuk video panjang 1920x1080, bagian "Video panjang" di akhir menimpa aturan tata letak Shorts; teknik peta/kamera/gaya tetap bisa dipakai.
 
 ## Struktur folder video `src/videos/NNN-slug/`
@@ -108,7 +108,7 @@ Kertas `#efe3c8` + vignette radial, laut bergaris tipis, arsiran 45 derajat di a
 - Thumbnail memakai komponen peta video pada frame tertentu: bungkus dengan `<Sequence from={-frame} layout="none">`.
 
 ## Alat bersama sejak 008-009
-- `src/shared/lib/camera.ts`: `cameraAt(frame, stops)` (x,y linear, s logaritmik, ease inOut), `camTransform(cam, layarX, layarY)`, `fitBox(box, W, H, pad)`, `unionBox`. Dipakai ulang, jangan menulis interpolasi kamera sendiri.
+- `src/shared/lib/camera.ts`: `cameraAt(frame, stops)` (x,y linear, s logaritmik, ease inOut), `camTransform(cam, layarX, layarY)`, `fitBox(box, W, H, pad)`, `unionBox`. Dipakai ulang, jangan menulis interpolasi kamera sendiri (untuk putar/miring pakai `camera3d.ts`).
 - `src/shared/lib/cue.ts`: `cueFrame(captions, seg, "frasa")` = frame saat frasa diucapkan (dari `captions.json`; angka ditulis seperti caption, mis. "61juta" untuk "6,1 juta"). Di `data.ts`: `cue = (seg, frasa) => T.segStart[seg] + cueFrame(...)`. Frasa yang tidak ketemu melempar error.
 - Thumbnail dari komponen peta video: ekspor komponennya dan bungkus `<Sequence from={-frame} layout="none">`.
 - `scripts/tighten-voice.mjs`: merapatkan voice ElevenLabs ke 2,85 kata/dtk tanpa kredit (default sejak 016; 2,4 di 010-015; dulu 2,65: 008 atempo 1,14, 009 1,21, 010 sempat 1,25 dan terdengar terlalu cepat).
@@ -124,6 +124,14 @@ Peta Indonesia TANPA bingkai mengisi layar (laut bergaris diagonal), titik fokus
 - Choropleth: kuning pucat ke hijau (2,6-4,7 juta), di atas 5 juta hijau tua; provinsi tanpa data = arsir abu (`<pattern>`), disebut di kartu sumber.
 - Pin label melayang (kotak warna + garis ke titik provinsi) dihitung di koordinat layar dari kamera.
 - Isi slip berganti per segmen (angka berputar, batang 3 bulan terisi 2,36, daftar 5 terendah + lencana JAWA, catatan UMP vs UMK).
+
+## Gerak kamera per adegan (Shorts, [user] 2026-12-07)
+Tiap segmen voice = satu adegan dengan gerak kamera sendiri. Pakai `src/shared/lib/camera3d.ts` (`camera3dAt`, `toScreen3d`: x, y, skala, putaran, kemiringan).
+- Dua stop per adegan: tiba (`segStart + 18`, ease) lalu gerak lanjutan sampai akhir adegan (`linear: true`), sehingga kamera tidak pernah diam.
+- Contoh yang disetujui: menukik lalu geser ke kanan menyusuri Jawa; putar 43 derajat agar Sumatera berdiri tegak lalu meluncur; masuk sambil berputar (Sulawesi); mundur memperlihatkan luas (Kalimantan); miring 46 derajat sambil terbang ke timur (Bali-Nusa Tenggara); dari dekat lalu melebar (Papua); seluruh Indonesia di penutup. Ini contoh, variasikan antar video.
+- Lapisan peta dibuat jauh lebih besar dari layar (2600x4600) agar tepi tidak terlihat saat miring/berputar. Label dan ikon digambar di ruang layar dengan `toScreen3d`.
+- Penghitung besar menampilkan "?" sampai angkanya diucapkan, bukan "0".
+- Kelemahan yang terlihat di demo: angka besar di atas menutupi ujung pulau yang tegak (Sumatera), dan pulau tipis (Nusa Tenggara) membuat layar terasa kosong.
 
 ## Video panjang (16:9, `/create-long-video`)
 - **Nama:** folder `src/videos/long-NNN-slug/` dan `out/long-NNN-slug/`; komposisi `long-NNN-slug` (1920x1080, 30 fps) dan `long-NNN-thumbnail` (1280x720, durasi 1 frame cukup). Awalan `long-` wajib: `package-video.mjs` memakai awalan ini untuk mengemas ke `videos\long\`.
@@ -170,7 +178,7 @@ Kertas biru keabuan `#e4ecef` + grid, laut `#cddde4` bergelombang (`<pattern>`),
 - Hitungan sendiri: titik tengah kotak ujung wilayah (Sabang 95,32 BT, batas timur 141,02 BT, Miangas 5,57 LU, Ndana/Rote 11,0 LS) = (118,17; -2,715); rata-rata jarak haversine ke 38 ibu kota provinsi (IKN 1.256 km, Jakarta 1.431 km); pusat penduduk = rata-rata vektor 3D koordinat ibu kota berbobot penduduk SP2020 = (110,17; -4,83).
 - Label penutup yang saling menimpa: sembunyikan label km di peta saat papan skor sudah menampilkannya.
 
-## Peta layar penuh + kartu melayang (video 012-013, eksperimen [user] 2026-11-30)
+## Peta layar penuh + kartu melayang (aturan tetap [user] 2026-12-07; pertama dipakai 012-013)
 - **Peta penuh layar:** gambar negara tetangga dari `src/shared/lib/neighbors.ts` (`NEIGHBORS`, koordinat sama dengan `map.ts`) + `graticule(5)` putus-putus di laut, supaya tidak ada ruang kosong di atas/bawah Indonesia (Asia di atas, Australia di bawah). Zoom kamera lebih rapat (peta boleh terpotong di sisi layar). Kotak kamera dari `fitBox`, lalu kalikan `s` (mis. 1,45) untuk memenuhi tinggi.
 - **Animasi lain di atas peta, bukan panel terpisah:** kartu angka yang menempel ke titik peta dan ikut kamera (posisi layar = `AX + (x - cam.x) * cam.s`), garis penunjuk + titik; papan/rambu melayang di laut di bawah daratan (y sekitar 1035-1340, di atas caption 1390).
 - `Freeze` tidak bekerja di komposisi thumbnail 1 frame: buat komposisi thumbnail sepanjang video (`durationInFrames={T.total}`) dan render still di frame pilihan. Teks thumbnail di atas peta gelap perlu kartu latar.

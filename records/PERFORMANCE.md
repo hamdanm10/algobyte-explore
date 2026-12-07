@@ -13,7 +13,7 @@ Aturan: maksimal 10 butir; perbarui atau hapus yang usang. Tiap butir diberi tin
 - H4 (sedang, 14 video): engagedPct mentok di 47-58% (di luar 009 dan 012) apa pun hook-nya; pembuka belum terpecahkan (target 60%+).
 - H5 (rendah): sub per 1.000 views rendah (median K0 0,46, K1 0,35); lebih tinggi di 010, 014, 015 (1,4-1,8) tetapi hanya 2-6 subscriber per video.
 - H6 (sedang, 3 video: 007, 010, 013): penutup yang meminta penonton menyebut daerahnya memicu komentar terbanyak (0,1-0,5% views). Pakai untuk topik per provinsi/kabupaten.
-- H7 (rendah, bercampur topik dan tanggal): peta layar penuh (009, 012-015) `idx` median 0,43 vs jendela kotak (006-008, 010) 3,49; % ditonton 84% vs 91%. Perlu diuji bersih sebelum disimpulkan.
+- H7 (rendah, bercampur topik dan tanggal): peta layar penuh (009, 012-015) `idx` median 0,43 vs jendela kotak (006-008, 010) 3,49; % ditonton 84% vs 91%. Perlu diuji bersih sebelum disimpulkan. 2026-12-07: user memutuskan peta penuh layar tetap dipakai.
 - H8 (panjang, rendah, 1 video): L001 d7 29% ditonton (rata-rata 68 dtk), retensi 30 dtk 0,71, jatuh di detik ke-22 (masih di hook).
 
 ## Analisis mingguan (terbaru di atas)

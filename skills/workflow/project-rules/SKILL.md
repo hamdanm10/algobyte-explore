@@ -20,7 +20,7 @@ Channel YouTube (Shorts + video panjang) "map animation, edukasi visual" bahasa 
 - Skill `youtube` di `~/.claude/skills/youtube/` (global). Tool di mesin: Node 24, Python 3.14 (`python3 -I` untuk file tidak tepercaya), ffmpeg/ffprobe, curl, GPU lewat `/dev/dxg`.
 
 ## Git
-- Repo: `git@github.com:hamdanm10/algobyte-explore.git` (branch utama `main`). Eksperimen/fitur baru di branch terpisah.
+- Repo: `git@github.com:hamdanm10/algobyte-explore.git` (branch utama `main`). Eksperimen/fitur baru di branch terpisah, termasuk fitur kecil [user 2026-12-07].
 - Pesan commit **bahasa Inggris** dengan prefiks Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:` ...).
 - **Jangan menambahkan Claude sebagai author/co-author** (tanpa trailer `Co-Authored-By`).
 - Jangan commit `.env` atau hasil render (`out/`).

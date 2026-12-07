@@ -35,7 +35,8 @@ Label asal tiap pengaturan:
 | Topik | data wilayah/penduduk Indonesia | [hipotesis] H1 (2 video lama) | - |
 | Tema terang/gelap | terang | [hipotesis] (002, 005) | 005 |
 | Jenis peta | bebas (2D datar, 3D miring, globe). Video eksplorasi tidak boleh sama dengan Short sebelumnya; video eksploitasi mengikuti keluarga gaya referensi, jadi boleh sama | belum diuji | - |
-| Tata letak peta | **eksperimen [user] 2026-11-30: peta layar penuh + animasi melayang di atas peta** (bukan jendela kotak/panel terpisah); diuji di 012-013, usulan variabel K2 | **[user]** eksperimen | 012 |
+| Tata letak peta | **peta penuh satu layar** + animasi melayang di atas peta (bukan jendela kotak/panel terpisah) | **[user]** 2026-12-07 (tetap, bukan eksperimen lagi) | 012 |
+| Gerak kamera | **tiap adegan berbeda** agar penonton tidak jenuh, tetap map animation: menukik/zoom in, geser menyusuri pulau, putar, miring 3D, mundur memperlihatkan luas, dsb. Pilihan gerak bebas ditentukan Claude; dua adegan berurutan tidak memakai gerak yang sama | **[user]** 2026-12-07 (disetujui dari demo "100 orang") | 016 |
 | Caption | per kata, tengah bawah (y sekitar 1400), putih stroke gelap, sorot kuning | [hipotesis] (002-005) | 002 |
 | Musik | `calm-explainer-01`, **volume 0,20** (tulis `volume={0.2}` di `<Music>`; volume katalog 0,10 terlalu pelan, hampir tidak terdengar di HP). Voice tetap harus jelas di atas musik: cek dengar di HP/speaker kecil | **[user]** 2026-11-27 | 008 |
 | SFX | 8-14 cue: whoosh tiap pindah kamera, pop untuk label, impact di klimaks, sting di penutup | [hipotesis] | 005 |
@@ -46,13 +47,13 @@ Label asal tiap pengaturan:
 ## 3. Gaya visual: referensi dari data + variasi
 - **Selalu map animation** (peta sebagai visual utama; boleh dicampur grafik lain). Di dalam itu, gaya yang benar-benar baru selalu boleh **[user]**.
 - **Tiga lapis gaya** (dicatat terpisah di log `visual`):
-  - **Keluarga gaya** = jenis peta, tema, gerak kamera, cara reveal.
+  - **Keluarga gaya** = jenis peta, tema, cara reveal. Gerak kamera TIDAK termasuk: bebas dan berbeda tiap adegan [user], juga di video eksploitasi.
   - **Tata letak** (`visual.layout`) = susunan layar: ukuran/posisi peta (jendela kotak, layar penuh, keluar bingkai, layar terbelah, peta di belakang teks, dsb.), letak judul, panel angka, caption.
   - **Kulit** = palet + pasangan font + elemen khas (dekorasi).
 - **Pembagian per batch [user 2026-11-27]**, sejalan dengan topik di `topics/TOPICS.md` bagian 3:
-  - **Video eksploitasi** mengikuti data: memakai **keluarga gaya + tata letak dari gaya referensi** terbaik (tabel di bawah). Selama tabel masih kosong, ambil dari Short dengan `idx` d3 tertinggi sejauh ini (`node scripts/yt-report.mjs --table --format=short`) dan tulis "gaya referensi sementara: NNN" di GATE 1.
+  - **Video eksploitasi** mengikuti data: memakai **keluarga gaya dari gaya referensi** terbaik (tabel di bawah; tata letak tetap peta penuh layar). Selama tabel masih kosong, ambil dari Short dengan `idx` d3 tertinggi sejauh ini (`node scripts/yt-report.mjs --table --format=short`) dan tulis "gaya referensi sementara: NNN" di GATE 1.
   - **Video eksplorasi** bereksperimen dengan gaya: **keluarga gaya ATAU tata letak baru** yang belum pernah dipakai (tetap map animation).
-- **Selama K2 [user 2026-12-07]:** semua video memakai peta layar penuh, dan ini mengalahkan tata letak gaya referensi. Video eksploitasi hanya mengambil **keluarga gaya** dari referensi. Aturan variasi tata letak di bawah dinilai dari susunan di atas peta (judul, panel, kartu, caption).
+- **Semua Short memakai peta penuh layar [user 2026-12-07]**, mengalahkan tata letak gaya referensi (jendela kotak di tabel tidak dipakai lagi). Aturan variasi tata letak di bawah dinilai dari susunan di atas peta (judul, panel, kartu, caption).
 - **Gaya referensi:** video yang views/retensinya jauh di atas median (aturan bagian 5) masuk tabel di bawah. Video eksperimen gaya yang menang (eksplorasi) juga bisa naik jadi gaya referensi.
 - **Variasi tata letak [user 2026-11-27]:** tata letak 2 video dalam satu batch wajib berbeda, dan video eksplorasi tidak boleh memakai tata letak yang sama dengan Short mana pun dalam 10 video terakhir. Catatan tata letak di `skills/animation/video-build/SKILL.md` adalah contoh teknik, BUKAN template untuk disalin. Batasan tetap yang berlaku untuk semua tata letak: area watermark kiri atas, sekitar 15-20% bawah layar dan sisi kanan tertutup UI Shorts (jangan taruh teks penting di sana), caption tidak menimpa teks lain.
 - **Kulit visual wajib beda dari 10 Short terakhir**, termasuk video eksploitasi yang meniru gaya referensi: kombinasi palet + pasangan font + elemen khas tidak boleh sama dengan salah satu dari 10 Short terakhir (`node scripts/recent-styles.mjs`). Dalam satu batch harian, 2 video berbeda kulitnya.
@@ -87,6 +88,7 @@ Ide kelompok berikutnya: tema gelap vs terang; judul pertanyaan vs judul angka; 
 - Bandingkan di umur yang sama (d3 dengan d3, d28 dengan d28). Video dalam satu hari saling berebut penonton: bandingkan per kelompok, bukan video satu lawan satu.
 
 ## 6. Riwayat perubahan resep (terbaru di atas)
+- 2026-12-07: **peta penuh satu layar jadi aturan tetap** dan **gerak kamera berbeda tiap adegan** [user], setelah melihat demo 30 dtk "Indonesia cuma 100 orang". Diputuskan walau data awal layar penuh lebih lemah (H7, bercampur topik). Layar penuh bukan lagi variabel K2; gerak per adegan berlaku mulai 016.
 - 2026-12-07: tempo voice Shorts menjadi **2,85 kata/dtk** [user], dipilih setelah mendengar contoh (ElevenLabs `speed` 1,15 + `atempo` 1,137); jumlah kata menjadi 94-104 agar durasi tetap 33-37 dtk. Menggantikan 2,55 sebelum sempat dipakai di video. Saat menilai K2, pisahkan 014-015 (2,4) dari 016+.
 - 2026-12-07: dua aturan yang bentrok diselaraskan [user]: selama K2 peta layar penuh mengalahkan tata letak gaya referensi; jumlah kata 80-85 menjadi 85-92 agar durasi 33-37 dtk tercapai pada 2,55 kata/dtk.
 - 2026-12-07: tempo voice Shorts naik dari 2,4 ke **2,55 kata/dtk**, jeda antar segmen 0,12 ke 0,05 dtk, jeda dalam segmen 0,25 ke 0,15 dtk [user]: terlalu banyak jeda, penonton bisa kabur. Mulai 016, di tengah K2: saat menilai K2, pisahkan 014-015 (2,4) dari 016+.
