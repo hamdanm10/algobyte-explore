@@ -10,7 +10,7 @@ description: >-
 
 Dibaca oleh `/create-short-video` SEBELUM merancang video; diperbarui oleh `/analyze-video` dan oleh masukan user.
 **Khusus Shorts (9:16).** Video panjang memakai `skills/workflow/recipe-long/SKILL.md`; resep di file ini tidak berlaku untuk video panjang.
-Produksi: **batch 2 video per hari**, tayang **18.45 dan 19.45 WIB**. Setiap video = resep ini + perubahan yang sedang diuji oleh **kelompok eksperimen** (bagian 4).
+Produksi: **batch 2 video per hari**, tayang **18.45 dan 20.45 WIB**. Setiap video = resep ini + perubahan yang sedang diuji oleh **kelompok eksperimen** (bagian 4).
 Topik dan tema: `topics/TOPICS.md`.
 Data mentah per video: `records/production-log.jsonl` (satu baris JSON per video, pengaturan + ciri konten; Shorts = `"format": "short"`; metrik di `data/youtube.db`, dibaca lewat `scripts/yt-report.mjs`). Cerita/diagnosis: `records/PERFORMANCE.md`.
 
@@ -44,7 +44,7 @@ Baris berlabel [hipotesis] adalah titik awal untuk video eksploitasi. Video eksp
 | Musik | `calm-explainer-01`, **volume 0,20** (tulis `volume={0.2}` di `<Music>`; volume katalog 0,10 terlalu pelan, hampir tidak terdengar di HP). Voice tetap harus jelas di atas musik: cek dengar di HP/speaker kecil | **[user]** 2026-11-27 | 008 |
 | SFX | 12-18 cue (mengikuti adegan tiap 4-5 dtk): whoosh tiap pindah kamera, pop untuk label, impact di klimaks, sting di penutup | [hipotesis] | 005 |
 | Judul | pertanyaan/klaim + angka atau tempat yang dikenal, maks sekitar 60 karakter | [hipotesis] | 005 |
-| Jadwal upload | **2 video/hari, 18.45 dan 19.45 WIB, tayang HARI ITU JUGA** (batch dibuat dan tayang di hari `/create-short-video` dijalankan, user 2026-11-28) (dijadwalkan di YouTube Studio; tanggal+jam ditulis di `metadata.md`); slot dicatat di log (`uploadSlot`) | **[user]** 2026-11-27; Claude boleh mengusulkan jam lain dari data, user yang memutuskan | - |
+| Jadwal upload | **2 video/hari, 18.45 dan 20.45 WIB, tayang HARI ITU JUGA** (batch dibuat dan tayang di hari `/create-short-video` dijalankan, user 2026-11-28) (dijadwalkan di YouTube Studio; tanggal+jam ditulis di `metadata.md`); slot dicatat di log (`uploadSlot`) | **[user]** 2026-12-07; Claude boleh mengusulkan jam lain dari data, user yang memutuskan | - |
 | Ekspor | `.mp4`, `.srt` (bahasa Indonesia), `thumbnail.png`, `metadata.md` ke `D:\Hamdan\Contents\algobyte-explore\videos\short\NNN-nama\` | **[user]** 2026-11-27 | - |
 
 ## 3. Gaya visual: referensi dari data + variasi
@@ -85,13 +85,14 @@ Ide kelompok berikutnya: tema gelap vs terang; judul pertanyaan vs judul angka; 
 - Bandingkan **median kelompok** dengan median kelompok sebelumnya (minimal 5 video berdata per kelompok; kurang dari itu tetap [hipotesis]).
 - Kelompok yang diuji **lebih baik** bila median `idx` d3 naik 0,25 atau lebih dibanding kelompok pembanding DAN subscriber per 1.000 views tidak turun. Metrik diagnosis menjelaskan sebabnya (patokan selisih berarti: metrik pembuka +5 poin, % ditonton +8 poin); diagnosis yang membaik tanpa `idx` naik tetap [hipotesis]. Bila lebih baik: label naik ke [terbukti 1]. Bila terulang di kelompok lain: [terbukti 2] dan **masuk resep tetap**.
 - **Gaya referensi / sekuel topik:** video dengan `idx` d3 2,0 atau lebih DAN `engagedPct` (atau Viewed vs Swiped Away) tidak di bawah median. Lonjakan di hari 0-7 (`yt-report.mjs` status) cukup untuk sekuel topik, belum untuk gaya referensi.
-- **Slot jam:** setelah minimal 2 minggu, bandingkan median `idx` d3 per slot (18.45/19.45); usulkan jam lain ke user hanya bila selisihnya konsisten.
+- **Slot jam:** setelah minimal 2 minggu, bandingkan median `idx` d3 per slot (18.45/20.45; data slot 19.45 sampai video 015 tidak digabung dengan 20.45); usulkan jam lain ke user hanya bila selisihnya konsisten.
 - **Lebih buruk** dengan selisih yang sama: kembalikan ke nilai sebelumnya, catat di "Riwayat" sebagai "sudah dicoba, kurang".
 - Selisih kecil: tetap [hipotesis], boleh diuji lagi dengan topik lain.
 - Masukan user selalu menang atas data; data hanya mengusulkan perubahan, user memutuskan di GATE 1.
 - Bandingkan di umur yang sama (d3 dengan d3, d28 dengan d28). Video dalam satu hari saling berebut penonton: bandingkan per kelompok, bukan video satu lawan satu.
 
 ## 6. Riwayat perubahan resep (terbaru di atas)
+- 2026-12-07: slot kedua Shorts pindah dari 19.45 ke **20.45 WIB** [user], agar dua video tidak terlalu berdekatan. Berlaku mulai 017.
 - 2026-12-07: **K2 ditutup di 015, K3 mulai 016** [user]: tempo dan gerak kamera berubah, jadi 014-015 tidak bisa digabung dengan video berikutnya. SFX naik dari 8-14 ke 12-18 cue mengikuti adegan tiap 4-5 dtk.
 - 2026-12-07: **peta penuh satu layar jadi aturan tetap** dan **gerak kamera berbeda tiap adegan** [user], setelah melihat demo 30 dtk "Indonesia cuma 100 orang". Diputuskan walau data awal layar penuh lebih lemah (H7, bercampur topik). Layar penuh bukan lagi variabel K2; gerak per adegan berlaku mulai 016.
 - 2026-12-07: tempo voice Shorts menjadi **2,85 kata/dtk** [user], dipilih setelah mendengar contoh (ElevenLabs `speed` 1,15 + `atempo` 1,137); jumlah kata menjadi 94-104 agar durasi tetap 33-37 dtk. Menggantikan 2,55 sebelum sempat dipakai di video. Saat menilai K2, pisahkan 014-015 (2,4) dari 016+.
