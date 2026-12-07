@@ -1,10 +1,16 @@
+---
+name: recipe-short
+description: >-
+  Resep aktif Shorts: pengaturan, gaya referensi, antrian eksperimen, aturan keputusan. Baca sebelum merancang Short atau saat analisis.
+---
+
 # Resep aktif SHORTS (titik awal setiap Short baru)
 
 Dibaca oleh `/create-short-video` SEBELUM merancang video; diperbarui oleh `/analyze-video` dan oleh masukan user.
-**Khusus Shorts (9:16).** Video panjang memakai `docs/RECIPE-LONG.md`; resep di file ini tidak berlaku untuk video panjang.
+**Khusus Shorts (9:16).** Video panjang memakai `skills/workflow/recipe-long/SKILL.md`; resep di file ini tidak berlaku untuk video panjang.
 Produksi: **batch 2 video per hari**, tayang **18.45 dan 19.45 WIB**. Setiap video = resep ini + perubahan yang sedang diuji oleh **kelompok eksperimen** (bagian 4).
 Topik dan tema: `topics/TOPICS.md`.
-Data mentah per video: `docs/production-log.jsonl` (satu baris JSON per video, pengaturan + metrik; Shorts = `"format": "short"`). Cerita/diagnosis: `docs/PERFORMANCE.md`.
+Data mentah per video: `records/production-log.jsonl` (satu baris JSON per video, pengaturan + metrik; Shorts = `"format": "short"`). Cerita/diagnosis: `records/PERFORMANCE.md`.
 
 Label asal tiap pengaturan:
 - **[user]** = keputusan/preferensi user, langsung berlaku tanpa menunggu data. Hanya diubah bila user minta.
@@ -88,6 +94,6 @@ Ide kelompok berikutnya: tema gelap vs terang; judul pertanyaan vs judul angka; 
 - 2026-11-28: batch Short tayang di hari command dijalankan, bukan besok [user]; video panjang dibuat Jumat, tayang Sabtu [user]. Voice dirapatkan dengan `scripts/tighten-voice.mjs` (gratis).
 - 2026-11-27: gaya dibagi 3 lapis (keluarga, tata letak, kulit) [user]; video eksploitasi mengikuti gaya referensi dari data, video eksplorasi bereksperimen gaya/tata letak; tata letak wajib bervariasi (006-007 dan sebelumnya hampir sama: peta di jendela kotak di tengah).
 - 2026-11-27: volume musik Shorts naik dari 0,10 ke 0,20 [user]: musik 006-007 hampir tidak terdengar di HP.
-- 2026-11-27: Shorts jadi 2 video/hari (18.45, 19.45 WIB; slot 20.45 dihapus) karena mulai ada 1 video panjang per minggu (`docs/RECIPE-LONG.md`) [user]; batch = 1 eksploitasi + 1 eksplorasi; kelompok eksperimen 6-8 video; ekspor ke `videos\short\`.
+- 2026-11-27: Shorts jadi 2 video/hari (18.45, 19.45 WIB; slot 20.45 dihapus) karena mulai ada 1 video panjang per minggu (`skills/workflow/recipe-long/SKILL.md`) [user]; batch = 1 eksploitasi + 1 eksplorasi; kelompok eksperimen 6-8 video; ekspor ke `videos\short\`.
 - 2026-11-26: jadwal 3 video/hari (18.45, 19.45, 20.45 WIB) dan ekspor .srt [user]; eksperimen dinilai per kelompok mingguan; gaya visual boleh mengikuti gaya referensi dari data, kulit wajib beda dari 10 video terakhir; aturan "jeda 2-3 hari" dihapus.
 - 2026-11-26 (005): tempo dipercepat dan jeda dipangkas atas permintaan user; resep pertama ditulis dari catatan 001-005.

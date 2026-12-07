@@ -48,7 +48,7 @@ const snapBefore = eleven && !measureOnly ? await elevenSnapshot(key) : null;
 let elevenChars = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-let lastUsage = null; // usageMetadata dari respons terakhir (token), dicatat ke docs/usage/gemini.jsonl
+let lastUsage = null; // usageMetadata dari respons terakhir (token), dicatat ke records/usage/gemini.jsonl
 const synthEleven = async (text, ctx = {}) => {
   // pcm_24000 = PCM 16-bit mono 24 kHz, sama dengan keluaran Gemini, jadi pipeline ffmpeg di bawah tidak berubah
   const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${cfg.voiceId}?output_format=pcm_24000`, {

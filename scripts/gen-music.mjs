@@ -3,7 +3,7 @@
 // dan memperbarui dua katalog (pola sama dengan SFX):
 //   public/music/music-index.json  : ringkas, untuk MEMILIH (id, tag, mood, cocok untuk apa, bpm, durasi)
 //   public/music/music-detail.json : lengkap (file, prompt, volume, catatan, sumber, tanggal)
-// Biaya teramati 750 kredit per menit (plan Starter; halaman harga menyebut sekitar 900) dari pool kredit yang sama dengan SFX. Dicatat otomatis ke docs/usage/elevenlabs.jsonl.
+// Biaya teramati 750 kredit per menit (plan Starter; halaman harga menyebut sekitar 900) dari pool kredit yang sama dengan SFX. Dicatat otomatis ke records/usage/elevenlabs.jsonl.
 // Id yang file-nya sudah ada DILEWATI (tidak membuang kredit); pakai --only=<id> untuk membuat ulang.
 // Lihat skills/audio/music/SKILL.md (lisensi, prompt, parameter).
 import fs from "node:fs";

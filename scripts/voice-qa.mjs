@@ -47,7 +47,7 @@ console.log(`\nrata-rata tempo ${wpsAvg.toFixed(2)} kata/dtk; selisih loudness a
 const totalSec = rows.reduce((a, r) => a + r.dur, 0);
 console.log(
   cfg.format === "long"
-    ? `total durasi voice: ${totalSec.toFixed(1)} dtk (${(totalSec / 60).toFixed(1)} menit; target video panjang ada di docs/RECIPE-LONG.md)`
+    ? `total durasi voice: ${totalSec.toFixed(1)} dtk (${(totalSec / 60).toFixed(1)} menit; target video panjang ada di skills/workflow/recipe-long/SKILL.md)`
     : `total durasi voice: ${totalSec.toFixed(1)} dtk (batas Shorts yang disarankan: di bawah 60 dtk)`,
 );
 

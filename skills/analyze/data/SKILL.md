@@ -11,9 +11,9 @@ Tujuan: semua keputusan konten (resep, topik, gaya) diambil dari data yang **tid
 ## 1. Tiga lapis penyimpanan
 | Lapis | Tempat | Isi | Git |
 |---|---|---|---|
-| Keputusan produksi | `docs/production-log.jsonl` | pengaturan yang dikendalikan per video: format, kelompok, pilar/angle, `features`, voice, visual, audio, `analyzed` | ya (tidak bisa diambil ulang dari mana pun) |
+| Keputusan produksi | `records/production-log.jsonl` | pengaturan yang dikendalikan per video: format, kelompok, pilar/angle, `features`, voice, visual, audio, `analyzed` | ya (tidak bisa diambil ulang dari mana pun) |
 | Data mentah | `data/youtube.db` (SQLite bawaan Node 24) | metrik harian, sumber trafik, retensi, istilah pencarian, snapshot publik, komentar, metrik tempelan user | **tidak** (`.gitignore`); cadangan `D:\Hamdan\Contents\algobyte-explore\data\youtube.db` lewat `yt-sync.mjs --backup` |
-| Kesimpulan | `docs/RECIPE*.md`, `topics/TOPICS.md`, `docs/PERFORMANCE.md` | keputusan dan hipotesis | ya |
+| Kesimpulan | `skills/workflow/recipe-*/SKILL.md`, `topics/TOPICS.md`, `records/PERFORMANCE.md` | keputusan dan hipotesis | ya |
 
 Metrik **tidak lagi ditulis ke log**. Log hanya mencatat kapan sebuah jendela sudah dianalisis: `analyzed: {d3, d28}` (Shorts) atau `{d7, d28}` (video panjang), berisi tanggal analisis atau `null`.
 Sebagian besar isi database bisa diambil ulang dari API bila hilang (Analytics menyimpan riwayat harian). Yang **tidak bisa**: snapshot publik lama, komentar yang sudah dihapus penulisnya, dan angka tempelan user (`manual_metrics`). Karena itu cadangan tetap wajib.
@@ -80,4 +80,4 @@ Angka yang hanya ada di YouTube Studio (Viewed vs Swiped Away, CTR impresi thumb
 ## 7. Rencana lanjutan
 - **Sekitar 50 video:** `scripts/analyze-data.mjs` menghitung median per kelompok, pilar/angle, gaya, tata letak, slot jam, dan `features` langsung dari database, mengeluarkan ringkasan berukuran tetap; `/analyze-video` memakainya menggantikan `--table`. Tambah pemetaan retensi ke segmen naskah (waktu segmen dari `voice.json`/`captions.json` disimpan saat produksi) dan jejak keputusan (setiap keputusan resep dievaluasi ulang di kelompok berikutnya).
 - **Ratusan video:** interval keyakinan dan regresi untuk memisahkan pengaruh topik, gaya, jam, dan durasi; jendela d90 dan d365 ikut dianalisis (nilai jangka panjang, pencarian evergreen).
-- Arsipkan blok mingguan lama `docs/PERFORMANCE.md` ke file arsip yang tidak dibaca rutin bila sudah panjang.
+- Arsipkan blok mingguan lama `records/PERFORMANCE.md` ke file arsip yang tidak dibaca rutin bila sudah panjang.

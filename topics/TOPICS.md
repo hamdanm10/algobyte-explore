@@ -1,7 +1,7 @@
 # Strategi topik dan tema konten
 
 Dibaca `/create-short-video` tahap 1 (memilih topik untuk satu batch 2 Short) dan `/create-long-video` tahap 1 (bagian 7); diperbarui `/analyze-video` (skor pilar/angle dari data, ide dari komentar).
-Setiap video dicatat `pillar` dan `angle`-nya di `docs/production-log.jsonl`, supaya bisa dipisahkan: yang laku itu **topiknya** atau **cara berceritanya**.
+Setiap video dicatat `pillar` dan `angle`-nya di `records/production-log.jsonl`, supaya bisa dipisahkan: yang laku itu **topiknya** atau **cara berceritanya**.
 
 ## 1. Pilar konten (tema besar, semuanya map animation)
 | Pilar | Contoh | Status data |
@@ -19,7 +19,7 @@ Setiap video dicatat `pillar` dan `angle`-nya di `docs/production-log.jsonl`, su
 ## 3. Aturan pemilihan Shorts (per batch 2 video sehari) [user 2026-11-27]
 - **1 video "eksploitasi"**: kontennya **mirip dengan video yang views-nya terbanyak** sejauh ini (pilar + angle yang sama, tempat/data lain), dipilih dari data: `idx` d3/d28 (`node scripts/yt-report.mjs --table --format=short`) dan tabel bagian 5; selama belum ada d3, pakai status lonjakan `node scripts/yt-report.mjs` (termasuk 2 video lama). Video dengan LONJAKAN langsung jadi kandidat eksploitasi/sekuel.
 - **1 video "eksplorasi"**: di luar pola itu (pilar atau angle yang belum/kurang dicoba), tetapi **tetap map animation**.
-- Gaya visual ikut pembagian yang sama: eksploitasi memakai gaya referensi dari data, eksplorasi bereksperimen gaya/tata letak (`docs/RECIPE.md` bagian 3).
+- Gaya visual ikut pembagian yang sama: eksploitasi memakai gaya referensi dari data, eksplorasi bereksperimen gaya/tata letak (`skills/workflow/recipe-short/SKILL.md` bagian 3).
 - Dua video dalam satu hari berbeda pilar ATAU berbeda angle (jangan topik nyaris sama, agar tidak saling makan penonton).
 - Video yang views-nya jauh di atas median boleh dibuat **sekuel** (angle sama, tempat/data lain), maksimal 1 sekuel per batch.
 - Data harus resmi (BPS, BIG, Kemendagri, Kemnaker, BMKG, Badan Bahasa, dsb.) atau dihitung sendiri dengan cara yang dijelaskan di video; cek makna istilah.
@@ -43,7 +43,7 @@ Skor tambahan yang dipertimbangkan: apakah topik **dicari orang di YouTube/Googl
 | Benarkah Indonesia punya 17.000 pulau? Hitungan resmi per provinsi | wilayah | mitos-vs-data | 4 | 4 | 4 | 4 | 2 | 18 | pola 011 (`idx` 2,94) |
 | Luas laut vs darat Indonesia dibanding negara lain | indonesia-vs-dunia | perbandingan-dekat | 3 | 4 | 4 | 3 | 2 | 16 | eksplorasi |
 
-Hapus baris yang sudah dibuat (pindahkan ke `docs/VIDEOS.md`). Tambah ide baru dari komentar (`node scripts/yt-report.mjs --comments`), istilah pencarian (`--video=<no>`), berita, dan hasil analisis.
+Hapus baris yang sudah dibuat (pindahkan ke `records/VIDEOS.md`). Tambah ide baru dari komentar (`node scripts/yt-report.mjs --comments`), istilah pencarian (`--video=<no>`), berita, dan hasil analisis.
 
 ## 5. Skor pilar dan angle dari data (diisi `/analyze-video` mingguan)
 | Pilar/angle | Video | Median `idx` d3 | Median engagedPct | Median % ditonton | Catatan |

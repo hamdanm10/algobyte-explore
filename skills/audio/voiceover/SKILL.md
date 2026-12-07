@@ -44,7 +44,7 @@ Teks yang dikirim dianggap **transkrip yang dibaca apa adanya**. Instruksi biasa
 ## 3. Voice prebuilt (30)
 Zephyr Bright, Puck Upbeat, Charon Informative, Kore Firm, Fenrir Excitable, Leda Youthful, Orus Firm, Aoede Breezy, Callirrhoe Easy-going, Autonoe Bright, Enceladus Breathy, Iapetus Clear, Umbriel Easy-going, Algieba Smooth, Despina Smooth, Erinome Clear, Algenib Gravelly, Rasalgethi Informative, Laomedeia Upbeat, Achernar Soft, Alnilam Firm, Schedar Even, Gacrux Mature, Pulcherrima Forward, Achird Friendly, Zubenelgenubi Casual, Vindemiatrix Gentle, Sadachbia Lively, Sadaltager Knowledgeable, Sulafat Warm.
 - Kandidat narator edukasi energik (penilaian sendiri dari deskripsi): Puck, Laomedeia, Fenrir, Sadachbia, Zephyr, Achird, Leda. Narator tenang: Sulafat, Charon, Rasalgethi.
-- Voice aktif channel ditentukan di `docs/RECIPE.md` (sekarang ElevenLabs, bukan Gemini). Kore (Firm) dipakai 001-002 dan tetap jadi cadangan gratis. Satu channel sebaiknya konsisten satu voice.
+- Voice aktif channel ditentukan di `skills/workflow/recipe-short/SKILL.md` (sekarang ElevenLabs, bukan Gemini). Kore (Firm) dipakai 001-002 dan tetap jadi cadangan gratis. Satu channel sebaiknya konsisten satu voice.
 - Voice Indonesia khusus bisa dicari lewat `GET /v1beta/voices` (filter `language_code`). Belum diperiksa.
 
 ## 4. Format output
@@ -68,14 +68,14 @@ WAV 24 kHz mono 16-bit (non-streaming 3.8). Model lama mengembalikan PCM mentah 
 
 ## 8. Alternatif: ElevenLabs TTS (dipakai video 003, 2026-11-25)
 Dipakai saat kuota Gemini preview habis (HTTP 429 setelah beberapa permintaan) dan karena user tidak suka timbre voice pertama.
-- `gen-voice.mjs` mendukung `"provider": "elevenlabs"` di `voice-script.json`: `model` `eleven_multilingual_v2`, `voiceId`, `voice` (nama), `voiceSettings` (`stability` 0,45, `similarity_boost` 0,8, `style` 0,3, `speed`). Key: `ELEVEN_LABS_API_KEY`. Keluaran `pcm_24000` masuk pipeline ffmpeg yang sama. Kredit dicatat ke `docs/usage/elevenlabs.jsonl` (`action: tts`, sekitar 0,4 kredit per karakter di plan Starter: 655 karakter = 262 kredit).
+- `gen-voice.mjs` mendukung `"provider": "elevenlabs"` di `voice-script.json`: `model` `eleven_multilingual_v2`, `voiceId`, `voice` (nama), `voiceSettings` (`stability` 0,45, `similarity_boost` 0,8, `style` 0,3, `speed`). Key: `ELEVEN_LABS_API_KEY`. Keluaran `pcm_24000` masuk pipeline ffmpeg yang sama. Kredit dicatat ke `records/usage/elevenlabs.jsonl` (`action: tts`, sekitar 0,4 kredit per karakter di plan Starter: 655 karakter = 262 kredit).
 - Daftar voice akun: `GET /v2/voices?page_size=100` (header `xi-api-key`). Voice Indonesia: honeypie (perempuan muda), Putra (pria, bersemangat), Meraki (perempuan, tenang), Mahaputra (pria, formal), DK (pria, dokumenter), Uncle Mizan (pria, matang), Depa.
 - `speed` 1,0 membuat tempo lambat (honeypie 1,8 kata/dtk). 1,15 pada honeypie = 2,1 kata/dtk; Putra 1,1 = 2,5 kata/dtk. Naskah 105 kata: 50 dtk (honeypie) vs 42 dtk (Putra).
 - ElevenLabs hampir tanpa hening antar kalimat, jadi `pauses` di `voice.json` bisa kosong; ambil timing dari kata Whisper (`captions.json`). Loudness antar segmen bisa selisih 3-4 LU: ratakan dengan gain per segmen ke -16 LUFS + `alimiter=limit=0.84` (tanpa kredit).
 - Whisper kadang salah di kata pendek (mis. "muat" jadi "Mwad", "1,4" jadi "1.4"): periksa `captions.json` dan betulkan manual.
 
 ## 9. Google AI Studio untuk video panjang (manual oleh user, gratis)
-Keputusan user 2026-11-27: voice **video panjang** dibuat user sendiri di Google AI Studio; Claude hanya menyiapkan naskah (`/create-long-video` tahap 3) dan memproses audionya (`scripts/import-voice.mjs`). Shorts tetap ElevenLabs (`docs/RECIPE.md`).
+Keputusan user 2026-11-27: voice **video panjang** dibuat user sendiri di Google AI Studio; Claude hanya menyiapkan naskah (`/create-long-video` tahap 3) dan memproses audionya (`scripts/import-voice.mjs`). Shorts tetap ElevenLabs (`skills/workflow/recipe-short/SKILL.md`).
 
 **Lisensi dan monetisasi (dibaca 2026-11-27; bukan nasihat hukum):**
 - Gemini API Additional Terms (https://aistudio.google.com/docs/terms, berlaku 23 Mar 2026): "Google won't claim ownership over that content"; pengguna bertanggung jawab atas pemakaian hasilnya. **Tidak ada larangan pemakaian komersial**, tetapi juga tidak ada lisensi komersial tertulis. AI Studio ditujukan untuk "professional or business purposes" dan pengguna wajib 18+.
@@ -87,7 +87,7 @@ Keputusan user 2026-11-27: voice **video panjang** dibuat user sendiri di Google
 
 **Langkah di AI Studio (ditulis ke `naskah-ai-studio.md` tiap video):**
 1. Buka https://aistudio.google.com, pilih fitur **Generate speech** (mode single-speaker).
-2. Pilih model dan voice yang tercatat di `docs/RECIPE-LONG.md` (sama untuk semua bab dan semua video).
+2. Pilih model dan voice yang tercatat di `skills/workflow/recipe-long/SKILL.md` (sama untuk semua bab dan semua video).
 3. Isi **style instructions** di kolom gaya (BUKAN di dalam teks naskah, kalau tidak ikut terbaca; lihat bagian 2 dan 6). Contoh: "Narrate in Indonesian like a curious, relaxed documentary storyteller, warm and clear, moderate pace."
 4. Tempel teks satu segmen (satu bab) apa adanya, generate, dengarkan, lalu unduh. **Tanpa tag ekspresi** (`<laugh>` dsb.): dicoba di L001, hasilnya jelek menurut user [user 2026-11-27]. **Satu audio per bab**, jangan satu audio penuh: file penuh dari AI Studio di L001 punya header WAV salah (byterate 96000 untuk mono 24 kHz, jadi `ffmpeg -ss` meleset 2x) dan sulit dipotong.
 5. Simpan sebagai `src/videos/long-NNN-slug/voice-raw/<id>.wav` (nama = id segmen; mp3/m4a juga diterima). Ulangi per segmen.

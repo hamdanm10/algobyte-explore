@@ -23,7 +23,7 @@ export const buildTimeline = <Id extends string>(
   opts: { fps?: number; gapSeconds?: number; voiceLead?: number } = {},
 ): Timeline<Id> => {
   const fps = opts.fps ?? 30;
-  // Default = resep aktif (docs/RECIPE.md, tempo rapat). scripts/gen-srt.mjs memakai rumus dan default yang sama:
+  // Default = resep aktif (skills/workflow/recipe-short/SKILL.md, tempo rapat). scripts/gen-srt.mjs memakai rumus dan default yang sama:
   // bila diubah per video, tulis nilainya di voice-script.json "timeline" dan teruskan ke sini.
   const gap = opts.gapSeconds ?? 0.12;
   const segLen = {} as Record<Id, number>;

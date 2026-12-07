@@ -13,7 +13,7 @@ Skill dikelompokkan per kategori. Buka indeks kategori yang relevan dengan tugas
 
 # Data kerja
 
-- [docs/RECIPE.md](docs/RECIPE.md) dan [docs/RECIPE-LONG.md](docs/RECIPE-LONG.md): resep aktif Shorts dan video panjang
+- [recipe-short](skills/workflow/recipe-short/SKILL.md) dan [recipe-long](skills/workflow/recipe-long/SKILL.md): resep aktif Shorts dan video panjang
 - [topics/TOPICS.md](topics/TOPICS.md): topik, skor ide, kandidat video panjang
-- [docs/VIDEOS.md](docs/VIDEOS.md): daftar video dan gaya visualnya
-- [docs/PERFORMANCE.md](docs/PERFORMANCE.md): performa dan pelajaran aktif
+- [records/VIDEOS.md](records/VIDEOS.md): daftar video dan gaya visualnya
+- [records/PERFORMANCE.md](records/PERFORMANCE.md): performa dan pelajaran aktif

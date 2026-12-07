@@ -7,7 +7,7 @@
 //     kurva retensi per jendela (d3/d7/d28) setelah jendelanya lengkap, istilah pencarian teratas. Diminta per kelompok
 //     video (bukan per video) dan hanya rentang tanggal yang belum ada (3 hari terakhir diambil ulang karena data
 //     Analytics masih bisa berubah). Video tua diperbarui lebih jarang (umur <=35 hari: tiap sinkron; <=400: mingguan; lainnya: bulanan).
-//  3. Melengkapi youtubeId/uploadedAt/uploadSlot di docs/production-log.jsonl bila judulnya cocok persis.
+//  3. Melengkapi youtubeId/uploadedAt/uploadSlot di records/production-log.jsonl bila judulnya cocok persis.
 // Gagal OAuth (mis. invalid_grant) tidak menggagalkan bagian publik; pesannya dicetak. Nilai .env tidak pernah dicetak.
 import fs from "node:fs";
 import { openDb, tx, getState, setState, ptDate, wibDate, addDays, daysBetween, readLog, writeLog, BACKUP_DIR } from "./lib/ytdb.mjs";

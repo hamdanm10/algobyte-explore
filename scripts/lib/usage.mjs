@@ -1,4 +1,4 @@
-// Pelacakan pemakaian API berbayar. Log append-only (satu JSON per baris) di docs/usage/:
+// Pelacakan pemakaian API berbayar. Log append-only (satu JSON per baris) di records/usage/:
 //   elevenlabs.jsonl : tiap pembuatan SFX/musik, dengan perkiraan kredit DAN selisih saldo sebenarnya
 //   gemini.jsonl     : tiap pembuatan voice, dengan jumlah token dari API
 // Laporan: node --env-file=.env scripts/usage-report.mjs [--since=YYYY-MM]
@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const DIR = "docs/usage";
+const DIR = "records/usage";
 
 export const logUsage = (file, entry) => {
   fs.mkdirSync(DIR, { recursive: true });

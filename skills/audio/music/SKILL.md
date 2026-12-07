@@ -21,12 +21,12 @@ Sumber: https://elevenlabs.io/docs/overview/capabilities/music , https://elevenl
 ## Prompt untuk musik di bawah voiceover
 Jawab lima hal: genre, mood, instrumen, tempo (BPM), era produksi. Tambah "instrumental only", "sits quietly under a voiceover", "steady energy with no sudden changes".
 Loop: sebut jumlah bar, BPM, key. Kosong/jeda harus disebut eksplisit (kalau tidak model mengisinya). Kosakata produksi (sidechained, plate reverb, tape saturation) mengubah mixing.
-Dokumentasi tidak memberi rekomendasi level di bawah voice. Volume 0,10 ternyata hampir tidak terdengar di HP (masukan user 2026-11-27); Shorts sekarang memakai 0,20 (`docs/RECIPE.md`).
+Dokumentasi tidak memberi rekomendasi level di bawah voice. Volume 0,10 ternyata hampir tidak terdengar di HP (masukan user 2026-11-27); Shorts sekarang memakai 0,20 (`skills/workflow/recipe-short/SKILL.md`).
 
 ## Lisensi (PENTING untuk monetisasi)
 - Plan berbayar memuat lisensi komersial (selama bukan layanan Beta). Plan Free: tidak ada lisensi komersial dan wajib atribusi "Eleven Music".
 - Music Terms: Free sampai Pro "For Individual Use Only"; hak media: semua penggunaan online/offline komersial **kecuali film, TV, radio, game studio**; distribusi di platform streaming musik (Spotify dsb.) dilarang untuk Free/Starter, **diizinkan mulai Creator**. YouTube adalah platform video, bukan streaming musik, tapi syarat persisnya belum dikonfirmasi ElevenLabs.
-- **Tidak disebut di dokumentasi mana pun:** monetisasi YouTube, Content ID, atau mendaftarkan musik sebagai milik sendiri. Risiko nyata: sistem Content ID bisa memberi klaim salah. Bila ada klaim, ajukan sanggahan dengan bukti pembuatan (log `docs/usage/`, file di `public/music/`).
+- **Tidak disebut di dokumentasi mana pun:** monetisasi YouTube, Content ID, atau mendaftarkan musik sebagai milik sendiri. Risiko nyata: sistem Content ID bisa memberi klaim salah. Bila ada klaim, ajukan sanggahan dengan bukti pembuatan (log `records/usage/`, file di `public/music/`).
 - Music Terms 4.4: patuhi kebijakan pengungkapan konten AI di platform (di YouTube Studio isi formulir "altered or synthetic content").
 - Music Terms 4.2: dilarang memakai output untuk menyusun "Music Library". Perpustakaan pribadi untuk video sendiri aman; jangan dijual/dibagikan sebagai koleksi.
 - Plan kami per 2026-11-25: **Starter** (berbayar), "For Individual Use Only", atribusi tidak wajib.
@@ -39,6 +39,6 @@ Dokumentasi tidak memberi rekomendasi level di bawah voice. Volume 0,10 ternyata
 - Saldo saat dicek 2026-11-25: terpakai 12.992 dari 34.751 (sisa sekitar 21.760), reset 18 Des 2026.
 
 ## Pelacakan pemakaian
-- Log: `docs/usage/elevenlabs.jsonl` (tiap SFX/musik: perkiraan, selisih saldo sebenarnya, saldo sesudahnya) dan `docs/usage/gemini.jsonl` (token tiap voice).
+- Log: `records/usage/elevenlabs.jsonl` (tiap SFX/musik: perkiraan, selisih saldo sebenarnya, saldo sesudahnya) dan `records/usage/gemini.jsonl` (token tiap voice).
 - Laporan: `node --env-file=.env scripts/usage-report.mjs [--since=2026-11]`. Bila `creditsActual` null atau 0 pada entri baru, saldo belum diperbarui API: cek lagi dengan laporan.
 - Satu entri awal (`calm-explainer-01`) dikoreksi manual karena pelacak versi pertama tidak menunggu saldo berubah.

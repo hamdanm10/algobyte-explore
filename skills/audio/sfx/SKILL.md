@@ -43,7 +43,7 @@ Sumber:
 Batas: maks 30 detik per generasi. Konkurensi SFX: Free 4, Starter 4, Creator 6, Pro 6, Scale 8.
 
 ## 3. Biaya dan lisensi komersial (PENTING untuk monetisasi)
-- **Teramati di plan Starter kami (2026-11-25): SFX 0,5 detik = 5 kredit (sekitar 10 per detik)**, lebih murah dari 40 kredit per detik di dokumentasi. Saldo dilacak otomatis (`docs/usage/`, `scripts/usage-report.mjs`); saldo API terlambat sekitar 20 detik.
+- **Teramati di plan Starter kami (2026-11-25): SFX 0,5 detik = 5 kredit (sekitar 10 per detik)**, lebih murah dari 40 kredit per detik di dokumentasi. Saldo dilacak otomatis (`records/usage/`, `scripts/usage-report.mjs`); saldo API terlambat sekitar 20 detik.
 - Harga daftar API: sekitar $0,12 per menit audio SFX (halaman pricing API). Overview menulis 40 kredit per detik bila durasi ditentukan. Dua satuan ini tidak berhasil didamaikan. SFX pendek kita (0,5 sampai 1,5 detik) murah.
 - **Plan Free tidak punya lisensi komersial** dan wajib atribusi ("elevenlabs.io" atau "11.ai" di judul).
 - **Semua plan berbayar memuat lisensi komersial**, selama tidak memakai layanan Beta. Konten yang dibuat saat berlangganan boleh dipakai komersial tanpa batas waktu.

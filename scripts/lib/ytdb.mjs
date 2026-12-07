@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
 export const DB_PATH = "data/youtube.db";
-export const LOG_PATH = "docs/production-log.jsonl";
+export const LOG_PATH = "records/production-log.jsonl";
 export const BACKUP_DIR = "/mnt/d/Hamdan/Contents/algobyte-explore/data";
 
 const SCHEMA_V1 = `

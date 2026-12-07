@@ -1,9 +1,15 @@
+---
+name: recipe-long
+description: >-
+  Resep aktif video panjang: pengaturan, antrian eksperimen, aturan keputusan. Baca sebelum merancang video panjang atau saat analisis.
+---
+
 # Resep aktif VIDEO PANJANG (titik awal setiap video panjang baru)
 
 Dibaca oleh `/create-long-video` SEBELUM merancang video; diperbarui oleh `/analyze-video` dan oleh masukan user.
-**Khusus video panjang (16:9).** Resep Shorts ada di `docs/RECIPE.md` dan TIDAK berlaku di sini, kecuali identitas channel yang disebut di bagian 1.
+**Khusus video panjang (16:9).** Resep Shorts ada di `skills/workflow/recipe-short/SKILL.md` dan TIDAK berlaku di sini, kecuali identitas channel yang disebut di bagian 1.
 Produksi: **1 video panjang per minggu**, tayang **Sabtu 19.00 WIB** [user]. Shorts tetap jalan terpisah (2 per hari, `/create-short-video`); kedua alur tidak saling membuat konten secara otomatis.
-Data mentah: `docs/production-log.jsonl` (baris dengan `"format": "long"`). Cerita/diagnosis: `docs/PERFORMANCE.md` bagian "Video panjang".
+Data mentah: `records/production-log.jsonl` (baris dengan `"format": "long"`). Cerita/diagnosis: `records/PERFORMANCE.md` bagian "Video panjang".
 
 Label asal: **[user]** = keputusan user (hanya diubah bila user minta) · **[terbukti N]** = didukung data N video · **[hipotesis]** = sementara.
 

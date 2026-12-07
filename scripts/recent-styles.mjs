@@ -1,5 +1,5 @@
 // Usage: node scripts/recent-styles.mjs [--format=short|long] [--n=10]
-// Mencetak kulit visual N video terakhir (default: 10 Short; video panjang: 5) dari docs/production-log.jsonl, satu baris
+// Mencetak kulit visual N video terakhir (default: 10 Short; video panjang: 5) dari records/production-log.jsonl, satu baris
 // per video, untuk aturan "palet/font/elemen khas wajib beda dari N video terakhir" tanpa membaca seluruh log/VIDEOS.md.
 import { readLog } from "./lib/ytdb.mjs";
 

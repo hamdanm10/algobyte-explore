@@ -1,7 +1,7 @@
 # Daftar video
 
 Dua tabel terpisah dengan penomoran sendiri: **Shorts** (`NNN`, folder `src/videos/NNN-slug/`) dan **Video panjang** (`L001`..., folder `src/videos/long-NNN-slug/`). Satu baris per video. Folder video di project dihapus setelah dikemas ke D:, jadi baris ini adalah satu-satunya catatan di project.
-Kolom "Gaya visual" dipakai agar "kulit" visual (palet, font, reveal) video berikutnya sengaja dibuat BERBEDA (menghindari kesan template massal). Pengaturan yang dioptimalkan dari video ke video ada di `docs/RECIPE.md`; nilai lengkap per video + metrik di `docs/production-log.jsonl`.
+Kolom "Gaya visual" dipakai agar "kulit" visual (palet, font, reveal) video berikutnya sengaja dibuat BERBEDA (menghindari kesan template massal). Pengaturan yang dioptimalkan dari video ke video ada di `skills/workflow/recipe-short/SKILL.md`; nilai lengkap per video + metrik di `records/production-log.jsonl`.
 Paket upload: Shorts di `D:\Hamdan\Contents\algobyte-explore\videos\short\` (`/mnt/d/Hamdan/Contents/algobyte-explore/videos/short/`), video panjang di `...\videos\long\` (`/mnt/d/.../videos/long/`).
 
 ## Shorts

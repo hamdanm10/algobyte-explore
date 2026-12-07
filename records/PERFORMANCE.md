@@ -1,6 +1,6 @@
 # Performa video dan pelajaran
 
-Diisi oleh `/analyze-video` (mingguan). `/create-short-video` dan `/create-long-video` tahap 1 membaca bagian "Pelajaran aktif" sebagai hipotesis. Pelajaran berlaku untuk Shorts kecuali ditandai "(panjang)". Keputusan resep ada di `docs/RECIPE.md` (Shorts) dan `docs/RECIPE-LONG.md` (video panjang), skor topik di `topics/TOPICS.md`, pengaturan + ciri konten per video di `docs/production-log.jsonl`, angka per video di `data/youtube.db`.
+Diisi oleh `/analyze-video` (mingguan). `/create-short-video` dan `/create-long-video` tahap 1 membaca bagian "Pelajaran aktif" sebagai hipotesis. Pelajaran berlaku untuk Shorts kecuali ditandai "(panjang)". Keputusan resep ada di `skills/workflow/recipe-short/SKILL.md` (Shorts) dan `skills/workflow/recipe-long/SKILL.md` (video panjang), skor topik di `topics/TOPICS.md`, pengaturan + ciri konten per video di `records/production-log.jsonl`, angka per video di `data/youtube.db`.
 Data (publik + privat) disinkronkan otomatis ke `data/youtube.db` oleh `scripts/yt-sync.mjs`; ringkasan lewat `scripts/yt-report.mjs` (`skills/analyze/data/SKILL.md`). Viewed vs Swiped Away dan CTR thumbnail hanya ditempel user bila diminta.
 
 ## Pelajaran aktif

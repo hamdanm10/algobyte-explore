@@ -40,17 +40,17 @@ out/NNN-slug/ out/long-NNN-slug/   hasil render sementara
 skills/<kategori>/<nama>/SKILL.md   panduan teknis (animation, audio, analyze)
 topics/TOPICS.md        strategi dan backlog topik
 CHANNEL.md              konteks channel
-docs/                   resep, performa, daftar video, log produksi, pemakaian kredit; .claude/commands/ command project; .env berisi API key
+records/                performa, daftar video, log produksi, pemakaian kredit; .claude/commands/ command project; .env berisi API key
 ```
 - Project ada langsung di root bersama `.env`, **bukan subfolder**. Video selesai dikemas ke `D:\Hamdan\Contents\algobyte-explore\videos\short\NNN-nama\` (Shorts) atau `...\videos\long\NNN-nama\` (video panjang) (`/mnt/d/...`): video, subtitle `.srt`, thumbnail, metadata.
 
 ## Di mana mencari apa
-- **Setiap video = perbaikan dari video sebelumnya:** resep aktif Shorts di `docs/RECIPE.md`, video panjang di `docs/RECIPE-LONG.md`; pengaturan + ciri konten per video (JSON, kolom `format`) di `docs/production-log.jsonl`, metrik di `data/youtube.db`. Eksperimen per **kelompok**, bukan per video: Shorts 6-8 video, video panjang 3-4 video.
+- **Setiap video = perbaikan dari video sebelumnya:** resep aktif Shorts di `skills/workflow/recipe-short/SKILL.md`, video panjang di `skills/workflow/recipe-long/SKILL.md`; pengaturan + ciri konten per video (JSON, kolom `format`) di `records/production-log.jsonl`, metrik di `data/youtube.db`. Eksperimen per **kelompok**, bukan per video: Shorts 6-8 video, video panjang 3-4 video.
 - Data YouTube (database lokal `data/youtube.db`, sinkron, metrik utama, baseline, lonjakan, ciri konten `features`): `skills/analyze/data/SKILL.md`. Jangan membaca database/log mentah untuk analisis; pakai `scripts/yt-report.mjs`.
 - Topik dan tema (pilar, angle, skor ide, 1 eksploitasi + 1 eksplorasi per hari, kandidat video panjang): `topics/TOPICS.md`.
-- Daftar semua video + gaya visualnya (tabel Shorts dan video panjang): `docs/VIDEOS.md`. Gaya dengan data bagus jadi gaya referensi; palet/font/elemen khas wajib beda dari 10 Short terakhir (video panjang: 5 video panjang terakhir); selalu map animation.
+- Daftar semua video + gaya visualnya (tabel Shorts dan video panjang): `records/VIDEOS.md`. Gaya dengan data bagus jadi gaya referensi; palet/font/elemen khas wajib beda dari 10 Short terakhir (video panjang: 5 video panjang terakhir); selalu map animation.
 - Konteks channel (niche, tier, tujuan, data video lama, cara ambil data API): `CHANNEL.md`.
 - Cara membangun komposisi: `skills/animation/video-build/SKILL.md`. Caption: `skills/animation/captions/SKILL.md`.
 - Praktik terbaik API: `skills/audio/sfx/SKILL.md`, `skills/audio/music/SKILL.md` (juga lisensi + kredit), `skills/audio/voiceover/SKILL.md` (bagian 9: AI Studio untuk video panjang + lisensinya).
-- Pemakaian kredit: `node --env-file=.env scripts/usage-report.mjs` (log di `docs/usage/`).
-- Setelah selesai sesuatu: perbarui `docs/VIDEOS.md` atau dokumen terkait, BUKAN file ini.
+- Pemakaian kredit: `node --env-file=.env scripts/usage-report.mjs` (log di `records/usage/`).
+- Setelah selesai sesuatu: perbarui `records/VIDEOS.md` atau dokumen terkait, BUKAN file ini.

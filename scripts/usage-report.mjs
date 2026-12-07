@@ -1,12 +1,12 @@
 // Usage: node --env-file=.env scripts/usage-report.mjs [--since=YYYY-MM]
-// Ringkasan pemakaian dari docs/usage/*.jsonl + saldo kredit ElevenLabs saat ini (bila key tersedia).
+// Ringkasan pemakaian dari records/usage/*.jsonl + saldo kredit ElevenLabs saat ini (bila key tersedia).
 import fs from "node:fs";
 import { elevenSnapshot } from "./lib/usage.mjs";
 
 const since = process.argv.find((a) => a.startsWith("--since="))?.slice(8) ?? "";
 const read = (f) =>
-  fs.existsSync(`docs/usage/${f}`)
-    ? fs.readFileSync(`docs/usage/${f}`, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((e) => e.ts >= since)
+  fs.existsSync(`records/usage/${f}`)
+    ? fs.readFileSync(`records/usage/${f}`, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((e) => e.ts >= since)
     : [];
 
 const el = read("elevenlabs.jsonl");
