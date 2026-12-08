@@ -2,13 +2,11 @@
 //   node --env-file=.env scripts/gen-voice.mjs <folder-video> [--only=id1,id2] [--measure-only] [--skip-check]
 // Contoh: node --env-file=.env scripts/gen-voice.mjs src/videos/001-top-provinsi-terpadat
 //
-// Membaca <folder-video>/voice-script.json:
-//   { "model": "...", "voice": "Kore", "style": "..." | null, "segments": [{ "id": "hook", "text": "..." }] }
-//   Provider ElevenLabs: { "provider": "elevenlabs", "model": "eleven_multilingual_v2", "voiceId": "...", "voice": "<nama>",
-//     "voiceSettings": { "stability": 0.45, "similarity_boost": 0.8, "style": 0.3, "speed": 1.0 }, "segments": [...] }  (key: ELEVEN_LABS_API_KEY)
+// Hanya ElevenLabs (key: ELEVEN_LABS_API_KEY, tidak pernah dicetak). Membaca <folder-video>/voice-script.json:
+//   { "provider": "elevenlabs", "model": "...", "voiceId": "...", "voice": "<nama>",
+//     "voiceSettings": { "speed": 1.0 }, "segments": [{ "id": "hook", "text": "..." }] }
 // Menulis <folder-video>/voice/<id>.wav dan <folder-video>/voice.json:
 //   { "<id>": { "dur": detik, "pauses": [[mulai, selesai], ...] } }  (jeda dipakai untuk sinkron animasi)
-// Key dibaca dari env GEMINI_API_KEY, tidak pernah dicetak.
 // Lihat skills/audio/voiceover/SKILL.md untuk catatan praktik terbaik.
 import fs from "node:fs";
 import path from "node:path";
@@ -45,16 +43,15 @@ const detectPauses = (wav) => {
   return starts.map((s, i) => [Math.round(s * 100) / 100, Math.round((ends[i] ?? s) * 100) / 100]);
 };
 
-const eleven = cfg.provider === "elevenlabs";
-const key = eleven ? process.env.ELEVEN_LABS_API_KEY : process.env.GEMINI_API_KEY;
-if (!measureOnly && !key) throw new Error(`${eleven ? "ELEVEN_LABS_API_KEY" : "GEMINI_API_KEY"} tidak ada di environment`);
-const snapBefore = eleven && !measureOnly ? await elevenSnapshot(key) : null;
+if (cfg.provider !== "elevenlabs") throw new Error('voice-script.json harus memakai "provider": "elevenlabs"');
+const key = process.env.ELEVEN_LABS_API_KEY;
+if (!measureOnly && !key) throw new Error("ELEVEN_LABS_API_KEY tidak ada di environment");
+const snapBefore = !measureOnly ? await elevenSnapshot(key) : null;
 let elevenChars = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-let lastUsage = null; // usageMetadata dari respons terakhir (token), dicatat ke records/usage/gemini.jsonl
 const synthEleven = async (text, ctx = {}) => {
-  // pcm_24000 = PCM 16-bit mono 24 kHz, sama dengan keluaran Gemini, jadi pipeline ffmpeg di bawah tidak berubah
+  // pcm_24000 = PCM 16-bit mono 24 kHz
   const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${cfg.voiceId}?output_format=pcm_24000`, {
     method: "POST",
     headers: { "content-type": "application/json", "xi-api-key": key },
@@ -64,28 +61,6 @@ const synthEleven = async (text, ctx = {}) => {
   elevenChars += text.length;
   return Buffer.from(await res.arrayBuffer());
 };
-const synth = async (text) => {
-  if (eleven) return synthEleven(text);
-  const prompt = cfg.style ? `${cfg.style} ${text}` : text;
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${cfg.model}:generateContent`, {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-goog-api-key": key },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        responseModalities: ["AUDIO"],
-        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: cfg.voice } } },
-      },
-    }),
-  });
-  if (!res.ok) throw new Error(`${cfg.model} HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const json = await res.json();
-  lastUsage = json.usageMetadata ?? null;
-  const part = json.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
-  if (!part) throw new Error(`${cfg.model}: tidak ada audio`);
-  return Buffer.from(part.inlineData.data, "base64");
-};
-
 for (const [si, seg] of cfg.segments.entries()) {
   // Konteks tetangga (previous_text/next_text) menjaga intonasi antar-segmen pada ElevenLabs
   const ctx = {};
@@ -97,7 +72,7 @@ for (const [si, seg] of cfg.segments.entries()) {
     let pcm;
     for (let attempt = 1; attempt <= 2 && !pcm; attempt++) {
       try {
-        pcm = eleven ? await synthEleven(seg.text, ctx) : await synth(seg.text);
+        pcm = await synthEleven(seg.text, ctx);
       } catch (e) {
         console.error(`[${seg.id}] ${String(e.message).slice(0, 200)}`);
         await sleep(5000);
@@ -116,25 +91,13 @@ for (const [si, seg] of cfg.segments.entries()) {
     fs.unlinkSync(raw); // hanya file .pcm sementara yang baru dibuat skrip ini
     // Rekaman baru: buang salinan lama agar tighten-voice.mjs tidak menimpanya dengan rekaman sebelumnya
     fs.rmSync(path.join(dir, "voice-orig", `${seg.id}.wav`), { force: true });
-    if (!eleven) logUsage("gemini.jsonl", {
-      service: "gemini",
-      action: "tts",
-      model: cfg.model,
-      voice: cfg.voice,
-      folder: dir,
-      id: seg.id,
-      chars: seg.text.length,
-      promptTokens: lastUsage?.promptTokenCount ?? null,
-      outputTokens: lastUsage?.candidatesTokenCount ?? null,
-      totalTokens: lastUsage?.totalTokenCount ?? null,
-    });
   }
   data[seg.id] = { dur: probe(wav), pauses: detectPauses(wav) };
   console.log(`${seg.id}: ${data[seg.id].dur}s, jeda: ${JSON.stringify(data[seg.id].pauses)}`);
-  if (!measureOnly) await sleep(eleven ? 1000 : 7000);
+  if (!measureOnly) await sleep(1000);
 }
 
-if (eleven && !measureOnly && elevenChars) {
+if (!measureOnly && elevenChars) {
   const end = snapBefore ? await waitForBalanceChange(key, snapBefore.used) : null;
   logUsage("elevenlabs.jsonl", {
     service: "elevenlabs", action: "tts", model: cfg.model, voice: cfg.voice, voiceId: cfg.voiceId, folder: dir,

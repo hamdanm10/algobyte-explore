@@ -35,7 +35,7 @@ src/Root.tsx            daftarkan video yang sedang dikerjakan (dihapus saat vid
 src/shared/             reusable: lib/ (peta, kamera, timeline, cue, dsb.), components/ (Sfx, Music, Captions, PhraseCaptions, DotMap, Watermark), data/ (GeoJSON dan data wilayah)
 src/videos/NNN-slug/    SEMENTARA selama Short dikerjakan; video panjang: src/videos/long-NNN-slug/ (dihapus setelah dikemas ke D:)
 public/sfx/ public/music/   perpustakaan bersama + katalog index/detail (dua JSON)
-scripts/                alat generik (gen-voice, import-voice, verify-voice, voice-qa, gen-captions, gen-srt, gen-sfx, gen-music, check-video, check-rules, package-video, tighten-voice, yt-oauth, usage-report, yt-sync, yt-report, yt-manual, recent-styles, build-geo, build-world)
+scripts/                alat generik (gen-voice, verify-voice, voice-qa, gen-captions, gen-srt, gen-sfx, gen-music, check-video, check-rules, package-video, tighten-voice, yt-oauth, usage-report, yt-sync, yt-report, yt-manual, recent-styles, build-geo, build-world)
 out/NNN-slug/ out/long-NNN-slug/   hasil render sementara
 skills/<kategori>/<nama>/SKILL.md   panduan (workflow, animation, audio, analyze)
 topics/TOPICS.md        strategi dan backlog topik
@@ -51,6 +51,6 @@ records/                performa, daftar video, log produksi, pemakaian kredit; 
 - Daftar semua video + gaya visualnya (tabel Shorts dan video panjang): `records/VIDEOS.md`. Gaya dengan data bagus jadi gaya referensi; palet/font/elemen khas wajib beda dari 10 Short terakhir (video panjang: 5 video panjang terakhir); selalu map animation.
 - Konteks channel (niche, tier, tujuan, data video lama, cara ambil data API): `CHANNEL.md`.
 - Cara membangun komposisi: `skills/animation/video-build/SKILL.md`. Caption: `skills/animation/captions/SKILL.md`.
-- Praktik terbaik API: `skills/audio/sfx/SKILL.md`, `skills/audio/music/SKILL.md` (juga lisensi + kredit), `skills/audio/voiceover/SKILL.md` (bagian 9: AI Studio untuk video panjang + lisensinya).
+- Praktik terbaik API: `skills/audio/sfx/SKILL.md`, `skills/audio/music/SKILL.md` (juga lisensi + kredit), `skills/audio/voiceover/SKILL.md` (voice ElevenLabs, kredit, lisensi).
 - Pemakaian kredit: `node --env-file=.env scripts/usage-report.mjs` (log di `records/usage/`).
 - Setelah selesai sesuatu: perbarui `records/VIDEOS.md` atau dokumen terkait, BUKAN `CLAUDE.md`.
