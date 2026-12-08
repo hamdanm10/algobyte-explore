@@ -172,6 +172,14 @@ Adegan berganti menurut ritme di resep Shorts (baris Gerak kamera), masing-masin
 - Ilustrasi sebab (potongan tanah gambut): lapisan muncul dari partikel gugur, air naik, tanaman membungkuk; beri keterangan "ilustrasi skematis, bukan skala".
 - Selesaikan animasi penting sebelum lingkaran menutup (12 frame terakhir selingan sudah tertutup sebagian).
 
+### Peta yang berubah menurut tahun (L002)
+- `src/shared/lib/prov38.ts` (`PROV38`: 38 provinsi, koordinat sama dengan `map.ts`; data `scripts/build-prov38.mjs`, MIT) + `src/shared/lib/lineage.ts` (`groupAt(kode, tahun)`, `countAt`): warna per induk pada tahun tertentu, garis potong putus-putus pada yang baru berubah. Cek silang: 8 (1945), 27 (1976), 38 (2022).
+- Pola mesin bab: satu spesifikasi per bab (adegan kamera, tahun, label, kartu, panel batang, selingan) dengan semua waktu dari `cue`; SFX diturunkan otomatis dari spesifikasi lalu dibuang yang berjarak di bawah 12 frame.
+- **Urutkan adegan menurut frame** sebelum dibuat stop kamera: adegan yang disisipkan di tengah daftar merusak gerak kamera.
+- Uji semua frasa `cue` sekaligus sebelum still. Jebakan: frasa pendek cocok di tempat yang salah ("menarik" kena "Menariknya", "8" kena "38", "Selama" kena kalimat lain). Caption Whisper bisa mengulang satu kalimat (hapus token ganda).
+- Selingan jangan dibuka lebih awal dari isi pertamanya (layar hanya berjudul = layar menunggu), dan "kamera" selingan cukup 0,95-1,1 agar tidak memotong isi.
+- **Render:** RAM 7,4 GB tidak cukup untuk render penuh 16.700 frame sekaligus (macet di frame 10.531, concurrency 4). Pakai `bash scripts/render-long.sh <id> <out.mp4>` (bertahap + audio terpisah + limiter; sekitar 60 menit).
+
 ## Gaya atlas topografi malam (L001, video panjang 16:9)
 Reusable dari L001: `src/shared/lib/islands.ts` (`ISLAND_OF` kelompok pulau BPS, `POP_PCT`, `POP_DOTS` 1 titik = 100 ribu orang, `islandBox`), `src/shared/data/idn-volcanoes.json` (GVP, field `java`), `src/shared/components/PhraseCaptions.tsx`.
 Hijau-hitam `#0b1512`/`#0f1a17`, kontur topografi prosedural yang bergeser pelan di latar (elips bergelombang per "bukit", setiap garis ke-4 lebih tebal), oranye lava `#ff7a3d` (Jawa, gunung api), emas padi `#e9c46a` (pangan, ekonomi), Instrument Serif + Geist. Kartu bab "▲ BAB n" seperti penanda ketinggian.

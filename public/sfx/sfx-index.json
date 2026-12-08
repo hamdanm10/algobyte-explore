@@ -90,6 +90,37 @@
       ],
       "fit": "kesimpulan atau penutup video",
       "dur": 1.48
+    },
+    {
+      "id": "ambience-coast",
+      "tags": [
+        "ambience",
+        "coast",
+        "wind",
+        "bed"
+      ],
+      "mood": [
+        "calm",
+        "open"
+      ],
+      "fit": "suara latar halus video panjang, adegan peta masa kini",
+      "dur": 20
+    },
+    {
+      "id": "ambience-archive",
+      "tags": [
+        "ambience",
+        "archive",
+        "room",
+        "history",
+        "bed"
+      ],
+      "mood": [
+        "quiet",
+        "nostalgic"
+      ],
+      "fit": "suara latar halus video panjang, babak sejarah",
+      "dur": 20
     }
   ]
 }
