@@ -47,10 +47,10 @@ Jadwal: sekali seminggu, mencakup jendela yang sudah lengkap di data Analytics d
 Catatan 2026-11-26: `/analyze-video` dijalankan saat umur 0,8-0,9 hari, ditunda atas keputusan user. Angka API hari ke-1 (hanya acuan, belum dianalisis): 001 1.308 views (like 1,1%), 002 1.607 views (like 1,1%), 004 1.379 views (like 1,7%, komentar 0,29%). Subscriber 99 ke 101. Ketiganya tayang di hari yang sama, jadi saling bersaing di feed penonton yang sama; perhitungkan saat membandingkan.
 
 ## Video panjang (terbaru di atas)
-Satu blok singkat per video panjang (`L00N`, tayang Sabtu 19.00 WIB): Short sumber, yang diuji (kelompok LKn), yang dilihat di d7/d28.
+Satu blok singkat per video panjang (`L00N`, tiap 3 hari): Short sumber, yang diuji (kelompok LKn), yang dilihat di d7/d28.
 
 ### L002 Dari 8 Jadi 38 Provinsi: Apakah Pemekaran Bikin Daerah Maju? (9:17)
-- Tayang: Sabtu 2026-12-12 19.00 WIB. Short sumber: 007 (idx d3 10,45).
+- Tayang: Selasa 2026-12-08 19.00 WIB (dimajukan user dari 2026-12-12). Short sumber: 007 (idx d3 10,45).
 - Diuji (LK1, sebagai satu paket vs L001): adegan + kamera seperti Shorts (129 adegan), 259 SFX + ambience, selingan non-peta 19,9% (sasaran resep sekitar 25%), pertanyaan-jawaban per bab, voice ElevenLabs tempo campur (rata-rata 2,52 kata/dtk).
 - Yang dilihat d7/d28: % ditonton (syarat 45%+ untuk durasi 10-14 menit) dan rata-rata durasi ditonton (di atas 3 menit), retention30s, `dropSec` (L001: 22), sumber trafik (pencarian "pemekaran provinsi"/"38 provinsi"), komentar "daerahmu", sub/1k.
 

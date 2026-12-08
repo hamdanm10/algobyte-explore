@@ -32,7 +32,7 @@ Biaya kuota kecil (sekitar 4 dari 10.000 unit per hari). Analytics privat (reten
 
 ## Tujuan dan kekhawatiran
 - Shorts 1080x1920, 30 fps, di bawah 60 detik; video panjang 1920x1080, 30 fps, durasi sesuai `skills/workflow/recipe-long/SKILL.md`; narasi Indonesia. Channel kecil (99 subscriber per 2026-11-25), tujuan **pertumbuhan**.
-- User khawatir monetisasi ditolak karena dianggap *inauthentic/template massal* (makin penting dengan 2 Short/hari + video panjang mingguan): kulit visual divariasikan tiap video, identitas channel konsisten (nada, struktur hook, sumber data di akhir), nilai tambah di angle cerita. Boleh campur peta + grafik lain.
+- User khawatir monetisasi ditolak karena dianggap *inauthentic/template massal* (makin penting dengan 2 Short/hari + video panjang tiap 3 hari): kulit visual divariasikan tiap video, identitas channel konsisten (nada, struktur hook, sumber data di akhir), nilai tambah di angle cerita. Boleh campur peta + grafik lain.
 
 ## Aturan aset dan lisensi
 - Semua aset gratis dan boleh komersial. Peta digambar sendiri sebagai SVG dari Natural Earth (public domain), bukan tile Mapbox/Google (sengaja menyimpang dari skill `remotion-maps`).

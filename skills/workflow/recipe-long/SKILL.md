@@ -10,7 +10,7 @@ description: >-
 
 Dibaca oleh `/create-long-video` SEBELUM merancang video; diperbarui oleh `/analyze-video` dan oleh masukan user.
 **Khusus video panjang (16:9).** Resep Shorts (`skills/workflow/recipe-short/SKILL.md`) hanya berlaku di sini untuk yang dirujuk tabel bagian 2: **voice, jeda antar segmen, adegan, dan gerak kamera** (tempo video panjang punya aturan sendiri); identitas channel ada di bagian 1. Selebihnya TIDAK berlaku.
-Produksi: **1 video panjang per minggu**, tayang **Sabtu 19.00 WIB** [user]. Shorts tetap jalan terpisah (2 per hari, `/create-short-video`); kedua alur tidak saling membuat konten secara otomatis.
+Produksi: **1 video panjang tiap 3 hari** [user] (baris Jadwal upload di bagian 2). Shorts tetap jalan terpisah (2 per hari, `/create-short-video`); kedua alur tidak saling membuat konten secara otomatis.
 Data mentah: `records/production-log.jsonl` (baris dengan `"format": "long"`). Cerita/diagnosis: `records/PERFORMANCE.md` bagian "Video panjang".
 
 Label asal: **[user]** = keputusan user (hanya diubah bila user minta) · **[terbukti N]** = didukung data N video · **[hipotesis]** = sementara.
@@ -26,7 +26,7 @@ Label asal: **[user]** = keputusan user (hanya diubah bila user minta) · **[ter
 |---|---|---|
 | Topik | dikembangkan dari **Short dengan performa terbaik** (`idx` d3/d28 dan subscriber per 1.000 views tertinggi di `yt-report.mjs --table --format=short`, atau Short dengan LONJAKAN) yang belum pernah dijadikan video panjang; video panjang dari topik baru baru dicoba setelah ada beberapa video panjang berdata | **[user]** 2026-11-27 |
 | Voice | **ElevenLabs, dibuat Claude**, model + voice + `speed` **sama dengan resep Shorts** (baris Voice di `skills/workflow/recipe-short/SKILL.md`); user mendengar pratinjau sebelum visual dibuat. Cek saldo dulu: satu video 8-10 menit sekitar 3.100-4.000 kredit | **[user]** 2026-12-08 |
-| Durasi | **bertahap: L002 8-10 menit** (naskah sekitar 1.220-1.530 kata); naik ke 10-14 menit di L003 hanya bila L002 mencapai % ditonton 45%+ dan rata-rata tonton di atas 3 menit (L001: 7:21, rata-rata 1:44 = 37,5%, data awal n=50). Durasi tidak boleh diisi bahan tambalan | **[user]** 2026-12-01 |
+| Durasi | **bertahap: L002 8-10 menit** (naskah sekitar 1.220-1.530 kata); naik ke 10-14 menit hanya setelah data d7 L002 ada (sebelum itu tetap 8-10) dan bila L002 mencapai % ditonton 45%+ dan rata-rata tonton di atas 3 menit (L001: 7:21, rata-rata 1:44 = 37,5%, data awal n=50). Durasi tidak boleh diisi bahan tambalan | **[user]** 2026-12-01 |
 | Tempo | **campur mengikuti isi**, penempatannya ditentukan Claude; **hook WAJIB cepat** [user]. Tiga tingkat, diolah gratis dari satu rekaman asli: **cepat** `atempo` 1,20 (rata-rata sekitar 2,75 kata/dtk), jeda dalam segmen maks 0,15 dtk: hook, kronologi/daftar beruntun, pancingan ke bab berikutnya · **sedang** `atempo` 1,10 (sekitar 2,55), jeda maks 0,25 dtk: cerita dan penjelasan sebab (default) · **pelan** `atempo` 1,00 (sekitar 2,30), jeda maks 0,35 dtk: angka penting dan perbandingan, jawaban di akhir bab, kesimpulan, pertanyaan komentar. Tempo hanya berganti di batas kalimat; satu blok minimal sekitar 8 dtk (kecuali pancingan satu-dua kalimat di akhir bab); pelan paling banyak sekitar seperempat durasi. Rata-rata video sekitar **2,55 kata/dtk**. Jeda antar bab sama dengan Shorts (ditulis di `timeline.gapSeconds` `voice-script.json`). Tanpa hening panjang. Peta tempo disebut ke user saat pratinjau voice | **[user]** 2026-12-08 |
 | Struktur | **cerita yang membuat penonton menunggu jawaban** **[user]** 2026-12-08: hook 20-30 dtk (pertanyaan besar + janji jawaban + cuplikan visual terbaik), dengan **satu potongan jawaban sebelum detik ke-20** (L001 mulai turun di detik ke-22) · 4-6 bab, **tiap bab dibuka dengan pertanyaan, jawabannya baru muncul di akhir bab, dan ditutup dengan memancing pertanyaan bab berikutnya** (kartu pertanyaan di layar) · penutup: ringkasan, pertanyaan komentar, sumber data. Sebab yang hanya sebagian disebut sebagai sebagian | **[user]** 2026-12-08 |
 | Campuran visual | **peta tetap dominan, sekitar 75% durasi; sekitar 25% animasi lain**: infografis bergerak (membandingkan angka), ilustrasi sebab (potongan melintang, proses), garis waktu (sejarah). Karakter kartun, adegan 3D, foto/arsip berlisensi bebas boleh dicoba belakangan. Selingan 10-20 dtk, kira-kira tiap 60-90 dtk, hanya bila peta tidak bisa menjelaskan (peta menjawab "di mana", selingan "kenapa/seberapa"). Pembuka selalu peta; pindah lewat transisi dari peta; satu palet dan font | **[user]** 2026-12-08 (video uji gabungan disetujui) |
@@ -39,21 +39,21 @@ Label asal: **[user]** = keputusan user (hanya diubah bila user minta) · **[ter
 | Judul | frasa yang dicari orang + janji jawaban, maks sekitar 70 karakter (H3: pencarian menggerakkan video terlaris) | [hipotesis] |
 | Thumbnail | 1280x720, peta + 1 angka/kontras besar, maks 4 kata, tanpa watermark; buat 2-3 opsi untuk dipilih user | [hipotesis] |
 | Chapters | wajib di deskripsi: `00:00` pertama, minimal 3 bab, tiap bab minimal 10 dtk (aturan YouTube), dihitung dari `buildTimeline` | **[user]** 2026-11-27 (rancangan disetujui) |
-| Jadwal upload | **dibuat Jumat, tayang Sabtu 19.00 WIB** [user 2026-11-28], 1 per minggu (dijadwalkan manual di YouTube Studio; tanggal+jam di `metadata.md`) | **[user]** 2026-11-27 |
+| Jadwal upload | **1 video panjang tiap 3 hari, tayang 19.00 WIB di hari dibuat** [user]. Tanggal tayang berikutnya = 3 hari setelah video panjang terakhir (`scheduledAt` di log); bila command dijalankan sesudah tanggal itu, tayang hari itu juga (sudah lewat 19.00: tanyakan jamnya di GATE 1). Upload manual di YouTube Studio; tanggal+jam di `metadata.md` | **[user]** 2026-12-08 |
 | Ekspor | `.mp4`, `.srt`, `thumbnail.png`, `metadata.md` ke `D:\Hamdan\Contents\algobyte-explore\videos\long\NNN-nama\` | **[user]** 2026-11-27 |
 
 ## 3. Gaya visual
-- Kulit visual (palet + pasangan font + elemen khas) wajib beda dari **5 video panjang terakhir** dan dari Short yang tayang di minggu yang sama.
+- Kulit visual (palet + pasangan font + elemen khas) wajib beda dari **5 video panjang terakhir** dan dari Short yang tayang dalam 7 hari terakhir.
 - Variasi DI DALAM video: jenis peta boleh berganti per bab (2D, globe, peta titik) ditambah selingan non-peta (bagian 2, baris Campuran visual); palet dan font tetap satu.
 - Teknik yang bisa dipakai ulang ada di `skills/animation/video-build/SKILL.md`.
 
 ## 4. Antrian eksperimen
-Satu video per minggu, jadi satu kelompok = **1 variabel untuk 3-4 video panjang (3-4 minggu)**, dibandingkan dengan kelompok sebelumnya.
+Satu kelompok = **1 variabel untuk 3-4 video panjang (sekitar 9-12 hari)**, dibandingkan dengan kelompok sebelumnya. Keputusan baru diambil setelah data d7 kelompok itu ada.
 
 | Kelompok | Video | Yang diuji | Pembanding | Metrik utama | Status |
 |---|---|---|---|---|---|
 | LK0 | L001 | baseline (resep awal: animasi jarang, SFX 2-4/menit, 7:21) | - | baseline | d7 dianalisis 2026-12-07: 217 views, 4,1 jam tonton, 29% ditonton (68 dtk), retention30s 0,71, `dropSec` 22, sub/1k 0 |
-| LK1 | L002-L004 (mulai L002) | **visual hidup** [user]: adegan + kamera seperti Shorts, voice ElevenLabs bertempo campur (hook cepat) tanpa hening panjang, SFX mengikuti adegan, campuran peta + animasi lain, pertanyaan-jawaban per bab, durasi 8-10 menit (L003+ boleh 10-14 bila syarat durasi terpenuhi) | LK0 (L001) | % ditonton, rata-rata durasi ditonton, retention30s, `dropSec`; jam tonton d7/d28 | L002 dibuat 2026-12-08, tayang 2026-12-12; L003-L004 belum |
+| LK1 | L002-L004 (mulai L002) | **visual hidup** [user]: adegan + kamera seperti Shorts, voice ElevenLabs bertempo campur (hook cepat) tanpa hening panjang, SFX mengikuti adegan, campuran peta + animasi lain, pertanyaan-jawaban per bab, durasi 8-10 menit (L003+ boleh 10-14 bila syarat durasi terpenuhi) | LK0 (L001) | % ditonton, rata-rata durasi ditonton, retention30s, `dropSec`; jam tonton d7/d28 | L002 dibuat dan tayang 2026-12-08; L003-L004 belum |
 Catatan LK1: menguji adegan, voice/tempo, SFX, campuran visual, struktur cerita, dan durasi sekaligus [user], menyimpang dari aturan 1 variabel. Hasilnya dinilai sebagai satu paket; pengaruh tiap variabel tidak bisa dipisahkan.
 Ide berikutnya: durasi 8-10 vs 10-14 menit (setelah LK1, dengan syarat di tabel bagian 2); hook dengan cuplikan hasil akhir vs pertanyaan saja; satu voice vs voice lain.
 
@@ -65,6 +65,7 @@ Ide berikutnya: durasi 8-10 vs 10-14 menit (setelah LK1, dengan syarat di tabel 
 - Masukan user selalu menang atas data.
 
 ## 6. Riwayat perubahan resep (terbaru di atas)
+- 2026-12-08: [user] video panjang jadi **tiap 3 hari**, tayang di hari dibuat (L002 diupload hari ini, bukan Sabtu 12 Desember). Menggantikan jadwal mingguan Jumat/Sabtu di catatan di bawah.
 - 2026-12-08: [user] voice L002 bertempo Shorts terasa terlalu cepat untuk video panjang: tempo jadi **campur** (cepat/sedang/pelan, penempatan oleh Claude, hook wajib cepat). Menggantikan "tempo disamakan dengan Shorts" di catatan di bawah; jumlah kata dan perkiraan kredit ikut disesuaikan.
 - 2026-12-08: [user] menyetujui video uji gabungan 53 dtk: peta sekitar 75% + animasi lain 25%, dan pola pertanyaan-jawaban per bab. Menggantikan "peta penuh layar sepanjang video" yang disetujui di hari yang sama.
 - 2026-12-08: [user] setelah menyetujui video uji 30 dtk: aturan adegan, gerak kamera, peta penuh layar, dan tempo **disamakan dengan Shorts**; tanpa jeda di gambar maupun suara; voice pindah dari Google AI Studio (Gemini, dibuat user) ke **ElevenLabs** dibuat Claude, dan Gemini dihapus dari project. Catatan di bawah yang menyebut AI Studio sudah tidak berlaku.

@@ -66,7 +66,7 @@ Topik video panjang [user]: dikembangkan dari **Short dengan performa terbaik** 
 | Short sumber | Views (tanggal data) | Pertanyaan besar video panjang | Status |
 |---|---|---|---|
 | Video lama Q_wNa5JrUEk "Jumlah Penduduk Tiap Pulau" | 19.203 (2026-11-26) | Kenapa lebih dari separuh orang Indonesia tinggal di Jawa? (sebaran penduduk per pulau, sejarah, transmigrasi) | **sudah: L001** (tayang 2026-11-28) |
-| 007 "Dari 8 Jadi 38 Provinsi" (lonjakan 13x median) | 24.002 (2026-12-07), `idx` d3 10,45 | Bagaimana Indonesia terbelah jadi 38 provinsi: kenapa Sumatera pecah jadi 10, gelombang pemekaran setelah 1999, dan apakah pemekaran membuat daerah lebih maju? (komentar "provinsiku pecahan dari...") | **sudah: L002** (jadwal 2026-12-12) |
+| 007 "Dari 8 Jadi 38 Provinsi" (lonjakan 13x median) | 24.002 (2026-12-07), `idx` d3 10,45 | Bagaimana Indonesia terbelah jadi 38 provinsi: kenapa Sumatera pecah jadi 10, gelombang pemekaran setelah 1999, dan apakah pemekaran membuat daerah lebih maju? (komentar "provinsiku pecahan dari...") | **sudah: L002** (jadwal 2026-12-08) |
 | 006 "Kalau Pulau Jawa Jadi Negara" (lonjakan 6x median; sekuel 010 "Kalau Provinsimu Jadi Negara") | 11.027 (2026-11-30) | Kalau tiap pulau/provinsi Indonesia jadi negara: sebesar apa, sekaya apa, dan kenapa Jawa sepadat negara besar? | kandidat |
 | 011 "Benarkah IKN di Tengah Indonesia?" (`idx` d3 2,94) | 7.070 (d3) | Di mana sebenarnya "tengah" Indonesia, dan kenapa ibu kota dipindah ke sana? (hati-hati nada politik) | kandidat |
 | 005 "Sabang-Merauke di Eropa" (`idx` d3 2,58) | 4.525 (d3) | Seberapa besar sebenarnya Indonesia? (proyeksi peta, perbandingan antarbenua) | kandidat |
