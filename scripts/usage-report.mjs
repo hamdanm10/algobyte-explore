@@ -31,15 +31,3 @@ if (snap) {
 } else {
   console.log("  saldo sekarang: tidak tersedia (key kosong atau API gagal)");
 }
-
-const gm = read("gemini.jsonl");
-console.log(`\n== Gemini (${gm.length} pembuatan) ==`);
-const byModel = {};
-for (const e of gm) {
-  const m = (byModel[e.model] ??= { n: 0, inTok: 0, outTok: 0 });
-  m.n++;
-  m.inTok += e.promptTokens ?? 0;
-  m.outTok += e.outputTokens ?? 0;
-}
-for (const [k, m] of Object.entries(byModel)) console.log(`  ${k}: ${m.n}x, token masuk ${m.inTok}, token keluar (audio) ${m.outTok}`);
-if (!gm.length) console.log("  belum ada catatan");

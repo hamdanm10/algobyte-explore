@@ -1,6 +1,5 @@
 // Pelacakan pemakaian API berbayar. Log append-only (satu JSON per baris) di records/usage/:
-//   elevenlabs.jsonl : tiap pembuatan SFX/musik, dengan perkiraan kredit DAN selisih saldo sebenarnya
-//   gemini.jsonl     : tiap pembuatan voice, dengan jumlah token dari API
+//   elevenlabs.jsonl : tiap pembuatan voice/SFX/musik, dengan perkiraan kredit DAN selisih saldo sebenarnya
 // Laporan: node --env-file=.env scripts/usage-report.mjs [--since=YYYY-MM]
 // Key hanya dipakai untuk memanggil API dan tidak pernah dicetak/dicatat.
 import fs from "node:fs";

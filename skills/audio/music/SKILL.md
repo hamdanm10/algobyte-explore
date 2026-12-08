@@ -39,6 +39,6 @@ Dokumentasi tidak memberi rekomendasi level di bawah voice. Volume 0,10 ternyata
 - Saldo saat dicek 2026-11-25: terpakai 12.992 dari 34.751 (sisa sekitar 21.760), reset 18 Des 2026.
 
 ## Pelacakan pemakaian
-- Log: `records/usage/elevenlabs.jsonl` (tiap SFX/musik: perkiraan, selisih saldo sebenarnya, saldo sesudahnya) dan `records/usage/gemini.jsonl` (token tiap voice).
+- Log: `records/usage/elevenlabs.jsonl` (tiap voice/SFX/musik: perkiraan, selisih saldo sebenarnya, saldo sesudahnya).
 - Laporan: `node --env-file=.env scripts/usage-report.mjs [--since=2026-11]`. Bila `creditsActual` null atau 0 pada entri baru, saldo belum diperbarui API: cek lagi dengan laporan.
 - Satu entri awal (`calm-explainer-01`) dikoreksi manual karena pelacak versi pertama tidak menunggu saldo berubah.

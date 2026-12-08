@@ -143,9 +143,9 @@ Adegan berganti menurut ritme di resep Shorts (baris Gerak kamera), masing-masin
 
 ## Video panjang (16:9, `/create-long-video`)
 - **Nama:** folder `src/videos/long-NNN-slug/` dan `out/long-NNN-slug/`; komposisi `long-NNN-slug` (1920x1080, 30 fps) dan `long-NNN-thumbnail` (1280x720, durasi 1 frame cukup). Awalan `long-` wajib: `package-video.mjs` memakai awalan ini untuk mengemas ke `videos\long\`.
-- **Voice:** file dari AI Studio di `voice-raw/<id>.wav` (milik user, jangan diubah) diproses `scripts/import-voice.mjs` menjadi `voice/<id>.wav` + `voice.json` (format sama dengan `gen-voice.mjs`). `voice-script.json` memuat `"format": "long"` dan `"timeline"` (jeda antar bab dari resep, `voiceLead` 1); teruskan nilai yang sama ke `buildTimeline` agar `.srt` dan chapters sinkron.
-- **Struktur:** satu komponen per bab (`Hook.tsx`, `B1.tsx`, ...), masing-masing di `<Sequence name="b1" from={T.segStart.b1} durationInFrames={T.segLen.b1}>`, sehingga tiap bab bisa dicek terpisah dengan `remotion still --frame=<T.segStart.b1 + n>`. Transisi bab: kartu judul bab 1-1,5 dtk di dalam jeda antar segmen (judul bab = judul chapter di deskripsi).
-- **Waktu reveal:** dari `pauses` di `voice.json` (jeda kalimat Gemini cukup jelas) atau dari kata di `captions.json` (Whisper) untuk angka tertentu.
+- **Voice:** ElevenLabs (`skills/audio/voiceover/SKILL.md`). `voice-script.json` memuat `"format": "long"` dan `"timeline"` (jeda dari resep, `voiceLead` 1); teruskan nilai yang sama ke `buildTimeline` agar `.srt` dan chapters sinkron.
+- **Struktur:** satu komponen per bab (`Hook.tsx`, `B1.tsx`, ...), masing-masing di `<Sequence name="b1" from={T.segStart.b1} durationInFrames={T.segLen.b1}>`, sehingga tiap bab bisa dicek terpisah dengan `remotion still --frame=<T.segStart.b1 + n>`. Transisi bab: kartu judul bab melayang di atas peta selagi narasi bab berjalan, tanpa jeda khusus (judul bab = judul chapter di deskripsi).
+- **Waktu reveal:** dari kata di `captions.json` (Whisper, `cueFrame`).
 - **Tata letak 16:9:** area aman judul/teks di tengah 1700x900; jangan taruh teks penting di 120 px bawah (bilah progres pemutar). Watermark: `<Watermark width={260} marginX={48} marginY={40} />` (kiri atas), cadangkan x di bawah 340, y di bawah 100. **Caption wajib tampil** [user 2026-11-27]: `<PhraseCaptions>` (`src/shared/components/PhraseCaptions.tsx`; BUKAN `<Captions>` gaya Shorts yang memotong di tengah kalimat) di dalam Sequence tiap segmen dengan `pauses={voice[id].pauses}` (frasa dipotong di jeda asli audio, maks 7 kata, potongan 1 kata digabung), `startFrame={T.voiceLead}`, `fontSize` 46, `maxWidth` 1400, `style={{ position: "absolute", left: 260, top: 888 }}` (bawah kotak sekitar y 950, di atas 120 px bilah progres). Area y sekitar 880-960 dicadangkan untuk caption: angka, batang, garis waktu, legenda ditaruh di atas y 860; keterangan sumber kecil di kanan atas (top 70).
 - **Chapters:** `00:00` = awal hook; bab berikutnya = `T.segStart.<id> / 30` dibulatkan ke bawah ke detik, ditulis `m:ss`. Minimal 3 chapter dan masing-masing minimal 10 dtk (aturan YouTube).
 - **Thumbnail 1280x720:** peta + 1 angka/kontras besar, maks 4 kata, teks besar terbaca di ukuran kecil, tanpa watermark. Render opsi dengan `npx remotion still long-NNN-thumbnail out/long-NNN-slug/thumbnail-a.png`.
@@ -153,13 +153,24 @@ Adegan berganti menurut ritme di resep Shorts (baris Gerak kamera), masing-masin
 - **Render:** sekitar 18.000 frame untuk 10 menit; jalankan di background, cek dulu tiap bab dengan still. Bila peta berat (3D/titik banyak), uji render satu bab dengan `--frames=<awal>-<akhir>` sebelum render penuh.
 - **Pelajaran L001 (2026-11-27):**
   - **Whisper lokal berat untuk video panjang.** `@remotion/whisper-webgpu` di WSL ini praktis jalan di CPU (sekitar 680% CPU, 2,8 GB RAM) walau `canUseWhisperWebGpu()` = supported. Satu file 7,5 menit sekaligus membuat PC macet. Yang aman: `gen-captions.mjs --only=<id>` **satu bab per proses, berurutan**, `nice -n 10`, `timeout 300` per bab, di background (L001: sekitar 2,4x durasi audio, total sekitar 23 menit untuk 7,2 menit narasi). Jangan pakai `taskset` 4 core (terlalu lambat, sempat di-kill sistem).
-  - **Audio AI Studio wajib per bab.** File "full" dari AI Studio punya header WAV salah (byterate 96000 untuk mono 24 kHz 16-bit): dibaca penuh benar, tetapi `ffmpeg -ss` meleset 2x. Bila terpaksa, perbaiki dulu dengan `ffmpeg -i in.wav -c:a pcm_s16le out.wav`.
-  - **Hening panjang Gemini (sampai 2 dtk) dirapatkan gratis** setelah `import-voice.mjs`: potong hening di atas 0,6 dtk menjadi 0,45 dtk di `voice/<id>.wav`, lalu ukur ulang `dur` + `pauses` di `voice.json` (silencedetect -35 dB, d 0,2). L001: tempo 2,08 menjadi 2,21 kata/dtk, durasi 7,7 menjadi 7,2 menit.
   - **Waktu reveal dari caption:** cari frasa di teks caption yang digabung tanpa spasi/tanda baca (tahan token gabungan seperti "Di tingkat"); angka ditulis seperti caption (digit: "2024", "52,7"), bukan seperti naskah. Uji semua frasa sebelum still (skrip kecil yang membaca `cue("id", "...")` dari file .tsx).
   - Koreksi caption manual setelah `gen-captions` (ejaan sudah di-snap ke naskah, sisanya ganti/gabung token tanpa mengubah waktu): mis. "betah"->"peta", "2,3"->"dua pertiga", "132,000"->"132.000", "kotanusantara"->"Kota Nusantara".
   - `mix()` di `src/shared/lib/color.ts` hanya menerima hex: hasil `mix()` (string `rgb(...)`) yang dicampur lagi menjadi hitam. Simpan warna antara sebagai hex.
   - Kartu judul bab diberi `zIndex` agar tidak tertutup peta yang digambar setelahnya.
   - Render panjang: `nice -n 10 npx remotion render ... --concurrency=4` di background agar PC tetap bisa dipakai. Cek still lewat satu bundle (`npx remotion bundle --out-dir=<dir>` lalu `npx remotion still <dir> <id> ...`) dan lembar kontak 2x2 dengan ffmpeg `hstack/vstack`.
+
+### Peta penuh layar 16:9 dengan kamera per adegan (video uji 2026-12-08, disetujui user)
+- `<MapStage3d ax={960} ay={520} layerWidth={5200} layerHeight={5600}>`; label memakai `screenOf(cam, lon, lat, 960, 520)`. Skala seluruh Indonesia sekitar `s` 0,8-0,9; satu pulau 2,4-3,3; satu kota 8-10.
+- Gerak yang dipakai: zoom out, geser cepat + miring, menukik berputar, mundur, menyusuri pulau, terbang berputar, zoom in ke kota, lompat, orbit miring, mundur penuh. Adegan yang menempel pada satu kata pendek terlalu singkat: beri minimal sekitar 2,5 dtk.
+- Perbandingan luas: siluet satu pulau terbang menimpa wilayah lain; "muat berapa kali" = grid persegi seluas wilayah pembanding di dalam poligon.
+- Kartu angka besar di sisi kiri/kanan atas, judul adegan di tengah atas, sumber di atas area caption.
+
+### Selingan non-peta (video uji gabungan 2026-12-08, disetujui user)
+- `<Iris from to x y>` (`src/shared/components/Iris.tsx`) membuka selingan dari titik di peta; peta tetap dirender di bawahnya, jadi kamera sudah di posisi berikutnya saat lingkaran menutup. `<QuestionCard>` untuk pertanyaan bab.
+- Selingan punya kamera sendiri (`translate/scale` pada `<g>`): dekat ke satu bagian, geser, mundur. Tanpa itu terasa seperti slide diam.
+- Infografis "isi 1 km2": dua kotak, 1 ikon = 1 orang (1.200 ikon SVG masih ringan). Sisakan area caption: angka di bawah kotak harus di atas y 860.
+- Ilustrasi sebab (potongan tanah gambut): lapisan muncul dari partikel gugur, air naik, tanaman membungkuk; beri keterangan "ilustrasi skematis, bukan skala".
+- Selesaikan animasi penting sebelum lingkaran menutup (12 frame terakhir selingan sudah tertutup sebagian).
 
 ## Gaya atlas topografi malam (L001, video panjang 16:9)
 Reusable dari L001: `src/shared/lib/islands.ts` (`ISLAND_OF` kelompok pulau BPS, `POP_PCT`, `POP_DOTS` 1 titik = 100 ribu orang, `islandBox`), `src/shared/data/idn-volcanoes.json` (GVP, field `java`), `src/shared/components/PhraseCaptions.tsx`.

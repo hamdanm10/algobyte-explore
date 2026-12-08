@@ -13,7 +13,7 @@ const slug = path.basename(dir);
 const outDir = path.join("out", slug);
 fs.mkdirSync(outDir, { recursive: true });
 
-const limits = { wpsMin: 1.8, wpsMax: 3.6, lufsMin: -19, lufsMax: -13, peakMax: -1, silenceMax: cfg.format === "long" ? 1.0 : 0.4 };
+const limits = { wpsMin: 1.8, wpsMax: 3.6, lufsMin: -19, lufsMax: -13, peakMax: -1, silenceMax: 0.4 };
 const rows = [];
 for (const seg of cfg.segments) {
   const wav = path.join(dir, "voice", `${seg.id}.wav`);
