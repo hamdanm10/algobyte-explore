@@ -1,5 +1,5 @@
 // Usage: node scripts/tighten-voice.mjs <folder-video> [--target=2.85] [--max-pause=0.15] [--min=1.0] [--max=1.2]
-// Merapatkan voice TANPA kredit (skills/audio/voiceover/SKILL.md bagian 0, resep Shorts "jeda dalam segmen maks 0,15 dtk"):
+// Merapatkan voice TANPA kredit (skills/audio/voiceover/SKILL.md bagian 2, resep Shorts "jeda dalam segmen maks 0,15 dtk"):
 //   1. hening di dalam segmen yang lebih panjang dari --max-pause dipotong menjadi --max-pause (silenceremove, -40 dB);
 //   2. satu faktor atempo untuk SEMUA segmen agar rata-rata tempo = --target kata/dtk (dibatasi --min..--max).
 // File asli disalin sekali ke <folder>/voice-orig/ (dijalankan ulang selalu mulai dari file asli).
