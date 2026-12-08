@@ -24,8 +24,8 @@ const MUSIC = [
     tags: ["explainer", "edukasi", "data", "elektronik", "ambient"],
     mood: ["calm", "modern", "curious"],
     fit: "narasi edukasi/data di bawah voiceover, energi stabil tanpa perubahan mendadak",
-    volume: 0.1,
-    note: "Pelan di bawah voice (sekitar 0,10). Tidak dijamin bisa di-loop mulus: untuk video di atas 60 dtk beri fade.",
+    volume: 0.2,
+    note: "Pelan di bawah voice (volume: resep Shorts). Tidak dijamin bisa di-loop mulus: untuk video di atas 60 dtk beri fade.",
   },
   {
     id: "documentary-earth-01",
@@ -36,8 +36,8 @@ const MUSIC = [
     tags: ["dokumenter", "video-panjang", "geografi", "sejarah", "organik"],
     mood: ["warm", "curious", "calm"],
     fit: "babak awal video panjang (tanah, gunung api, sejarah): hangat dan organik di bawah narasi",
-    volume: 0.08,
-    note: "Untuk video panjang: diulang per babak dengan fade. Volume sekitar 0,08 di bawah narasi.",
+    volume: 0.15,
+    note: "Untuk video panjang: diulang per babak dengan fade. Volume: resep video panjang.",
   },
   {
     id: "documentary-pulse-01",
@@ -48,8 +48,8 @@ const MUSIC = [
     tags: ["dokumenter", "video-panjang", "ekonomi", "kota", "migrasi"],
     mood: ["hopeful", "modern", "driving"],
     fit: "babak akhir video panjang (perpindahan penduduk, ekonomi, proyeksi): rasa bergerak/maju di bawah narasi",
-    volume: 0.08,
-    note: "Untuk video panjang: diulang per babak dengan fade. Volume sekitar 0,08 di bawah narasi.",
+    volume: 0.15,
+    note: "Untuk video panjang: diulang per babak dengan fade. Volume: resep video panjang.",
   },
 ];
 

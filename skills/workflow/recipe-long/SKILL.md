@@ -6,7 +6,7 @@ description: >-
 
 # Resep aktif VIDEO PANJANG (titik awal setiap video panjang baru)
 
-**Satu-satunya tempat angka video panjang** (tempo, kata, durasi, jeda, volume, SFX, ritme visual, model voice). File lain hanya merujuk ke sini.
+**Satu-satunya tempat angka video panjang** (tempo, kata, durasi, jeda, volume, SFX, ritme visual, model voice). File lain hanya merujuk ke sini. Setelah mengubah angka, jalankan `node scripts/check-rules.mjs`.
 
 Dibaca oleh `/create-long-video` SEBELUM merancang video; diperbarui oleh `/analyze-video` dan oleh masukan user.
 **Khusus video panjang (16:9).** Resep Shorts (`skills/workflow/recipe-short/SKILL.md`) hanya berlaku di sini untuk yang dirujuk tabel bagian 2: **voice, tempo, adegan, dan gerak kamera**; identitas channel ada di bagian 1. Selebihnya TIDAK berlaku.
@@ -53,7 +53,7 @@ Satu video per minggu, jadi satu kelompok = **1 variabel untuk 3-4 video panjang
 | Kelompok | Video | Yang diuji | Pembanding | Metrik utama | Status |
 |---|---|---|---|---|---|
 | LK0 | L001 | baseline (resep awal: animasi jarang, SFX 2-4/menit, 7:21) | - | baseline | d7 dianalisis 2026-12-07: 217 views, 4,1 jam tonton, 29% ditonton (68 dtk), retention30s 0,71, `dropSec` 22, sub/1k 0 |
-| LK1 | L002-L004 (mulai L002, 2026-12-04) | **visual hidup** [user]: adegan + kamera seperti Shorts, voice ElevenLabs bertempo Shorts tanpa jeda, SFX mengikuti adegan, campuran peta + animasi lain, pertanyaan-jawaban per bab, durasi 8-10 menit (L003+ boleh 10-14 bila syarat durasi terpenuhi) | LK0 (L001) | % ditonton, rata-rata durasi ditonton, retention30s, `dropSec`; jam tonton d7/d28 | belum mulai (L002 belum dibuat per 2026-12-07) |
+| LK1 | L002-L004 (mulai L002) | **visual hidup** [user]: adegan + kamera seperti Shorts, voice ElevenLabs bertempo Shorts tanpa jeda, SFX mengikuti adegan, campuran peta + animasi lain, pertanyaan-jawaban per bab, durasi 8-10 menit (L003+ boleh 10-14 bila syarat durasi terpenuhi) | LK0 (L001) | % ditonton, rata-rata durasi ditonton, retention30s, `dropSec`; jam tonton d7/d28 | belum mulai (L002 belum dibuat) |
 Catatan LK1: menguji adegan, voice/tempo, SFX, campuran visual, struktur cerita, dan durasi sekaligus [user], menyimpang dari aturan 1 variabel. Hasilnya dinilai sebagai satu paket; pengaruh tiap variabel tidak bisa dipisahkan.
 Ide berikutnya: durasi 8-10 vs 10-14 menit (setelah LK1, dengan syarat di tabel bagian 2); hook dengan cuplikan hasil akhir vs pertanyaan saja; satu voice vs voice lain.
 

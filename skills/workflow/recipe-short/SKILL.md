@@ -30,7 +30,7 @@ Baris berlabel [hipotesis] adalah titik awal untuk video eksploitasi. Video eksp
 | Dimensi | Nilai aktif | Asal | Diganti terakhir |
 |---|---|---|---|
 | Tempo voice | **2,85 kata/dtk** setelah dirapatkan (`tighten-voice.mjs` default), jeda antar segmen 0,05 dtk, jeda dalam segmen dipotong dengan `--max-pause=0.15` (terukur masih sekitar 0,27 dtk; sudah termasuk di contoh yang user setujui). Hindari atempo di atas sekitar 1,2 (suara terdengar terjepit) | **[user]** 2026-12-07, dipilih dari contoh dengar 2,55 / 2,70 / 2,85 | 016 |
-| Voice | ElevenLabs `eleven_v4`, voice W8aRyPTvOnlcvcu0uYX3, `speed` 1,15, lalu dirapatkan gratis dengan `tighten-voice.mjs` (potong jeda + `atempo` dihitung dari target tempo) | [hipotesis] (004, 005) | 005 |
+| Voice | ElevenLabs `eleven_v4`, voice W8aRyPTvOnlcvcu0uYX3, `speed` 1,15, lalu dirapatkan gratis dengan `tighten-voice.mjs` (potong jeda + `atempo` dihitung dari target tempo). Dipakai juga video panjang | **[user]** 2026-12-08 (ElevenLabs saja) | 005 |
 | Durasi | 33-37 dtk, 94-104 kata (pada 2,85 kata/dtk), 5 segmen | [hipotesis] (K1: % ditonton median 90% vs K0 74%) | 006 |
 | Hook | visual langsung + pertanyaan yang jawabannya baru muncul di tengah | [hipotesis] (005) | 005 |
 | Penutup | pertanyaan pilihan sederhana untuk komentar ("barat atau timur?") | [hipotesis] (004, 005) | 005 |
@@ -41,7 +41,7 @@ Baris berlabel [hipotesis] adalah titik awal untuk video eksploitasi. Video eksp
 | Tata letak peta | **peta penuh satu layar** + animasi melayang di atas peta (bukan jendela kotak/panel terpisah) | **[user]** 2026-12-07 (tetap, bukan eksperimen lagi) | 012 |
 | Gerak kamera | **tiap adegan berbeda** agar penonton tidak jenuh, tetap map animation: menukik/zoom in, geser menyusuri pulau, putar, miring 3D, mundur memperlihatkan luas, dsb. Pilihan gerak bebas ditentukan Claude; dua adegan berurutan tidak memakai gerak yang sama. **Pergantian adegan tiap 4-5 dtk**: naskah tetap 5 segmen, satu segmen boleh berisi beberapa adegan | **[user]** 2026-12-07 (disetujui dari demo "100 orang") | 016 |
 | Caption | per kata, tengah bawah (y sekitar 1400), putih stroke gelap, sorot kuning | [hipotesis] (002-005) | 002 |
-| Musik | `calm-explainer-01`, **volume 0,20** (tulis `volume={0.2}` di `<Music>`; volume katalog 0,10 terlalu pelan, hampir tidak terdengar di HP). Voice tetap harus jelas di atas musik: cek dengar di HP/speaker kecil | **[user]** 2026-11-27 | 008 |
+| Musik | `calm-explainer-01`, **volume 0,20** (tulis `volume={0.2}` di `<Music>`; 0,10 pernah dicoba dan hampir tidak terdengar di HP). Voice tetap harus jelas di atas musik: cek dengar di HP/speaker kecil | **[user]** 2026-11-27 | 008 |
 | SFX | 12-18 cue (mengikuti adegan tiap 4-5 dtk): whoosh tiap pindah kamera, pop untuk label, impact di klimaks, sting di penutup | [hipotesis] | 005 |
 | Judul | pertanyaan/klaim + angka atau tempat yang dikenal, maks sekitar 60 karakter | [hipotesis] | 005 |
 | Jadwal upload | **2 video/hari, 18.45 dan 20.45 WIB, tayang HARI ITU JUGA** (batch dibuat dan tayang di hari `/create-short-video` dijalankan, user 2026-11-28) (dijadwalkan di YouTube Studio; tanggal+jam ditulis di `metadata.md`); slot dicatat di log (`uploadSlot`) | **[user]** 2026-12-07; Claude boleh mengusulkan jam lain dari data, user yang memutuskan | - |
@@ -51,7 +51,7 @@ Baris berlabel [hipotesis] adalah titik awal untuk video eksploitasi. Video eksp
 - **Selalu map animation** (peta sebagai visual utama; boleh dicampur grafik lain). Di dalam itu, gaya yang benar-benar baru selalu boleh **[user]**.
 - **Tiga lapis gaya** (dicatat terpisah di log `visual`):
   - **Keluarga gaya** = jenis peta, tema, cara reveal. Gerak kamera TIDAK termasuk: bebas dan berbeda tiap adegan [user], juga di video eksploitasi.
-  - **Tata letak** (`visual.layout`) = susunan layar: ukuran/posisi peta (jendela kotak, layar penuh, keluar bingkai, layar terbelah, peta di belakang teks, dsb.), letak judul, panel angka, caption.
+  - **Tata letak** (`visual.layout`) = susunan layar: susunan di atas peta penuh layar: letak dan bentuk judul, panel/kartu angka, label, papan, caption. Peta sendiri selalu penuh satu layar.
   - **Kulit** = palet + pasangan font + elemen khas (dekorasi).
 - **Pembagian per batch [user 2026-11-27]**, sejalan dengan topik di `topics/TOPICS.md` bagian 3:
   - **Video eksploitasi** mengikuti data: memakai **keluarga gaya dari gaya referensi** terbaik (tabel di bawah; tata letak tetap peta penuh layar). Selama tabel masih kosong, ambil dari Short dengan `idx` d3 tertinggi sejauh ini (`node scripts/yt-report.mjs --table --format=short`) dan tulis "gaya referensi sementara: NNN" di GATE 1.
