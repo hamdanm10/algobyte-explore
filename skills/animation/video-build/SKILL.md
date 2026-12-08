@@ -165,6 +165,13 @@ Adegan berganti menurut ritme di resep Shorts (baris Gerak kamera), masing-masin
 - Perbandingan luas: siluet satu pulau terbang menimpa wilayah lain; "muat berapa kali" = grid persegi seluas wilayah pembanding di dalam poligon.
 - Kartu angka besar di sisi kiri/kanan atas, judul adegan di tengah atas, sumber di atas area caption.
 
+### Selingan non-peta (video uji gabungan 2026-12-08, disetujui user)
+- `<Iris from to x y>` (`src/shared/components/Iris.tsx`) membuka selingan dari titik di peta; peta tetap dirender di bawahnya, jadi kamera sudah di posisi berikutnya saat lingkaran menutup. `<QuestionCard>` untuk pertanyaan bab.
+- Selingan punya kamera sendiri (`translate/scale` pada `<g>`): dekat ke satu bagian, geser, mundur. Tanpa itu terasa seperti slide diam.
+- Infografis "isi 1 km2": dua kotak, 1 ikon = 1 orang (1.200 ikon SVG masih ringan). Sisakan area caption: angka di bawah kotak harus di atas y 860.
+- Ilustrasi sebab (potongan tanah gambut): lapisan muncul dari partikel gugur, air naik, tanaman membungkuk; beri keterangan "ilustrasi skematis, bukan skala".
+- Selesaikan animasi penting sebelum lingkaran menutup (12 frame terakhir selingan sudah tertutup sebagian).
+
 ## Gaya atlas topografi malam (L001, video panjang 16:9)
 Reusable dari L001: `src/shared/lib/islands.ts` (`ISLAND_OF` kelompok pulau BPS, `POP_PCT`, `POP_DOTS` 1 titik = 100 ribu orang, `islandBox`), `src/shared/data/idn-volcanoes.json` (GVP, field `java`), `src/shared/components/PhraseCaptions.tsx`.
 Hijau-hitam `#0b1512`/`#0f1a17`, kontur topografi prosedural yang bergeser pelan di latar (elips bergelombang per "bukit", setiap garis ke-4 lebih tebal), oranye lava `#ff7a3d` (Jawa, gunung api), emas padi `#e9c46a` (pangan, ekonomi), Instrument Serif + Geist. Kartu bab "▲ BAB n" seperti penanda ketinggian.
