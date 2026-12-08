@@ -48,6 +48,22 @@
       "note": "Taruh saat teks kesimpulan muncul.",
       "source": "ElevenLabs Sound Generation",
       "created": "2026-11-25"
+    },
+    "ambience-coast": {
+      "file": "sfx/ambience-coast.mp3",
+      "prompt": "very soft calm tropical coast ambience, gentle distant waves and light wind, steady, no music, no voices, no birds calls up front",
+      "volume": 0.12,
+      "note": "Diulang di bawah musik; jangan menonjol.",
+      "source": "ElevenLabs Sound Generation",
+      "created": "2026-12-08"
+    },
+    "ambience-archive": {
+      "file": "sfx/ambience-archive.mp3",
+      "prompt": "very soft quiet old archive room tone, faint paper rustles and a distant slow clock, steady, no music, no voices",
+      "volume": 0.14,
+      "note": "Diulang di bawah musik; jangan menonjol.",
+      "source": "ElevenLabs Sound Generation",
+      "created": "2026-12-08"
     }
   }
 }

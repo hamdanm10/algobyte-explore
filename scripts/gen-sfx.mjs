@@ -73,6 +73,28 @@ const SFX = [
     volume: 0.45,
     note: "Taruh saat teks kesimpulan muncul.",
   },
+  {
+    id: "ambience-coast",
+    prompt: "very soft calm tropical coast ambience, gentle distant waves and light wind, steady, no music, no voices, no birds calls up front",
+    seconds: 20,
+    loop: true,
+    tags: ["ambience", "coast", "wind", "bed"],
+    mood: ["calm", "open"],
+    fit: "suara latar halus video panjang, adegan peta masa kini",
+    volume: 0.12,
+    note: "Diulang di bawah musik; jangan menonjol.",
+  },
+  {
+    id: "ambience-archive",
+    prompt: "very soft quiet old archive room tone, faint paper rustles and a distant slow clock, steady, no music, no voices",
+    seconds: 20,
+    loop: true,
+    tags: ["ambience", "archive", "room", "history", "bed"],
+    mood: ["quiet", "nostalgic"],
+    fit: "suara latar halus video panjang, babak sejarah",
+    volume: 0.14,
+    note: "Diulang di bawah musik; jangan menonjol.",
+  },
 ];
 
 const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7).split(",");
@@ -100,7 +122,7 @@ for (const s of SFX) {
         const res = await fetch("https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128", {
           method: "POST",
           headers: { "content-type": "application/json", "xi-api-key": key },
-          body: JSON.stringify({ text: s.prompt, duration_seconds: s.seconds, prompt_influence: 0.5 }),
+          body: JSON.stringify({ text: s.prompt, duration_seconds: s.seconds, prompt_influence: 0.5, ...(s.loop ? { loop: true, model_id: "eleven_text_to_sound_v2" } : {}) }),
         });
         if (!res.ok) throw new Error(`${s.id}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
         return Buffer.from(await res.arrayBuffer());

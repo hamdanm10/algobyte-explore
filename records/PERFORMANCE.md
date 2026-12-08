@@ -49,6 +49,11 @@ Catatan 2026-11-26: `/analyze-video` dijalankan saat umur 0,8-0,9 hari, ditunda 
 ## Video panjang (terbaru di atas)
 Satu blok singkat per video panjang (`L00N`, tayang Sabtu 19.00 WIB): Short sumber, yang diuji (kelompok LKn), yang dilihat di d7/d28.
 
+### L002 Dari 8 Jadi 38 Provinsi: Apakah Pemekaran Bikin Daerah Maju? (9:17)
+- Tayang: Sabtu 2026-12-12 19.00 WIB. Short sumber: 007 (idx d3 10,45).
+- Diuji (LK1, sebagai satu paket vs L001): adegan + kamera seperti Shorts (129 adegan), 259 SFX + ambience, selingan non-peta 19,9% (sasaran resep sekitar 25%), pertanyaan-jawaban per bab, voice ElevenLabs tempo campur (rata-rata 2,52 kata/dtk).
+- Yang dilihat d7/d28: % ditonton (syarat 45%+ untuk durasi 10-14 menit) dan rata-rata durasi ditonton (di atas 3 menit), retention30s, `dropSec` (L001: 22), sumber trafik (pencarian "pemekaran provinsi"/"38 provinsi"), komentar "daerahmu", sub/1k.
+
 ### L001 Kenapa Lebih dari Separuh Orang Indonesia Tinggal di Pulau Jawa? (7:20)
 - Tayang: Sabtu 2026-11-28 19.00 WIB (dijadwalkan manual; diubah user dari 2026-12-05). Sehari setelah Short 006 (Jawa jadi negara, topik dekat) dan 007 tayang 2026-11-27: lihat apakah 006 mengalirkan penonton ke L001. Short sumber: video lama Q_wNa5JrUEk "Jumlah Penduduk Tiap Pulau" (19.300 views, 70% dari pencarian).
 - Diuji (LK0, baseline): resep video panjang pertama: hook 28 dtk + 5 bab + penutup, voice AI Studio (gemini-3.8-flash-tts, Charon), tempo 2,21 kata/dtk setelah hening dirapatkan, caption per frasa di layar [user], 2 trek musik berganti, sekitar 15 SFX, judul frasa pencarian.
