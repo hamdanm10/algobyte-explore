@@ -72,13 +72,13 @@ Diisi saat produksi (tahap "Catat" kedua command) dengan **nilai dari daftar tet
 | `twist` | `true`/`false`: ada pembalikan/kejutan di akhir |
 | `searchDemand` | `tinggi` · `sedang` · `rendah`: perkiraan saat memilih topik, apakah orang mencari topik ini (evergreen) |
 
-Yang dihitung otomatis oleh skrip (tidak perlu ditulis): durasi, panjang judul, angka di judul, slot jam (`uploadSlot`), hari tayang.
+Yang dihitung otomatis oleh skrip (tidak perlu ditulis di `features`): durasi, panjang judul, angka di judul, hari tayang. `uploadSlot` **ditulis saat produksi** (jadwal yang direncanakan); `yt-sync.mjs` hanya mengisinya bila kosong.
 `features` video 001-007 dan L001 diisi ulang 2026-11-28 dari deskripsi di log; `twist` dan `searchDemand` belum diketahui (`null`).
 
 ## 6. Metrik tempelan user
 Angka yang hanya ada di YouTube Studio (Viewed vs Swiped Away, CTR impresi thumbnail video panjang) disimpan di tabel `manual_metrics` (`video_id, metric, win, value, source, entered_at`), bukan di log. Hanya diminta bila diperlukan (aturan di `/analyze-video`).
 
 ## 7. Rencana lanjutan
-- **Sekitar 50 video:** `scripts/analyze-data.mjs` menghitung median per kelompok, pilar/angle, gaya, tata letak, slot jam, dan `features` langsung dari database, mengeluarkan ringkasan berukuran tetap; `/analyze-video` memakainya menggantikan `--table`. Tambah pemetaan retensi ke segmen naskah (waktu segmen dari `voice.json`/`captions.json` disimpan saat produksi) dan jejak keputusan (setiap keputusan resep dievaluasi ulang di kelompok berikutnya).
+- **Sekitar 50 video:** skrip analisis baru (belum ada) menghitung median per kelompok, pilar/angle, gaya, tata letak, slot jam, dan `features` langsung dari database, mengeluarkan ringkasan berukuran tetap; `/analyze-video` memakainya menggantikan `--table`. Tambah pemetaan retensi ke segmen naskah (waktu segmen dari `voice.json`/`captions.json` disimpan saat produksi) dan jejak keputusan (setiap keputusan resep dievaluasi ulang di kelompok berikutnya).
 - **Ratusan video:** interval keyakinan dan regresi untuk memisahkan pengaruh topik, gaya, jam, dan durasi; jendela d90 dan d365 ikut dianalisis (nilai jangka panjang, pencarian evergreen).
 - Arsipkan blok mingguan lama `records/PERFORMANCE.md` ke file arsip yang tidak dibaca rutin bila sudah panjang.

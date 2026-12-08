@@ -8,7 +8,7 @@ description: >-
 
 Dibaca saat tahap Visual di `/create-short-video` dan `/create-long-video`. Folder video dihapus setelah dikemas ke D:, jadi pola reusable ada di sini dan di `src/shared/`.
 **Koordinat dan tata letak di bagian gaya per video (002, 003, 004, 005, 006, 007) adalah CONTOH teknik, bukan template:** tata letak wajib divariasikan (`skills/workflow/recipe-short/SKILL.md` bagian 3). Video 002-007 hampir semuanya memakai susunan yang sama (judul atas, peta di jendela kotak tengah, panel angka, caption): jangan diulang. Semua Short sekarang memakai peta penuh satu layar [user], termasuk video eksploitasi.
-Bagian di bawah ditulis untuk **Shorts 1080x1920** (koordinat, area aman, watermark). Untuk video panjang 1920x1080, bagian "Video panjang" di akhir menimpa aturan tata letak Shorts; teknik peta/kamera/gaya tetap bisa dipakai.
+Bagian di bawah ditulis untuk **Shorts 1080x1920** (koordinat, area aman, watermark). Untuk video panjang 1920x1080, bagian "Video panjang (16:9)" menimpa aturan tata letak Shorts (bagian gaya per video sesudahnya kembali tentang Shorts, kecuali yang bertanda L00N); teknik peta/kamera/gaya tetap bisa dipakai.
 
 ## Struktur folder video `src/videos/NNN-slug/`
 `voice-script.json`, `voice.json` + `voice/*.wav` (dari gen-voice), `captions.json` (dari gen-captions), `data.ts` (timeline + data), `index.tsx` (komposisi),
@@ -59,7 +59,7 @@ Komposisi `NNN-thumbnail` dengan durasi sama; render satu frame yang memperlihat
 ## Peta titik "1 titik = orang" (video 002, 2D datar, kamera lurus)
 Komponen reusable: `src/shared/components/DotMap.tsx` (`DotMap`, `DENSITY` = kepadatan BPS 2024 per poligon lama). Satu `<svg>` dengan `<g transform=translate scale>`; titik = grid ber-jitter di bbox provinsi dipotong `clipPath` poligon,
 jumlah per piksel peta = kepadatan / 20000, radius titik konstan di layar (`dotRadius / s`), provinsi di luar layar dilewati. Warna isi, outline, dan `dotProgress(nama)` lewat props.
-Kamera = daftar stop `{f, cam:{x,y,s}}`, x/y linear dan skala di ruang logaritma, ease inOut cubic. Waktu kejadian dari `g(seg, detik) = segStart + voiceLead + detik*30` memakai `pauses` di `voice.json`.
+Kamera = daftar stop `{f, cam:{x,y,s}}`, x/y linear dan skala di ruang logaritma, ease inOut cubic. Waktu kejadian sekarang diambil dari `cueFrame` (bagian "Timeline dari voice"), bukan dari jeda suara.
 Catatan: peta 33 provinsi lama; provinsi baru (Papua Selatan dst.) tidak punya poligon, tandai dengan titik/label. Kontak sheet cek: `remotion still` beberapa frame lalu `ffmpeg hstack`.
 Video yang berumur 48,6 dtk dengan 1458 frame dirender sekitar 1 menit (titik sekitar 9 ribu lingkaran masih ringan).
 
@@ -129,7 +129,7 @@ Peta Indonesia TANPA bingkai mengisi layar (laut bergaris diagonal), titik fokus
 Adegan berganti menurut ritme di resep Shorts (baris Gerak kamera), masing-masing dengan gerak kamera sendiri; satu segmen voice boleh berisi beberapa adegan (waktu pindah dari `cueFrame`, [user] 2026-12-07). Pakai `src/shared/lib/camera3d.ts` (`camera3dAt`, `toScreen3d`: x, y, skala, putaran, kemiringan).
 - Dua stop per adegan: tiba (sekitar 18 frame setelah adegan mulai, ease) lalu gerak lanjutan sampai akhir adegan (`linear: true`), sehingga kamera tidak pernah diam.
 - Contoh yang disetujui: menukik lalu geser ke kanan menyusuri Jawa; putar 43 derajat agar Sumatera berdiri tegak lalu meluncur; masuk sambil berputar (Sulawesi); mundur memperlihatkan luas (Kalimantan); miring 46 derajat sambil terbang ke timur (Bali-Nusa Tenggara); dari dekat lalu melebar (Papua); seluruh Indonesia di penutup. Ini contoh, variasikan antar video.
-- Lapisan peta dibuat jauh lebih besar dari layar (2600x4600) agar tepi tidak terlihat saat miring/berputar. Label dan ikon digambar di ruang layar dengan `toScreen3d`.
+- Lapisan peta dibuat jauh lebih besar dari layar (ukuran default `MapStage3d`) agar tepi tidak terlihat saat miring/berputar. Label dan ikon digambar di ruang layar dengan `toScreen3d`.
 - Penghitung besar menampilkan "?" sampai angkanya diucapkan, bukan "0".
 - Kelemahan yang terlihat di demo: angka besar di atas menutupi ujung pulau yang tegak (Sumatera), dan pulau tipis (Nusa Tenggara) membuat layar terasa kosong.
 
@@ -181,7 +181,7 @@ Hijau-hitam `#0b1512`/`#0f1a17`, kontur topografi prosedural yang bergeser pelan
 - Gunung api: Smithsonian GVP (WFS GeoServer, GeoJSON Holocene volcanoes) difilter `Country` Indonesia; segitiga ukuran konstan di layar.
 - "Berat ekonomi": kolom vertikal di centroid provinsi, tinggi sebanding persen PDRB.
 - Grafik garis porsi Jawa (sensus garis penuh + proyeksi putus-putus) dipakai ulang di bab transmigrasi dan penutup; label titik dipindah atas/bawah agar tidak bertumpuk.
-- Ekor 5 dtk setelah narasi untuk kartu sumber (`DURATION = T.total + TAIL`); musik babak 2 menutup sampai akhir.
+- (Tidak dipakai lagi) L001 memberi ekor beberapa detik tanpa narasi untuk kartu sumber. Sekarang sumber tampil selagi narasi penutup berjalan; tidak ada layar menunggu (`skills/workflow/recipe-long/SKILL.md` baris Kerapatan animasi).
 
 ## Gaya boarding pass + lengkung penerbangan (video 010, peta dunia 2D Equal Earth, tata letak gaya referensi 007)
 Langit pucat `#eaf4fb`, oranye maskapai `#ff7a1a`, biru tinta `#13315c`; Unbounded + Space Grotesk. Jendela peta 1000x580 di y 380, boarding pass y 1010-1340 (header biru, perforasi, barcode di kanan), caption y 1395.

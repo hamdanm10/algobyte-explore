@@ -1,8 +1,10 @@
 // Usage: node scripts/check-rules.mjs
-// Menjaga angka Shorts tetap satu sumber (skills/workflow/recipe-short/SKILL.md). Gagal (kode 1) bila:
-//   1. default di skrip tidak sama dengan resep, atau
-//   2. angka aktif disalin ke file aturan lain.
-// Hanya memeriksa angka di bawah ini; bentrok antar kalimat aturan tetap harus dibaca manusia.
+// Menjaga aturan tetap satu sumber (resep Shorts dan video panjang). Gagal (kode 1) bila:
+//   1. default di skrip atau katalog musik tidak sama dengan resep,
+//   2. angka aktif disalin ke file aturan lain,
+//   3. rujukan "bagian N" menunjuk bagian yang tidak ada, atau
+//   4. file aturan menyebut skrip/kode bersama yang sudah tidak ada.
+// Bentrok antar KALIMAT aturan tidak terdeteksi: tetap harus dibaca.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -67,6 +69,55 @@ for (const file of others) {
     });
 }
 
+// 3. video panjang: angka resep, checker, dan jumlah kata saling cocok
+const LONG = "skills/workflow/recipe-long/SKILL.md";
+const long = read(LONG);
+const [min0, min1] = pick("durasi panjang", /\| Durasi \| \*\*bertahap: L002 (\d+)-(\d+) menit/, long, LONG);
+const [, max1] = pick("durasi panjang lanjutan", /naik ke (\d+)-(\d+) menit/, long, LONG);
+const [lw0, lw1] = pick("kata video panjang", /naskah sekitar ([\d.]+)-([\d.]+) kata/, long, LONG);
+const [longVolume] = pick("volume musik panjang", /volume sekitar ([\d,]+)/, long, LONG);
+same(check, "durasi panjang minimum", /long: \{[^}]*seconds: \[(\d+),/, min0 * 60);
+same(check, "durasi panjang maksimum", /long: \{[^}]*seconds: \[\d+, (\d+)\]/, max1 * 60);
+for (const [label, written, minutes] of [["kata minimum panjang", lw0, min0], ["kata maksimum panjang", lw1, min1]]) {
+  const expected = minutes * 60 * num(tempo);
+  const value = Number(String(written).replace(/\./g, ""));
+  if (Math.abs(value - expected) > expected * 0.02) errors.push(`${LONG}: ${label} ${written}, tidak cocok dengan tempo Shorts (${Math.round(expected)})`);
+}
+for (const file of others.filter((f) => f !== LONG)) {
+  read(file)
+    .split("\n")
+    .forEach((line, i) => {
+      for (const [label, source] of [["jumlah kata panjang", `${lw0}-${lw1}`.replace(/\./g, "\\.")], ["durasi panjang", `${min0}-${min1} menit`], ["volume musik panjang", `volume[ ={sekitar]*${longVolume}(?!\\d)`]])
+        if (new RegExp(source).test(line)) errors.push(`${file}:${i + 1}: ${label} disalin dari resep`);
+    });
+}
+
+// katalog musik (default komponen <Music>) dan skripnya harus sama dengan resep
+const catalog = JSON.parse(read("public/music/music-detail.json")).items;
+for (const [id, item] of Object.entries(catalog)) {
+  const expected = id.startsWith("calm") ? volume : longVolume;
+  if (item.volume !== num(expected)) errors.push(`music-detail.json: volume ${id} ${item.volume}, resep ${expected}`);
+  if (/0,\d/.test(item.note ?? "")) errors.push(`music-detail.json: catatan ${id} memuat angka volume`);
+  same("scripts/gen-music.mjs", `volume ${id}`, new RegExp(`id: "${id}"[\\s\\S]*?volume: ([\\d.]+)`), expected);
+}
+
+// 4. rujukan "bagian N" dan path kode di file aturan harus ada
+const ruleFiles = [...others, RECIPE, "topics/TOPICS.md", ...walk("scripts").filter((f) => f.endsWith(".mjs"))];
+const allDocs = [...walk("skills"), "topics/TOPICS.md"];
+for (const file of ruleFiles) {
+  read(file)
+    .split("\n")
+    .forEach((line, i) => {
+      for (const m of line.matchAll(/((?:[\w-]+\/)+[\w-]+\.md)[`)]* bagian (\d+)/g)) {
+        const target = allDocs.find((d) => d.endsWith(m[1]));
+        if (!target) errors.push(`${file}:${i + 1}: file rujukan ${m[1]} tidak ada`);
+        else if (!new RegExp(`^## ${m[2]}\\.`, "m").test(read(target))) errors.push(`${file}:${i + 1}: ${m[1]} tidak punya bagian ${m[2]}`);
+      }
+      for (const m of line.matchAll(/`((?:scripts|src\/shared)\/[\w./-]+\.(?:mjs|tsx?|json))`/g))
+        if (!fs.existsSync(m[1])) errors.push(`${file}:${i + 1}: ${m[1]} tidak ada`);
+    });
+}
+
 for (const e of errors) console.log(`GAGAL  ${e}`);
-console.log(errors.length ? `Cek aturan: ${errors.length} masalah` : `Cek aturan: LOLOS (${others.length} file, ${copies.length} angka)`);
+console.log(errors.length ? `Cek aturan: ${errors.length} masalah` : `Cek aturan: LOLOS (${ruleFiles.length} file diperiksa)`);
 process.exit(errors.length ? 1 : 0);

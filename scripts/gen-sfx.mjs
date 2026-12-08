@@ -51,7 +51,7 @@ const SFX = [
     mood: ["dramatic", "powerful"],
     fit: "momen reveal penting, hasil peringkat 1, angka mendarat",
     volume: 0.55,
-    note: "Pakai hemat, 1-2 kali per video supaya tetap terasa.",
+    note: "Pakai hemat supaya tetap terasa (batas per Short/bab: skills/audio/sfx/SKILL.md).",
   },
   {
     id: "pop-ui",

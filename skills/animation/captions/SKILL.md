@@ -7,7 +7,7 @@ description: >-
 # Caption
 
 Skrip: `node scripts/gen-captions.mjs <folder-video> [--model=small] [--only=id1,id2]` -> `<folder>/captions.json` = `{ "<id segmen>": Caption[] }`, waktu RELATIF ke awal file voice segmen itu.
-Komponen: `src/shared/components/Captions.tsx` (caption per kata, kata yang diucapkan disorot kuning).
+Komponen tampil **beda per format**: Shorts = `src/shared/components/Captions.tsx` (per kata, kata yang diucapkan disorot kuning); video panjang = `src/shared/components/PhraseCaptions.tsx` (per frasa; pengaturan di `skills/animation/video-build/SKILL.md` "Video panjang").
 
 ## Cara kerja
 - Whisper lokal lewat `@remotion/whisper-webgpu` (gratis, tanpa API key). Butuh GPU WebGPU: di WSL ini jalan lewat `/dev/dxg` (`canUseWhisperWebGpu()` mengembalikan `supported: true`). Model `small` multilingual diunduh sekali lalu di-cache; bahasa `indonesian`. Jangan pakai model `.en`.
@@ -17,7 +17,7 @@ Komponen: `src/shared/components/Captions.tsx` (caption per kata, kata yang diuc
 - Audio TTS bersih sehingga hampir semua kata benar.
 
 ## Pemakaian
-Di dalam `<Sequence>` segmen: `<Captions captions={captions[id]} startFrame={voiceLead} fontFamily={...} style={{ position: "absolute", top: ..., left: ... }} />`.
+Shorts, di dalam `<Sequence>` segmen: `<Captions captions={captions[id]} startFrame={voiceLead} fontFamily={...} style={{ position: "absolute", top: ..., left: ... }} />`. Video panjang memakai `<PhraseCaptions>`, bukan `<Captions>`.
 Posisi dan ukuran font diatur per video agar tidak menimpa teks lain; layar Shorts bagian bawah sekitar 15-20% tertutup UI YouTube.
 Jangan menggabungkan caption semua segmen menjadi satu timestamp global (panduan Remotion).
 Bila voice segmen dibuat ulang, jalankan lagi dengan `--only=<id>`.

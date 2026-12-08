@@ -1,6 +1,6 @@
 // Usage: node scripts/voice-qa.mjs <folder-video>
 // Pemeriksaan otomatis voice SEBELUM visual dibuat + membuat file pratinjau untuk didengar user:
-//   out/<nama-folder>/voice-preview.mp3  (semua segmen berurutan, jeda 0,4 dtk antar segmen)
+//   out/<nama-folder>/voice-preview.mp3  (semua segmen berurutan, jeda antar segmen = default QA_GAP di bawah)
 // Per segmen: durasi, kata per detik, loudness (LUFS), true peak, hening panjang di tengah. Bendera (!) bila di luar batas wajar.
 import fs from "node:fs";
 import path from "node:path";
