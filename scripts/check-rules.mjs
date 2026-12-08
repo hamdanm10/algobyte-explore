@@ -75,13 +75,19 @@ const long = read(LONG);
 const [min0, min1] = pick("durasi panjang", /\| Durasi \| \*\*bertahap: L002 (\d+)-(\d+) menit/, long, LONG);
 const [, max1] = pick("durasi panjang lanjutan", /naik ke (\d+)-(\d+) menit/, long, LONG);
 const [lw0, lw1] = pick("kata video panjang", /naskah sekitar ([\d.]+)-([\d.]+) kata/, long, LONG);
+const [longTempo] = pick("tempo rata-rata panjang", /Rata-rata video sekitar \*\*([\d,]+) kata\/dtk/, long, LONG);
+for (const pace of ["cepat", "sedang", "pelan"]) {
+  const [factor, pause] = pick(`tempo ${pace}`, new RegExp(`\\*\\*${pace}\\*\\* \`atempo\` ([\\d,]+)[^·]*?jeda[^·]*?maks ([\\d,]+) dtk`), long, LONG);
+  const [t, p] = pick(`PACE ${pace}`, new RegExp(`${pace}: \\{ tempo: ([\\d.]+), pause: ([\\d.]+)`), read("scripts/tighten-voice.mjs"), "scripts/tighten-voice.mjs");
+  if (factor !== undefined && t !== undefined && (num(factor) !== num(t) || num(pause) !== num(p))) errors.push(`tighten-voice.mjs: PACE ${pace} (${t}/${p}) beda dengan resep (${factor}/${pause})`);
+}
 const [longVolume] = pick("volume musik panjang", /volume sekitar ([\d,]+)/, long, LONG);
 same(check, "durasi panjang minimum", /long: \{[^}]*seconds: \[(\d+),/, min0 * 60);
 same(check, "durasi panjang maksimum", /long: \{[^}]*seconds: \[\d+, (\d+)\]/, max1 * 60);
 for (const [label, written, minutes] of [["kata minimum panjang", lw0, min0], ["kata maksimum panjang", lw1, min1]]) {
-  const expected = minutes * 60 * num(tempo);
+  const expected = minutes * 60 * num(longTempo);
   const value = Number(String(written).replace(/\./g, ""));
-  if (Math.abs(value - expected) > expected * 0.02) errors.push(`${LONG}: ${label} ${written}, tidak cocok dengan tempo Shorts (${Math.round(expected)})`);
+  if (Math.abs(value - expected) > expected * 0.02) errors.push(`${LONG}: ${label} ${written}, tidak cocok dengan tempo rata-rata video panjang (${Math.round(expected)})`);
 }
 for (const file of others.filter((f) => f !== LONG)) {
   read(file)

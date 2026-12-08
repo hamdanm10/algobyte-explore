@@ -7,13 +7,13 @@ description: >-
 # Voice narasi (ElevenLabs)
 
 Semua voice, Shorts maupun video panjang, dibuat dengan **ElevenLabs** [user 2026-12-08]. Provider lain tidak dipakai.
-Angka aktif (model, voice, `speed`, tempo, jeda, batas `atempo`) ada di `skills/workflow/recipe-short/SKILL.md` bagian 2; video panjang memakai nilai yang sama (`skills/workflow/recipe-long/SKILL.md`).
+Angka aktif (model, voice, `speed`, tempo, jeda, batas `atempo`) ada di `skills/workflow/recipe-short/SKILL.md` bagian 2; video panjang memakai model, voice, `speed`, dan jeda antar segmen yang sama, tetapi **tempo bicaranya diatur sendiri** (baris Tempo di `skills/workflow/recipe-long/SKILL.md`).
 
 ## 1. Urutan membuat voice
 Konfigurasi per video di `<folder>/voice-script.json`: `"provider": "elevenlabs"`, `model`, `voiceId`, `voice` (nama), `voiceSettings`, `segments`, `sources`.
 1. `node --env-file=.env scripts/gen-voice.mjs <folder>` (berbayar; naskah diperiksa dulu). Keluaran `voice/<id>.wav` + `voice.json`.
 2. `node scripts/verify-voice.mjs <folder>` (salah baca; Whisper lokal, gratis).
-3. `node scripts/tighten-voice.mjs <folder>` (potong jeda + satu `atempo` untuk semua segmen; asli di `voice-orig/`).
+3. `node scripts/tighten-voice.mjs <folder>` (potong jeda + satu `atempo` untuk semua segmen; asli di `voice-orig/`). Video panjang: tempo campur dari peta `tempo` di `voice-script.json` (format di komentar atas skrip; angka di resep video panjang); periksa titik potong yang dicetak.
 4. `node scripts/gen-voice.mjs <folder> --measure-only`.
 5. `node scripts/voice-qa.mjs <folder>` (tempo, loudness, hening; membuat `out/<folder>/voice-preview.mp3`).
 Segmen yang salah cukup dibuat ulang dengan `--only=<id>`, lalu ulangi langkah 2-5.
