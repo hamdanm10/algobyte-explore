@@ -36,7 +36,7 @@ Baris berlabel [hipotesis] adalah titik awal untuk video eksploitasi. Video eksp
 | Penutup | pertanyaan pilihan sederhana untuk komentar ("barat atau timur?") | [hipotesis] (004, 005) | 005 |
 | Format isi | perbandingan yang terasa dekat (overlay/penggaris, kontras angka) | [hipotesis] H2 | 005 |
 | Topik | data wilayah/penduduk Indonesia | [hipotesis] H1 (2 video lama) | - |
-| Tema terang/gelap | terang | [hipotesis] (002, 005) | 005 |
+| Tema | **latar selalu terang/cerah**, juga untuk video eksplorasi dan topik malam; tanpa latar gelap | **[user]** 2026-12-09 | setelah 017 |
 | Jenis peta | bebas (2D datar, 3D miring, globe). Video eksplorasi tidak boleh sama dengan Short sebelumnya; video eksploitasi mengikuti keluarga gaya referensi, jadi boleh sama | belum diuji | - |
 | Tata letak peta | **peta penuh satu layar** + animasi melayang di atas peta (bukan jendela kotak/panel terpisah) | **[user]** 2026-12-07 (tetap, bukan eksperimen lagi) | 012 |
 | Gerak kamera | **tiap adegan berbeda** agar penonton tidak jenuh, tetap map animation: menukik/zoom in, geser menyusuri pulau, putar, miring 3D, mundur memperlihatkan luas, dsb. Pilihan gerak bebas ditentukan Claude; dua adegan berurutan tidak memakai gerak yang sama. **Pergantian adegan tiap 4-5 dtk**: naskah tetap 5 segmen, satu segmen boleh berisi beberapa adegan | **[user]** 2026-12-07 (disetujui dari demo "100 orang") | 016 |
@@ -78,7 +78,7 @@ Topik/pilar boleh berbeda di dalam kelompok (dicatat di log), tetapi variabel ya
 | K3 | 016-023 (disetujui user 2026-12-07) | **paket baru**: pembuka frame-0 (frame 0 sudah jadi: teks besar 3-6 kata + peta sudah bergerak, tanpa fade-in termasuk watermark `fadeInSeconds={0}`; kalimat pertama = kontras/klaim) + penutup loop (kalimat penutup menyambung ke pembuka), tempo 2,85, peta penuh layar, adegan berganti tiap 4-5 dtk, SFX 12-18. Tetap: durasi 33-37 dtk | K1 (006-013) | engagedPct (target 60%+) dan earlyRetention; % ditonton (loop: target 100%+); `idx` d3 | berjalan: 016-017 (tayang 2026-12-08) |
 Catatan K3: berbeda dari K1 di banyak hal sekaligus (melebihi aturan 1-2 variabel), jadi dinilai sebagai **satu paket**; pengaruh tiap bagian tidak bisa dipisahkan. Selama K3 berjalan, jangan mengubah isi paket. Penutup `kamu-di-mana` (H6) dipakai untuk topik per provinsi; tema per provinsi dikemas sebagai **seri bernama tetap** (mis. "Provinsimu Ternyata...") untuk sub per 1.000 views (H5).
 Usulan di luar produksi (dikerjakan user saat upload, disetujui 2026-11-30): pasang **"video terkait"** di tiap Short (Short sejenis dalam seri atau L001); **balas komentar dengan Short** (stiker komentar) untuk pertanyaan penonton yang bisa dijadikan video; unggah ulang paket yang sama ke **TikTok dan Instagram Reels**.
-Ide kelompok berikutnya: tema gelap vs terang; judul pertanyaan vs judul angka; slot jam (otomatis terukur dari `uploadSlot`).
+Ide kelompok berikutnya: judul pertanyaan vs judul angka; slot jam (otomatis terukur dari `uploadSlot`).
 
 ## 5. Aturan keputusan (dijalankan oleh `/analyze-video`)
 **Metrik utama Shorts [2026-11-28]: engaged views d3 sebagai `idx`** (dibagi median 20 Short sebelumnya di jendela yang sama, `skills/analyze/data/SKILL.md` bagian 3), pengaman: subscriber per 1.000 views. Metrik diagnosis (menjelaskan sebab): **pembuka** = Viewed vs Swiped Away bila user menempelnya, kalau tidak proksi `engagedPct` + `earlyRetention` (retensi di 10% durasi); **isi** = % rata-rata ditonton + `dropSec`; sumber trafik, komentar. Bandingkan antar kelompok dengan metrik pembuka yang SAMA jenisnya. Data: `node scripts/yt-report.mjs --due` / `--table`.
@@ -92,6 +92,7 @@ Ide kelompok berikutnya: tema gelap vs terang; judul pertanyaan vs judul angka; 
 - Bandingkan di umur yang sama (d3 dengan d3, d28 dengan d28). Video dalam satu hari saling berebut penonton: bandingkan per kelompok, bukan video satu lawan satu.
 
 ## 6. Riwayat perubahan resep (terbaru di atas)
+- 2026-12-09: **latar Shorts selalu terang** [user]: menurut user video berlatar gelap di-swipe. Data: Short gelap (001, 004, 015, 016) tidak ada yang melewati 2 ribu views; Viewed vs Swiped Away hanya ada untuk 016 (63,1%, awal), jadi hubungan dengan swipe belum terbukti. Berlaku mulai Short setelah 017; bukan bagian paket K3.
 - 2026-12-07: slot kedua Shorts pindah dari 19.45 ke **20.45 WIB** [user], agar dua video tidak terlalu berdekatan. Berlaku mulai 017.
 - 2026-12-07: **K2 ditutup di 015, K3 mulai 016** [user]: tempo dan gerak kamera berubah, jadi 014-015 tidak bisa digabung dengan video berikutnya. SFX naik dari 8-14 ke 12-18 cue mengikuti adegan tiap 4-5 dtk.
 - 2026-12-07: **peta penuh satu layar jadi aturan tetap** dan **gerak kamera berbeda tiap adegan** [user], setelah melihat demo 30 dtk "Indonesia cuma 100 orang". Diputuskan walau data awal layar penuh lebih lemah (H7, bercampur topik). Layar penuh bukan lagi variabel K2; gerak per adegan berlaku mulai 016.
