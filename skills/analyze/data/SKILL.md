@@ -46,7 +46,7 @@ Semua mode punya `--json` bila perlu diolah lebih lanjut. Jangan membaca `data/y
 - **Metrik utama** (satu per format, agar analisis tidak memilih angka yang kebetulan bagus):
   - Shorts: **engaged views d3**, dinilai sebagai indeks terhadap baseline. Pengaman: subscriber per 1.000 views.
   - Video panjang: **jam tonton d7** (awal) dan **d28** (utama), sebagai indeks terhadap baseline. Pengaman: subscriber per 1.000 views.
-  - Metrik diagnosis tetap dipakai untuk menjelaskan sebab: `engagedPct`, `earlyRetention` (retensi di 10% durasi), % dan detik rata-rata ditonton, `dropSec`, `retention30s` (video panjang), sumber trafik, like/komentar per views.
+  - Metrik diagnosis tetap dipakai untuk menjelaskan sebab: `engagedPct`, `earlyRetention` (retensi di 10% durasi), % dan detik rata-rata ditonton, `dropSec`, `retention30s` (video panjang), sumber trafik, like/komentar per views. **Pembuka Shorts dinilai dari Viewed vs Swiped Away (bagian 6), bukan `engagedPct`.**
 - **Normalisasi baseline (`idx`)**: nilai metrik utama dibagi **median 20 video format sama yang tayang sebelumnya** (jendela sama, sudah lengkap). `idx` 1,0 = setara kebiasaan channel saat itu. Dengan ini video lama dan baru tetap sebanding walaupun channel tumbuh. Minimal 5 video pembanding; kurang dari itu `idx` kosong.
 
 ## 4. Deteksi lonjakan (video umur 0-7 hari)
@@ -76,7 +76,7 @@ Yang dihitung otomatis oleh skrip (tidak perlu ditulis di `features`): durasi, p
 `features` video 001-007 dan L001 diisi ulang 2026-11-28 dari deskripsi di log; `twist` dan `searchDemand` belum diketahui (`null`).
 
 ## 6. Metrik tempelan user
-Angka yang hanya ada di YouTube Studio (Viewed vs Swiped Away, CTR impresi thumbnail video panjang) disimpan di tabel `manual_metrics` (`video_id, metric, win, value, source, entered_at`), bukan di log. Hanya diminta bila diperlukan (aturan di `/analyze-video`).
+Angka yang hanya ada di YouTube Studio (Viewed vs Swiped Away, CTR impresi thumbnail video panjang) disimpan di tabel `manual_metrics` (`video_id, metric, win, value, source, entered_at`), bukan di log. Viewed vs Swiped Away selalu diminta saat menilai pembuka Shorts; CTR bila diperlukan (aturan di `/analyze-video`).
 
 ## 7. Rencana lanjutan
 - **Sekitar 50 video:** skrip analisis baru (belum ada) menghitung median per kelompok, pilar/angle, gaya, tata letak, slot jam, dan `features` langsung dari database, mengeluarkan ringkasan berukuran tetap; `/analyze-video` memakainya menggantikan `--table`. Tambah pemetaan retensi ke segmen naskah (waktu segmen dari `voice.json`/`captions.json` disimpan saat produksi) dan jejak keputusan (setiap keputusan resep dievaluasi ulang di kelompok berikutnya).
