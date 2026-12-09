@@ -141,6 +141,11 @@ Adegan berganti menurut ritme di resep Shorts (baris Gerak kamera), masing-masin
 - Font lebar (Syne): kartu teks diberi `whiteSpace: nowrap` dan ukuran dicek di still.
 - Data penduduk terbaru per provinsi: tabel BPS tipe 3 "Penduduk, laju pertumbuhan, ... menurut provinsi" (`?year=2026`, proyeksi); luas + jumlah pulau: tabel "Luas Daerah dan Jumlah Pulau" (`?year=2025`). Keduanya bisa diambil dengan `curl` + `RSC: 1`, nilai ada di `"label_raw"` + `"variables"`.
 
+## Pembuka bergerak, penduduk dulu vs sekarang, gunung api (video 018-019)
+- Pembuka: frame 0 memuat angka akhir; stop kamera di frame 0 dan 3 sama, lalu "hentakan" zoom (skala naik sekitar 1,35x, tiba di frame 19). Di detik pertama tambah satu gerak objek: salinan garis provinsi membesar lalu memudar, atau penanda membesar beruntun barat ke timur.
+- Banding antar tahun dengan batas provinsi lama: gambar `PROV38` dikelompokkan ke kode induk; garis tebal digambar dulu lalu isi, sehingga hanya tepi luar kelompok yang terlihat. Penduduk 1971 per provinsi: tabel statis BPS `statistics-table/1/MTI2NyMx` (HTML di respons `RSC: 1`); SP2020 menulis "KEP. RIAU" dan "KEP. BANGKA BELITUNG".
+- `src/shared/data/idn-gunung-api-dipantau.json`: 69 gunung api yang dipantau PVMBG (MAGMA Indonesia, 9 Des 2026), koordinat dari Smithsonian GVP; `g` = kelompok pulau. Sebut "yang dipantau", bukan seluruh gunung aktif.
+
 ## Video panjang (16:9, `/create-long-video`)
 - **Nama:** folder `src/videos/long-NNN-slug/` dan `out/long-NNN-slug/`; komposisi `long-NNN-slug` (1920x1080, 30 fps) dan `long-NNN-thumbnail` (1280x720, durasi 1 frame cukup). Awalan `long-` wajib: `package-video.mjs` memakai awalan ini untuk mengemas ke `videos\long\`.
 - **Voice:** ElevenLabs (`skills/audio/voiceover/SKILL.md`). `voice-script.json` memuat `"format": "long"` dan `"timeline"` (jeda dari resep, `voiceLead` 1); teruskan nilai yang sama ke `buildTimeline` agar `.srt` dan chapters sinkron.
