@@ -10,12 +10,12 @@ Aturan: maksimal 10 butir; perbarui atau hapus yang usang. Tiap butir diberi tin
 - H1 (rendah, `idx` d3): topik yang meledak = pemekaran provinsi (007: 10,5), "Jawa jadi negara" (006: 5,1), IKN di tengah? (011: 2,9), skala Sabang-Merauke (005: 2,6). Pilar saja tidak menjelaskan: sekuel di pilar yang sama bisa jatuh (008: 0,6; 014: 0,6).
 - H2 (sedang, 14 video): **durasi 31-36 dtk menaikkan % rata-rata ditonton** (K1 median 90% vs K0 74%), tetapi tidak memperbaiki pembuka (engagedPct 51% vs 54%).
 - H3 (sedang, 14 video): d3 ditentukan feed Shorts (92-96% trafik); pencarian 2-6% (ekor panjang, nilai di d28). Video lama terlaris 70% dari pencarian, jadi judul berfrasa pencarian tetap dipakai.
-- H4 (sedang, 14 video): engagedPct mentok di 47-58% (di luar 009 dan 012) apa pun hook-nya; pembuka belum terpecahkan (target 60%+).
+- H4 (sedang untuk proksi, rendah untuk polanya; 3 video matang): **pembuka membedakan** hit dan mentok. Viewed vs Swiped Away (Studio, 2026-12-09): 007 77,5% vs 008 55,4% dan 014 56,5%, padahal engagedPct ketiganya 50-55%, jadi engagedPct BUKAN proksi pembuka yang bisa dipercaya (minta angka Studio saat menilai pembuka). Angka awal K3 (umur 1 hari): 016 63,1%, 017 67,3%.
 - H5 (rendah): sub per 1.000 views rendah (median K0 0,46, K1 0,35); lebih tinggi di 010, 014, 015 (1,4-1,8) tetapi hanya 2-6 subscriber per video.
 - H6 (sedang, 3 video: 007, 010, 013): penutup yang meminta penonton menyebut daerahnya memicu komentar terbanyak (0,1-0,5% views). Pakai untuk topik per provinsi/kabupaten.
 - H7 (rendah, bercampur topik dan tanggal): peta layar penuh (009, 012-015) `idx` median 0,43 vs jendela kotak (006-008, 010) 3,49; % ditonton 84% vs 91%. Perlu diuji bersih sebelum disimpulkan. 2026-12-07: user memutuskan peta penuh layar tetap dipakai.
 - H8 (panjang, rendah, 1 video): L001 d7 29% ditonton (rata-rata 68 dtk), retensi 30 dtk 0,71, jatuh di detik ke-22 (masih di hook).
-- H9 (sedang, 13 video d3: 001-015 tanpa 003 dan 012): yang memisahkan Short mentok 1-2 ribu dari yang tembus 3 ribu+ adalah % rata-rata ditonton (6 video 3 ribu+: 90-98%; 7 video di bawah 2,2 ribu: 55-84%), bukan engagedPct (median 55% vs 52%). Korelasi, bercampur topik dan durasi.
+- H9 (sedang, 13 video d3: 001-015 tanpa 003 dan 012): yang memisahkan Short mentok 1-2 ribu dari yang tembus 3 ribu+ adalah % rata-rata ditonton (6 video 3 ribu+: 90-98%; 7 video di bawah 2,2 ribu: 55-84%) (engagedPct tidak membedakan, tetapi lihat H4). Korelasi, bercampur topik dan durasi.
 - H10 (sedang, kurva retensi d3): Short lemah 008, 009, 014, 015 kehilangan 36-46 poin antara detik 3 dan 10; yang 3 ribu+ (005-007, 010, 011, 013) hanya 20-30 (pengecualian: 001, lemah dengan 28). Dugaan sebab dari menonton ulang: detik awal diisi pengantar atau layar yang nyaris tidak berubah (014: sapaan ke komentar; 015: tampilan sama).
 
 ## Analisis mingguan (terbaru di atas)
