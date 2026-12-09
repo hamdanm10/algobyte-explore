@@ -33,7 +33,7 @@ Titik "angka disebut" / "fakta disebut" diambil dari kata di `captions.json` (`c
 4. Caption: `<Captions captions={captions[id]} startFrame={T.voiceLead} .../>` DI DALAM Sequence segmen yang sama. Kotak caption harus tidak menimpa teks lain (atur `style.top/left`, `fontSize`).
 5. SFX: `<Sfx id="whoosh-camera" from={frame} />` (id dari `sfx-index.json`; volume dari katalog).
 6. Musik: `<Music id={...} volume={...} />` dengan trek dan volume dari resep (baris Musik di `recipe-short` / `recipe-long`; jangan pakai volume katalog; fade in/out otomatis; loop).
-7. **Watermark (wajib, elemen TERAKHIR = paling atas):** `<Watermark />` (opacity 0,4, kiri atas x 44 y 130, lebar 300, fade in 0,6 dtk). Area kiri atas (x di bawah 400, y 120-200) dicadangkan: letakkan judul di bawah y 210 atau geser ke kanan. Latar terang: `tone="dark"` (logo dibalik jadi hitam). Aset: `public/brand/watermark.png` (684x103, putih transparan; asli di `D:\Hamdan\Contents\algobyte-explore\assets\images\`, di sana juga ada `logo.png` dan `banner.png`).
+7. **Watermark (wajib, elemen TERAKHIR = paling atas):** `<Watermark />` (opacity 0,4, kiri atas x 44 y 130, lebar 300, fade in 0,6 dtk; Shorts: `fadeInSeconds={0}` karena frame 0 harus sudah jadi). Area kiri atas (x di bawah 400, y 120-200) dicadangkan: letakkan judul di bawah y 210 atau geser ke kanan. Latar terang: `tone="dark"` (logo dibalik jadi hitam). Aset: `public/brand/watermark.png` (684x103, putih transparan; asli di `D:\Hamdan\Contents\algobyte-explore\assets\images\`, di sana juga ada `logo.png` dan `banner.png`).
    Thumbnail tidak memakai watermark kecuali diminta.
 
 ## Peta (`src/shared/lib/map.ts`)
@@ -130,7 +130,7 @@ Adegan berganti menurut ritme di resep Shorts (baris Gerak kamera), masing-masin
 - Dua stop per adegan: tiba (sekitar 18 frame setelah adegan mulai, ease) lalu gerak lanjutan sampai akhir adegan (`linear: true`), sehingga kamera tidak pernah diam.
 - Contoh yang disetujui: menukik lalu geser ke kanan menyusuri Jawa; putar 43 derajat agar Sumatera berdiri tegak lalu meluncur; masuk sambil berputar (Sulawesi); mundur memperlihatkan luas (Kalimantan); miring 46 derajat sambil terbang ke timur (Bali-Nusa Tenggara); dari dekat lalu melebar (Papua); seluruh Indonesia di penutup. Ini contoh, variasikan antar video.
 - Lapisan peta dibuat jauh lebih besar dari layar (ukuran default `MapStage3d`) agar tepi tidak terlihat saat miring/berputar. Label dan ikon digambar di ruang layar dengan `toScreen3d`.
-- Penghitung besar menampilkan "?" sampai angkanya diucapkan, bukan "0".
+- Penghitung besar menampilkan "?" sampai angkanya diucapkan, bukan "0" (kecuali pembuka Shorts: frame 0 memuat angka akhir, resep Shorts bagian 2).
 - Kelemahan yang terlihat di demo: angka besar di atas menutupi ujung pulau yang tegak (Sumatera), dan pulau tipis (Nusa Tenggara) membuat layar terasa kosong.
 
 ## Lapisan peta miring/berputar siap pakai + titik berpindah (video 016-017)
