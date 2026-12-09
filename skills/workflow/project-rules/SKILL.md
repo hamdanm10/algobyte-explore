@@ -30,7 +30,7 @@ Channel YouTube (Shorts + video panjang) "map animation, edukasi visual" bahasa 
 
 ## YouTube API
 - **Tidak ada upload otomatis via API** (keputusan user 2026-11-26): upload dan penjadwalan selalu manual oleh user di YouTube Studio. Jangan membuat skrip upload atau meminta scope upload.
-- `YOUTUBE_API_KEY` hanya untuk data publik (views, like, komentar). Metrik privat: `scripts/yt-sync.mjs` (OAuth read-only `yt-analytics.readonly`, login dengan `scripts/yt-oauth.mjs`, token di `.env`; app sengaja tetap mode **Testing** (keputusan user 2026-11-26), jadi token kedaluwarsa sekitar 7 hari: saat `invalid_grant`, minta user menjalankan `! node --env-file=.env scripts/yt-oauth.mjs`). Viewed vs Swiped Away tidak ada di API dan opsional (proksi: engaged views / views + retensi awal); user menempelnya hanya bila diminta.
+- `YOUTUBE_API_KEY` hanya untuk data publik (views, like, komentar). Metrik privat: `scripts/yt-sync.mjs` (OAuth read-only `yt-analytics.readonly`, login dengan `scripts/yt-oauth.mjs`, token di `.env`; app sengaja tetap mode **Testing** (keputusan user 2026-11-26), jadi token kedaluwarsa sekitar 7 hari: saat `invalid_grant`, minta user menjalankan `! node --env-file=.env scripts/yt-oauth.mjs`). Viewed vs Swiped Away tidak ada di API: user menempelnya bila diminta, dan selalu diminta saat menilai pembuka Shorts (aturan di `/analyze-video`).
 
 ## Struktur
 ```

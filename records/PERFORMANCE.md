@@ -1,14 +1,14 @@
 # Performa video dan pelajaran
 
 Diisi oleh `/analyze-video` (mingguan). `/create-short-video` dan `/create-long-video` tahap 1 membaca bagian "Pelajaran aktif" sebagai hipotesis. Pelajaran berlaku untuk Shorts kecuali ditandai "(panjang)". Keputusan resep ada di `skills/workflow/recipe-short/SKILL.md` (Shorts) dan `skills/workflow/recipe-long/SKILL.md` (video panjang), skor topik di `topics/TOPICS.md`, pengaturan + ciri konten per video di `records/production-log.jsonl`, angka per video di `data/youtube.db`.
-Data (publik + privat) disinkronkan otomatis ke `data/youtube.db` oleh `scripts/yt-sync.mjs`; ringkasan lewat `scripts/yt-report.mjs` (`skills/analyze/data/SKILL.md`). Viewed vs Swiped Away dan CTR thumbnail hanya ditempel user bila diminta.
+Data (publik + privat) disinkronkan otomatis ke `data/youtube.db` oleh `scripts/yt-sync.mjs`; ringkasan lewat `scripts/yt-report.mjs` (`skills/analyze/data/SKILL.md`). Viewed vs Swiped Away dan CTR thumbnail ditempel user bila diminta (Viewed vs Swiped Away: setiap menilai pembuka).
 
 ## Pelajaran aktif
 Aturan: maksimal 10 butir; perbarui atau hapus yang usang. Tiap butir diberi tingkat keyakinan dan jumlah video yang mendukungnya.
 **Status data (2026-12-07): d3 lengkap 14 Short baru (001, 002, 004-015) + 2 video lama; video panjang baru 1. Pelajaran HIPOTESIS kecuali disebut lain.** Jangan menyimpulkan dari kurang dari 5 video.
 
 - H1 (rendah, `idx` d3): topik yang meledak = pemekaran provinsi (007: 10,5), "Jawa jadi negara" (006: 5,1), IKN di tengah? (011: 2,9), skala Sabang-Merauke (005: 2,6). Pilar saja tidak menjelaskan: sekuel di pilar yang sama bisa jatuh (008: 0,6; 014: 0,6).
-- H2 (sedang, 14 video): **durasi 31-36 dtk menaikkan % rata-rata ditonton** (K1 median 90% vs K0 74%), tetapi tidak memperbaiki pembuka (engagedPct 51% vs 54%).
+- H2 (sedang, 14 video): **durasi 31-36 dtk menaikkan % rata-rata ditonton** (K1 median 90% vs K0 74%), pengaruhnya ke pembuka belum diketahui (angka Studio belum ada untuk K0).
 - H3 (sedang, 14 video): d3 ditentukan feed Shorts (92-96% trafik); pencarian 2-6% (ekor panjang, nilai di d28). Video lama terlaris 70% dari pencarian, jadi judul berfrasa pencarian tetap dipakai.
 - H4 (sedang untuk proksi, rendah untuk polanya; 3 video matang): **pembuka membedakan** hit dan mentok. Viewed vs Swiped Away (Studio, 2026-12-09): 007 77,5% vs 008 55,4% dan 014 56,5%, padahal engagedPct ketiganya 50-55%, jadi engagedPct BUKAN proksi pembuka yang bisa dipercaya (minta angka Studio saat menilai pembuka). Angka awal K3 (umur 1 hari): 016 63,1%, 017 67,3%.
 - H5 (rendah): sub per 1.000 views rendah (median K0 0,46, K1 0,35); lebih tinggi di 010, 014, 015 (1,4-1,8) tetapi hanya 2-6 subscriber per video.
