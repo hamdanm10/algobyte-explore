@@ -35,9 +35,11 @@ Skor tambahan yang dipertimbangkan: apakah topik **dicari orang di YouTube/Googl
 | Provinsimu dulu bagian dari kerajaan apa? (peta kerajaan lama) | sejarah | kamu-di-mana | 4 | 4 | 3 | 5 | 2 | 18 | komentar 007 "sunda kecil" (2026-11-30) |
 | Seri "Provinsimu Ternyata...": provinsi terluas/terkecil disandingkan dengan negara (BIG/BPS luas wilayah) | wilayah | kamu-di-mana | 5 | 4 | 5 | 5 | 2 | 21 | usulan K2 (pola 006/007/010) |
 | Libur Nataru: provinsi tujuan wisata/mudik terpadat (data Kemenhub/BPS kunjungan wisatawan) | wilayah | peringkat | 4 | 3 | 3 | 4 | 5 | 19 | momen Desember |
-| Curah hujan/banjir per provinsi musim hujan (BMKG/BNPB) | wilayah | kamu-di-mana | 5 | 3 | 4 | 4 | 5 | 21 | momen Desember |
 | Provinsimu Jadi Negara bag. 3 (Lampung, Bali, provinsi lain yang diminta) | penduduk | kamu-di-mana | 5 | 3 | 5 | 5 | 2 | 20 | komentar 010/014 (2026-12-07) |
 | Luas laut vs darat Indonesia dibanding negara lain | indonesia-vs-dunia | perbandingan-dekat | 3 | 4 | 4 | 3 | 2 | 16 | eksplorasi |
+| Gunung api per provinsi + gunung api terdekat dari ibu kota provinsi (menjawab komentar 019 "Galunggung", "Salak"; data 69 gunung PVMBG sudah ada) | wilayah | kamu-di-mana | 5 | 4 | 5 | 5 | 2 | 21 | komentar 019 (2026-12-10) |
+| Kalau pulau jadi negara: Sumatera, Kalimantan, Sulawesi, Papua dibanding negara (sekuel 006, pencarian "pulau jawa") | penduduk | perbandingan-dekat | 4 | 4 | 5 | 4 | 2 | 19 | pencarian 006 (2026-12-10); seri "jadi negara" melemah di 010/014 |
+| IKN sekarang: kawasan kota, penduduk, kementerian pindah (lanjutan 021, hanya data resmi Otorita IKN, nada netral) | wilayah | mitos-vs-data | 4 | 4 | 3 | 4 | 4 | 19 | pencarian "ikn" (2026-12-10) |
 
 Hapus baris yang sudah dibuat (pindahkan ke `records/VIDEOS.md`). Tambah ide baru dari komentar (`node scripts/yt-report.mjs --comments`), istilah pencarian (`--video=<no>`), berita, dan hasil analisis.
 
