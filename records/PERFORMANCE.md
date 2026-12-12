@@ -64,6 +64,11 @@ Satu blok singkat per video panjang (`L00N`, tiap 3 hari): Short sumber, yang di
 ## Catatan per batch Shorts (terbaru di atas)
 Shorts. Mulai video 006: satu blok singkat per batch harian (2 video: tanggal tayang, video + slot 18.45/20.45 (sampai batch 2026-12-01: 18.45/19.45), kelompok, yang diuji). Blok per video di bawah = kelompok K0 (001-005).
 
+### Batch 2026-12-12: 022 (18.45, eksploitasi) + 023 (20.45, eksplorasi), kelompok K3 (batch terakhir)
+- 022 Gunung Api Terdekat dari Kotamu (34,0 dtk, wilayah/peringkat, sekuel lonjakan 019: 6.718 views di hari ke-2, 3,4x median); 023 Gali Lurus dari Jakarta (34,2 dtk, indonesia-vs-dunia/kalau, hitungan antipode sendiri, globe 3D).
+- Dibuat tanpa persetujuan per tahap [user, sedang sibuk]: naskah, voice (dicek Whisper + QA, belum didengar manusia), dan gaya diputuskan Claude. 023 tempo 2,80 (atempo mentok 1,2).
+- Yang dilihat: apakah sekuel 022 mengulang lonjakan 019; apakah globe + "kalau" (023) menyaingi peta datar; Viewed vs Swiped Away; komentar nama kota/gunung.
+
 ### Batch 2026-12-10: 020 (18.45, eksplorasi) + 021 (20.45, eksploitasi), kelompok K3
 - 020 Bencana Musim Hujan 2026 (35,8 dtk, wilayah/peringkat, data semua jenis bencana BNPB per 1 Des, bukan khusus banjir; topik baru); 021 IKN Seluas Apa (36,5 dtk, wilayah/mitos-vs-data, lanjutan 011 dengan "ikn" istilah pencarian terbesar; topik diganti user dari luas provinsi vs negara karena dinilai kurang diminati).
 - Diuji selain paket K3: aturan pembuka dan penutup [user] 2026-12-09 (angka akhir di frame 0, hentakan zoom + gerak objek, teks besar, penutup pendek), topik momen (bencana) dan twist "kawasan kota lebih kecil dari Jakarta". Yang dilihat: Viewed vs Swiped Away (pembanding 007 77,5%, 016 63,1%, 017 67,3%, 008 55,4%), turun detik 3-10 di bawah 30 poin, % ditonton 90%+, `idx` d3 vs K1; komentar "provinsiku ... bencana" dan IKN (nada: hanya soal luas). 021: tempo 2,57 (atempo mentok 1,2) jadi tidak sama dengan 016-020 (2,8). Data 020 dari kutipan media (Dataloka.id); kata "bencana" dipakai, bukan "banjir".

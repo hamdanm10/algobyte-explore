@@ -241,3 +241,9 @@ Indigo malam `#141a3d`, laut peach `#f3d2b8`, darat krem `#fff1dc` diberi tint z
 - "Jam simulasi" WIB per frame = keyframe (frame, jam) dengan ease; ikon matahari kota muncul tepat saat jam simulasi melewati waktu terbitnya (konsisten dengan garis).
 - Tata letak: 3 jam analog (WIB/WITA/WIT) di panel atas y 214-450, pita waktu 03.00-07.00 WIB di y 1090-1320 (matahari kota jatuh di sumbu, kurung selisih "3 jam 24 menit"), label kota di-clamp ke layar dan dipindah ke atas titik bila y > 850. Label kota diberi `zIndex` agar tidak tertimpa ikon kota berikutnya.
 - Data: waktu terbit dihitung sendiri (NOAA, cek wajar Jakarta 05.28 WIB awal Desember); zona waktu Keppres 41/1987.
+
+## Globe antipode dan garis jarak (video 022-023)
+- **Bayangan antipode (023):** petakan tiap titik ke `[lon - 180, -lat]` lalu BALIK urutan ring (pencerminan membalik arah, d3-geo akan mengisi seluruh globe bila tidak dibalik). Gambar di `geoOrthographic` yang sama.
+- **Putar setengah bumi:** jangan slerp antara titik yang hampir antipode (jalurnya tak tentu); interpolasi bujur tak terbungkus (mis. 107 ke 287) dan lintang secara linear. `rotate([-lon,-lat,roll])`, roll memberi variasi gerak antar adegan.
+- **Cue pendek bisa kena kata lain:** "dan" cocok di dalam "Medan"; pakai frasa yang unik.
+- **Jarak kota ke titik (022):** pusat ibu kota dari `idn-kabkota.json` (pakai entri "Kota ...", bukan "Kabupaten ..." yang namanya mirip; Sofifi tidak ada, koordinatnya diisi manual 0,737; 127,56), haversine ke `idn-gunung-api-dipantau.json`. Sebut "garis lurus" dan "yang dipantau".
