@@ -14,20 +14,26 @@ Aturan: maksimal 10 butir; perbarui atau hapus yang usang. Tiap butir diberi tin
 - H5 (rendah): sub per 1.000 views rendah (median K0 0,46, K1 0,35); lebih tinggi di 010, 014, 015 (1,4-1,8) tetapi hanya 2-6 subscriber per video.
 - H6 (sedang, 3 video: 007, 010, 013): penutup yang meminta penonton menyebut daerahnya memicu komentar terbanyak (0,1-0,5% views). Pakai untuk topik per provinsi/kabupaten.
 - H7 (rendah, bercampur topik dan tanggal): peta layar penuh (009, 012-015) `idx` median 0,43 vs jendela kotak (006-008, 010) 3,49; % ditonton 84% vs 91%. Perlu diuji bersih sebelum disimpulkan. 2026-12-07: user memutuskan peta penuh layar tetap dipakai.
-- H8 (panjang, rendah, 1 video): L001 d7 29% ditonton (rata-rata 68 dtk), retensi 30 dtk 0,71, jatuh di detik ke-22 (masih di hook).
+- H8 (panjang, rendah, 2 video): sekitar separuh penonton pergi di menit pertama (L001 dan L002, retensi detik ke-60 sekitar 50%), setelahnya turun pelan. Dugaan sebab: pembuka yang membicarakan video dan awal bab berisi tanggal/daftar nama.
 - H9 (sedang, 13 video d3: 001-015 tanpa 003 dan 012): yang memisahkan Short mentok 1-2 ribu dari yang tembus 3 ribu+ adalah % rata-rata ditonton (6 video 3 ribu+: 90-98%; 7 video di bawah 2,2 ribu: 55-84%) (engagedPct tidak membedakan, tetapi lihat H4). Korelasi, bercampur topik dan durasi.
 - H10 (sedang, kurva retensi d3): Short lemah 008, 009, 014, 015 kehilangan 36-46 poin antara detik 3 dan 10; yang 3 ribu+ (005-007, 010, 011, 013) hanya 20-30 (pengecualian: 001, lemah dengan 28). Dugaan sebab dari menonton ulang: detik awal diisi pengantar atau layar yang nyaris tidak berubah (014: sapaan ke komentar; 015: tampilan sama).
 
 ## Analisis mingguan (terbaru di atas)
 Jadwal: sekali seminggu, mencakup jendela yang sudah lengkap di data Analytics dan `analyzed`-nya kosong (Shorts d3/d28, video panjang d7/d28; `node scripts/yt-report.mjs --due`). Karena data Analytics tertinggal 2-3 hari, d3 sebuah Short siap sekitar hari ke-5/6. Analisis pertama: sekitar **2026-11-29/30** (001, 002, 004, lalu 005).
 
+### 2026-12-14 (khusus L002, sementara: d7 belum lengkap)
+- Publik 27.665 views; Analytics 2026-12-08..11: 7.718 views, sekitar 176 jam tonton, 35,7% ditonton (82 dtk; per hari naik 27% ke 40%), sub/1k 0,5. Trafik: beranda/browse 92%, disarankan 7% (ditonton 307 dtk), pencarian 10 views.
+- Retensi: 10 dtk 94%, 20 dtk 76%, 30 dtk 66%, 45 dtk 55%, 60 dtk 51%, 120 dtk 45%, 240 dtk 38%, 420 dtk 28%, 540 dtk 19%. Menit pertama hampir sama dengan L001; yang membaik bagian tengah dan akhir. Tidak ada jurang di pergantian bab.
+- Turun tajam detik 15-20 (narator membicarakan isi video) dan 25-45 (awal bab 1: tanggal dan daftar nama). CTR belum ditempel.
+
 ### 2026-12-14
 - **Shorts**, d3 baru: 016-019 (4, K3). 020-023 belum lengkap (data Analytics s.d. 2026-12-11).
   - Median 016-019 vs K1: % ditonton 90 vs 90%, engagedPct 52 vs 51%, sub/1k 0,54 vs 0,35, `idx` 1,35 vs 1,65.
   - 019 (gunung api) lonjakan: `idx` 2,37, % ditonton 106%, engagedPct 42% (bukan ukuran pembuka, H4).
   - Keputusan: K3 baru 4 video berdata (< 5): tidak ada perubahan label. Viewed vs Swiped Away 018 dan 019 belum ditempel: pembuka belum bisa dinilai.
-- **Video panjang**: L002 d3: 3.321 views, 30,2% ditonton (rata-rata 53 dtk), feed sub 96%. Publik 2026-12-14: 27.642 views. d7 belum lengkap (sementara 35,7%, 82 dtk), jadi durasi tetap di rentang L002 dan LK1 belum dinilai.
+- **Video panjang**: L002 d3: 3.321 views, 30,2% ditonton (rata-rata 53 dtk), beranda/browse (`SUBSCRIBER`) 96%. Publik 2026-12-14: 27.642 views. d7 belum lengkap (sementara 35,7%, 82 dtk), jadi durasi tetap di rentang L002 dan LK1 belum dinilai.
 
+### 2026-12-07
 - **Shorts**, d3 baru: 005-015 (11). 003 belum terlihat di API.
   - Median K0 / K1 / K2 (n=4 / 8 / 2): engaged views 1.103 / 1.909 / 652; engagedPct 54,2 / 51,2 / 49,7%; % ditonton 74 / 90 / 65%; sub/1k 0,46 / 0,35 / 1,56; `idx` d3 - (hanya 005: 2,58) / 1,65 / 0,51.
   - Diagnosis: pembuka tetap titik bocor (engagedPct tidak bergerak). K1 menang di isi (% ditonton +16 poin). K2 awalnya lebih lemah (jatuh di detik 5-8, loop tidak terjadi), baru 2 video.
