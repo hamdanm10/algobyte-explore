@@ -35,9 +35,10 @@ Skor tambahan yang dipertimbangkan: apakah topik **dicari orang di YouTube/Googl
 | Provinsimu dulu bagian dari kerajaan apa? (peta kerajaan lama) | sejarah | kamu-di-mana | 4 | 4 | 3 | 5 | 2 | 18 | komentar 007 "sunda kecil" (2026-11-30) |
 | Seri "Provinsimu Ternyata...": provinsi terluas/terkecil disandingkan dengan negara (BIG/BPS luas wilayah) | wilayah | kamu-di-mana | 5 | 4 | 5 | 5 | 2 | 21 | usulan K2 (pola 006/007/010) |
 | Libur Nataru: provinsi tujuan wisata/mudik terpadat (data Kemenhub/BPS kunjungan wisatawan) | wilayah | peringkat | 4 | 3 | 3 | 4 | 5 | 19 | momen Desember |
-| Curah hujan/banjir per provinsi musim hujan (BMKG/BNPB) | wilayah | kamu-di-mana | 5 | 3 | 4 | 4 | 5 | 21 | momen Desember |
 | Provinsimu Jadi Negara bag. 3 (Lampung, Bali, provinsi lain yang diminta) | penduduk | kamu-di-mana | 5 | 3 | 5 | 5 | 2 | 20 | komentar 010/014 (2026-12-07) |
 | Luas laut vs darat Indonesia dibanding negara lain | indonesia-vs-dunia | perbandingan-dekat | 3 | 4 | 4 | 3 | 2 | 16 | eksplorasi |
+| Kalau pulau jadi negara: Sumatera, Kalimantan, Sulawesi, Papua dibanding negara (sekuel 006, pencarian "pulau jawa") | penduduk | perbandingan-dekat | 4 | 4 | 5 | 4 | 2 | 19 | pencarian 006 (2026-12-10); seri "jadi negara" melemah di 010/014 |
+| IKN sekarang: kawasan kota, penduduk, kementerian pindah (lanjutan 021, hanya data resmi Otorita IKN, nada netral) | wilayah | mitos-vs-data | 4 | 4 | 3 | 4 | 4 | 19 | pencarian "ikn" (2026-12-10) |
 
 Hapus baris yang sudah dibuat (pindahkan ke `records/VIDEOS.md`). Tambah ide baru dari komentar (`node scripts/yt-report.mjs --comments`), istilah pencarian (`--video=<no>`), berita, dan hasil analisis.
 
@@ -66,6 +67,8 @@ Topik video panjang [user]: dikembangkan dari **Short dengan performa terbaik** 
 |---|---|---|---|
 | Video lama Q_wNa5JrUEk "Jumlah Penduduk Tiap Pulau" | 19.203 (2026-11-26) | Kenapa lebih dari separuh orang Indonesia tinggal di Jawa? (sebaran penduduk per pulau, sejarah, transmigrasi) | **sudah: L001** (tayang 2026-11-28) |
 | 007 "Dari 8 Jadi 38 Provinsi" (lonjakan 13x median) | 24.002 (2026-12-07), `idx` d3 10,45 | Bagaimana Indonesia terbelah jadi 38 provinsi: kenapa Sumatera pecah jadi 10, gelombang pemekaran setelah 1999, dan apakah pemekaran membuat daerah lebih maju? (komentar "provinsiku pecahan dari...") | **sudah: L002** (jadwal 2026-12-08) |
-| 006 "Kalau Pulau Jawa Jadi Negara" (lonjakan 6x median; sekuel 010 "Kalau Provinsimu Jadi Negara") | 11.027 (2026-11-30) | Kalau tiap pulau/provinsi Indonesia jadi negara: sebesar apa, sekaya apa, dan kenapa Jawa sepadat negara besar? | kandidat |
+| 006 "Kalau Pulau Jawa Jadi Negara" (lonjakan 6x median; sekuel 010 "Kalau Provinsimu Jadi Negara") | 11.027 (2026-11-30) | Kalau tiap pulau/provinsi Indonesia jadi negara: sebesar apa, sekaya apa, dan kenapa Jawa sepadat negara besar? | **sudah: L003** (jadwal 2026-12-15) |
 | 011 "Benarkah IKN di Tengah Indonesia?" (`idx` d3 2,94) | 7.070 (d3) | Di mana sebenarnya "tengah" Indonesia, dan kenapa ibu kota dipindah ke sana? (hati-hati nada politik) | kandidat |
+| 019 "Gunung Api Terbanyak Ternyata Bukan di Pulau Jawa" (lonjakan 3x median, `idx` d3 2,37) | 6.802 (d3) | Di mana sebenarnya gunung api Indonesia, dan seberapa dekat dengan kita? (sebaran, jarak ke kota, sejarah letusan) | kandidat |
+| L002 (27.665 views pada 2026-12-14; sekuel) | 27.665 | Calon provinsi baru: mana saja yang diusulkan, apa syaratnya, dan kenapa tertahan? (komentar menyebut Kotawaringin Raya; nada netral) | kandidat |
 | 005 "Sabang-Merauke di Eropa" (`idx` d3 2,58) | 4.525 (d3) | Seberapa besar sebenarnya Indonesia? (proyeksi peta, perbandingan antarbenua) | kandidat |
