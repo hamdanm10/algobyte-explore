@@ -24,7 +24,11 @@ export const GuessCard: React.FC<{
   readonly answer: number;
   readonly note: string;
   readonly skin: GuessSkin;
-}> = ({ from, to, question, options, shownAt, revealAt, answer, note, skin }) => {
+  // Untuk pilihan berupa kata: lebarkan kotak dan kecilkan huruf
+  readonly optionWidth?: number;
+  readonly fontSize?: number;
+  readonly top?: number;
+}> = ({ from, to, question, options, shownAt, revealAt, answer, note, skin, optionWidth = 260, fontSize = 82, top = 500 }) => {
   const frame = useCurrentFrame();
   if (frame < from || frame >= to) return null;
   const revealed = frame >= revealAt;
@@ -33,7 +37,7 @@ export const GuessCard: React.FC<{
   const out = interpolate(frame, [to - 7, to], [1, 0], clamp);
   const box: React.CSSProperties = { background: skin.background, color: skin.color, boxShadow: "0 10px 28px rgba(20,60,100,0.25)", fontFamily: skin.font, fontWeight: 800 };
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: 500, display: "flex", flexDirection: "column", alignItems: "center", gap: 22, opacity: out }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top, display: "flex", flexDirection: "column", alignItems: "center", gap: 22, opacity: out }}>
       <div style={{ ...box, fontSize: 52, padding: "14px 40px", borderRadius: 22, scale: String(pop(frame, from)) }}>{revealed ? note : question}</div>
       <div style={{ display: "flex", gap: 34 }}>
         {options.map((option, i) => {
@@ -43,9 +47,10 @@ export const GuessCard: React.FC<{
               key={option}
               style={{
                 ...box,
-                width: 260,
+                width: optionWidth,
+                whiteSpace: "nowrap",
                 textAlign: "center",
-                fontSize: 82,
+                fontSize,
                 padding: "14px 0",
                 borderRadius: 26,
                 background: right ? skin.right : skin.background,
