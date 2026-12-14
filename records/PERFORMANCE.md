@@ -21,7 +21,13 @@ Aturan: maksimal 10 butir; perbarui atau hapus yang usang. Tiap butir diberi tin
 ## Analisis mingguan (terbaru di atas)
 Jadwal: sekali seminggu, mencakup jendela yang sudah lengkap di data Analytics dan `analyzed`-nya kosong (Shorts d3/d28, video panjang d7/d28; `node scripts/yt-report.mjs --due`). Karena data Analytics tertinggal 2-3 hari, d3 sebuah Short siap sekitar hari ke-5/6. Analisis pertama: sekitar **2026-11-29/30** (001, 002, 004, lalu 005).
 
-### 2026-12-07
+### 2026-12-14
+- **Shorts**, d3 baru: 016-019 (4, K3). 020-023 belum lengkap (data Analytics s.d. 2026-12-11).
+  - Median 016-019 vs K1: % ditonton 90 vs 90%, engagedPct 52 vs 51%, sub/1k 0,54 vs 0,35, `idx` 1,35 vs 1,65.
+  - 019 (gunung api) lonjakan: `idx` 2,37, % ditonton 106%, engagedPct 42% (bukan ukuran pembuka, H4).
+  - Keputusan: K3 baru 4 video berdata (< 5): tidak ada perubahan label. Viewed vs Swiped Away 018 dan 019 belum ditempel: pembuka belum bisa dinilai.
+- **Video panjang**: L002 d3: 3.321 views, 30,2% ditonton (rata-rata 53 dtk), feed sub 96%. Publik 2026-12-14: 27.642 views. d7 belum lengkap (sementara 35,7%, 82 dtk), jadi durasi tetap di rentang L002 dan LK1 belum dinilai.
+
 - **Shorts**, d3 baru: 005-015 (11). 003 belum terlihat di API.
   - Median K0 / K1 / K2 (n=4 / 8 / 2): engaged views 1.103 / 1.909 / 652; engagedPct 54,2 / 51,2 / 49,7%; % ditonton 74 / 90 / 65%; sub/1k 0,46 / 0,35 / 1,56; `idx` d3 - (hanya 005: 2,58) / 1,65 / 0,51.
   - Diagnosis: pembuka tetap titik bocor (engagedPct tidak bergerak). K1 menang di isi (% ditonton +16 poin). K2 awalnya lebih lemah (jatuh di detik 5-8, loop tidak terjadi), baru 2 video.
