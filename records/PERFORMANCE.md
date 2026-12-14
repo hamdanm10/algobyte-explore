@@ -63,6 +63,11 @@ Catatan 2026-11-26: `/analyze-video` dijalankan saat umur 0,8-0,9 hari, ditunda 
 ## Video panjang (terbaru di atas)
 Satu blok singkat per video panjang (`L00N`, tiap 3 hari): Short sumber, yang diuji (kelompok LKn), yang dilihat di d7/d28.
 
+### L003 Kalau Tiap Pulau Indonesia Jadi Negara, Siapa Paling Kuat? (8:12)
+- Tayang: Selasa 2026-12-15 19.00 WIB. Short sumber: 006.
+- Diuji (LK1 + tambahan dari user): daftar bab selesai sebelum detik 45 dengan jawaban mengejutkan di awal, transisi bab, baris rahasia terkunci, tebakan per bab, tampilan cerah + vignette. Selingan non-peta sekitar 16% (sasaran resep sekitar 25%).
+- Yang dilihat d7/d28: retensi detik 20/45/60 (L002: 76%, 55%, 51%), % ditonton dan rata-rata durasi (L002 sementara: 35,7%, 82 dtk), retensi di tiap pergantian bab, bertahan sampai rahasia dibuka, CTR thumbnail A.
+
 ### L002 Dari 8 Jadi 38 Provinsi: Apakah Pemekaran Bikin Daerah Maju? (9:17)
 - Tayang: Selasa 2026-12-08 19.00 WIB (dimajukan user dari 2026-12-12). Short sumber: 007 (idx d3 10,45).
 - Diuji (LK1, sebagai satu paket vs L001): adegan + kamera seperti Shorts (129 adegan), 259 SFX + ambience, selingan non-peta 19,9% (sasaran resep sekitar 25%), pertanyaan-jawaban per bab, voice ElevenLabs tempo campur (rata-rata 2,52 kata/dtk).
