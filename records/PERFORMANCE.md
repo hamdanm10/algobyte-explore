@@ -89,6 +89,11 @@ Satu blok singkat per video panjang (`L00N`, tiap 3 hari): Short sumber, yang di
 ## Catatan per batch Shorts (terbaru di atas)
 Shorts. Mulai video 006: satu blok singkat per batch harian (2 video: tanggal tayang, video + slot 18.45/20.45 (sampai batch 2026-12-01: 18.45/19.45), kelompok, yang diuji). Blok per video di bawah = kelompok K0 (001-005).
 
+### Batch 2026-12-15: 024 (18.45, eksplorasi) + 025 (20.45, eksploitasi), kelompok K4 (disetujui user)
+- 024 Provinsi Paling Diserbu Libur Nataru (35,1 dtk, wilayah/mitos-vs-data, survei Kemenhub 127,78 juta orang, momen Nataru, keluarga gaya baru pin orang); 025 46 Usulan Provinsi Baru (35,2 dtk, sejarah/peringkat, 375 usulan DOB per 1 Juni 2026 Wamendagri, sekuel pemekaran 007 dan L002 yang 32 ribu views).
+- Diuji (K4): kalimat kedua langsung fakta/taruhan baru + jawaban terkuat ditahan sampai akhir (024: "Jawa Tengah"; 025: "84 provinsi"), di atas aturan pembuka [user] 2026-12-09. Dibuat tanpa persetujuan per tahap [user, "lanjut hingga beres"]: voice dicek Whisper + QA, belum didengar manusia (nama "Luwu" dibuat ulang dengan ejaan "Lu-wu"). Kredit batch sekitar 573; sisa 7.845 per 2026-12-15 (reset 2027-01-02).
+- Yang dilihat: penonton hilang detik 3-10 (K3 median 33, K1 29; sasaran di bawah 30), % ditonton 88%+, `idx` d3 vs K3/K1, Viewed vs Swiped Away; komentar "mudik ke ..." (024) dan nama daerah (025). Catatan: angka 84 provinsi hanya andaian; nama usulan dari berita, bukan daftar Kemendagri.
+
 ### Batch 2026-12-12: 022 (18.45, eksploitasi) + 023 (20.45, eksplorasi), kelompok K3 (batch terakhir)
 - 022 Gunung Api Terdekat dari Kotamu (34,0 dtk, wilayah/peringkat, sekuel lonjakan 019: 6.718 views di hari ke-2, 3,4x median); 023 Gali Lurus dari Jakarta (34,2 dtk, indonesia-vs-dunia/kalau, hitungan antipode sendiri, globe 3D).
 - Dibuat tanpa persetujuan per tahap [user, sedang sibuk]: naskah, voice (dicek Whisper + QA, belum didengar manusia), dan gaya diputuskan Claude. 023 tempo 2,80 (atempo mentok 1,2).
