@@ -38,7 +38,6 @@ Skor tambahan yang dipertimbangkan: apakah topik **dicari orang di YouTube/Googl
 | Luas laut vs darat Indonesia dibanding negara lain | indonesia-vs-dunia | perbandingan-dekat | 3 | 4 | 4 | 3 | 2 | 16 | eksplorasi |
 | Kalau pulau jadi negara: Sumatera, Kalimantan, Sulawesi, Papua dibanding negara (sekuel 006, pencarian "pulau jawa") | penduduk | perbandingan-dekat | 4 | 4 | 5 | 4 | 2 | 19 | pencarian 006 (2026-12-10); seri "jadi negara" melemah di 010/014 |
 | IKN sekarang: kawasan kota, penduduk, kementerian pindah (lanjutan 021, hanya data resmi Otorita IKN, nada netral) | wilayah | mitos-vs-data | 4 | 4 | 3 | 4 | 4 | 19 | pencarian "ikn" (2026-12-10) |
-| Gali lurus dari kotamu tembus ke mana? (sekuel 023, hitungan antipode sendiri) | indonesia-vs-dunia | kamu-di-mana | 5 | 4 | 4 | 5 | 2 | 20 | komentar 023 "jakarta", "Kediri" (2026-12-15); tunggu d3 023 |
 
 Hapus baris yang sudah dibuat (pindahkan ke `records/VIDEOS.md`). Tambah ide baru dari komentar (`node scripts/yt-report.mjs --comments`), istilah pencarian (`--video=<no>`), berita, dan hasil analisis.
 

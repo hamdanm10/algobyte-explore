@@ -89,6 +89,11 @@ Satu blok singkat per video panjang (`L00N`, tiap 3 hari): Short sumber, yang di
 ## Catatan per batch Shorts (terbaru di atas)
 Shorts. Mulai video 006: satu blok singkat per batch harian (2 video: tanggal tayang, video + slot 18.45/20.45 (sampai batch 2026-12-01: 18.45/19.45), kelompok, yang diuji). Blok per video di bawah = kelompok K0 (001-005).
 
+### Batch 2026-12-17: 026 (18.45, eksploitasi) + 027 (20.45, eksplorasi), kelompok K4
+- 026 Gali Lurus dari Kotamu (34,2 dtk, indonesia-vs-dunia/kamu-di-mana, sekuel 023 `idx` 2,04 dengan kota dari komentar, globe 3D); 027 Bogor Bukan Juara Hujan (35,8 dtk, wilayah/mitos-vs-data, topik iklim baru, momen musim hujan, tabung penakar).
+- Diuji (K4): kalimat kedua langsung fakta baru + jawaban terkuat ditahan sampai akhir. Naskah disetujui user; voice (Whisper + QA, belum didengar manusia) dan tampilan diputuskan Claude [user: "selesaikan sampai beres"]. Tempo 2,80 dan 2,76 (atempo mentok 1,2). Kata "Luwu" di 027 terdengar "Lumu" oleh Whisper setelah dibuat ulang.
+- Yang dilihat: penonton hilang detik 3-10 (sasaran di bawah 30), % ditonton 88%+, `idx` d3, Viewed vs Swiped Away; komentar nama kota (026) dan daerah (027).
+
 ### Batch 2026-12-15: 024 (18.45, eksplorasi) + 025 (20.45, eksploitasi), kelompok K4 (disetujui user)
 - 024 Provinsi Paling Diserbu Libur Nataru (35,1 dtk, wilayah/mitos-vs-data, survei Kemenhub 127,78 juta orang, momen Nataru, keluarga gaya baru pin orang); 025 46 Usulan Provinsi Baru (35,2 dtk, sejarah/peringkat, 375 usulan DOB per 1 Juni 2026 Wamendagri, sekuel pemekaran 007 dan L002 yang 32 ribu views).
 - Diuji (K4): kalimat kedua langsung fakta/taruhan baru + jawaban terkuat ditahan sampai akhir (024: "Jawa Tengah"; 025: "84 provinsi"), di atas aturan pembuka [user] 2026-12-09. Dibuat tanpa persetujuan per tahap [user, "lanjut hingga beres"]: voice dicek Whisper + QA, belum didengar manusia (nama "Luwu" dibuat ulang dengan ejaan "Lu-wu"). Kredit batch sekitar 573; sisa 7.845 per 2026-12-15 (reset 2027-01-02).
