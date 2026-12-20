@@ -89,6 +89,9 @@ Satu blok singkat per video panjang (`L00N`, tiap 3 hari): Short sumber, yang di
 ## Catatan per batch Shorts (terbaru di atas)
 Shorts. Mulai video 006: satu blok singkat per batch harian (2 video: tanggal tayang, video + slot 18.45/20.45 (sampai batch 2026-12-01: 18.45/19.45), kelompok, yang diuji). Blok per video di bawah = kelompok K0 (001-005).
 
+### Batch 2026-12-20: 028 (18.45, eksplorasi) + 029 (20.45, eksploitasi), kelompok K4
+- 028 Kabupaten Terjauh dari Ibu Kota Provinsi (37,2 dtk, wilayah/kamu-di-mana, tata letak rambu + meteran baru); 029 Provinsi Ini Seluas Negara Tunisia dan Nepal (36,7 dtk, indonesia-vs-dunia/perbandingan-dekat, globe, sekuel 005). Diuji: K4 (kalimat kedua fakta baru, jawaban terkuat di akhir). Voice tidak melewati GATE 2 (user minta jalan sampai beres); tempo 029 2,59 karena atempo mentok 1,2.
+
 ### Batch 2026-12-17: 026 (18.45, eksploitasi) + 027 (20.45, eksplorasi), kelompok K4
 - 026 Gali Lurus dari Kotamu (34,2 dtk, indonesia-vs-dunia/kamu-di-mana, sekuel 023 `idx` 2,04 dengan kota dari komentar, globe 3D); 027 Bogor Bukan Juara Hujan (35,8 dtk, wilayah/mitos-vs-data, topik iklim baru, momen musim hujan, tabung penakar).
 - Diuji (K4): kalimat kedua langsung fakta baru + jawaban terkuat ditahan sampai akhir. Naskah disetujui user; voice (Whisper + QA, belum didengar manusia) dan tampilan diputuskan Claude [user: "selesaikan sampai beres"]. Tempo 2,80 dan 2,76 (atempo mentok 1,2). Kata "Luwu" di 027 terdengar "Lumu" oleh Whisper setelah dibuat ulang.

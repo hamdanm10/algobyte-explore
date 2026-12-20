@@ -33,7 +33,6 @@ Skor tambahan yang dipertimbangkan: apakah topik **dicari orang di YouTube/Googl
 | Sekuel video lama: penduduk tiap pulau, data terbaru | penduduk | peringkat | 4 | 3 | 5 | 4 | 2 | 18 | video terlaris channel (19.290 views) |
 | Kabupaten/kota termuda di provinsimu (pemekaran setelah 1999, Kemendagri) | sejarah | kamu-di-mana | 5 | 4 | 4 | 5 | 2 | 20 | pola komentar 007 "aku lahir di..." (2026-11-30) |
 | Provinsimu dulu bagian dari kerajaan apa? (peta kerajaan lama) | sejarah | kamu-di-mana | 4 | 4 | 3 | 5 | 2 | 18 | komentar 007 "sunda kecil" (2026-11-30) |
-| Seri "Provinsimu Ternyata...": provinsi terluas/terkecil disandingkan dengan negara (BIG/BPS luas wilayah) | wilayah | kamu-di-mana | 5 | 4 | 5 | 5 | 2 | 21 | usulan K2 (pola 006/007/010) |
 | Provinsimu Jadi Negara bag. 3 (Lampung, Bali, provinsi lain yang diminta) | penduduk | kamu-di-mana | 5 | 3 | 5 | 5 | 2 | 20 | komentar 010/014 (2026-12-07) |
 | Luas laut vs darat Indonesia dibanding negara lain | indonesia-vs-dunia | perbandingan-dekat | 3 | 4 | 4 | 3 | 2 | 16 | eksplorasi |
 | Kalau pulau jadi negara: Sumatera, Kalimantan, Sulawesi, Papua dibanding negara (sekuel 006, pencarian "pulau jawa") | penduduk | perbandingan-dekat | 4 | 4 | 5 | 4 | 2 | 19 | pencarian 006 (2026-12-10); seri "jadi negara" melemah di 010/014 |
