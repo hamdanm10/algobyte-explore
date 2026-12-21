@@ -7,19 +7,28 @@ Data (publik + privat) disinkronkan otomatis ke `data/youtube.db` oleh `scripts/
 Aturan: maksimal 10 butir; perbarui atau hapus yang usang. Tiap butir diberi tingkat keyakinan dan jumlah video yang mendukungnya.
 **Status data (2026-12-07): d3 lengkap 14 Short baru (001, 002, 004-015) + 2 video lama; video panjang baru 1. Pelajaran HIPOTESIS kecuali disebut lain.** Jangan menyimpulkan dari kurang dari 5 video.
 
-- H1 (rendah, `idx` d3): topik yang meledak = pemekaran provinsi (007: 10,5), "Jawa jadi negara" (006: 5,1), IKN di tengah? (011: 2,9), skala Sabang-Merauke (005: 2,6), gunung api (019: 2,4). Pilar saja tidak menjelaskan: sekuel di pilar yang sama bisa jatuh (008: 0,6; 014: 0,6).
+- H1 (rendah, `idx` d3): topik yang meledak = pemekaran provinsi (007: 10,5; sekuel 025: 2,0), globe "kalau" (023: 2,0), "Jawa jadi negara" (006: 5,1), IKN di tengah? (011: 2,9), skala Sabang-Merauke (005: 2,6), gunung api (019: 2,4). Pilar saja tidak menjelaskan: sekuel di pilar yang sama bisa jatuh (008: 0,6; 014: 0,6).
 - H2 (sedang, 14 video): **durasi 31-36 dtk menaikkan % rata-rata ditonton** (K1 median 90% vs K0 74%), pengaruhnya ke pembuka belum diketahui (angka Studio belum ada untuk K0). Durasi bukan satu-satunya: K3 berdurasi sama tetapi median 80%.
 - H3 (sedang, 14 video): d3 ditentukan feed Shorts (92-96% trafik); pencarian 2-6% (ekor panjang, nilai di d28). Video lama terlaris 70% dari pencarian, jadi judul berfrasa pencarian tetap dipakai.
 - H4 (sedang untuk proksi, rendah untuk polanya; 3 video matang): **pembuka membedakan** hit dan mentok. Viewed vs Swiped Away (Studio, 2026-12-09): 007 77,5% vs 008 55,4% dan 014 56,5%, padahal engagedPct ketiganya 50-55%, jadi engagedPct BUKAN proksi pembuka yang bisa dipercaya (minta angka Studio saat menilai pembuka). Angka awal K3 (umur 1 hari): 016 63,1%, 017 67,3%.
 - H5 (rendah): sub per 1.000 views rendah (median K0 0,46, K1 0,35); lebih tinggi di 010, 014, 015 (1,4-1,8) tetapi hanya 2-6 subscriber per video.
 - H6 (sedang, 3 video: 007, 010, 013): penutup yang meminta penonton menyebut daerahnya memicu komentar terbanyak (0,1-0,5% views). Pakai untuk topik per provinsi/kabupaten.
 - H7 (rendah, bercampur topik dan tanggal): peta layar penuh (009, 012-015) `idx` median 0,43 vs jendela kotak (006-008, 010) 3,49; % ditonton 84% vs 91%. Perlu diuji bersih sebelum disimpulkan. 2026-12-07: user memutuskan peta penuh layar tetap dipakai.
-- H8 (panjang, rendah, 2 video): sekitar separuh penonton pergi di menit pertama (L001 dan L002, retensi detik ke-60 sekitar 50%), setelahnya turun pelan. Dugaan sebab: pembuka yang membicarakan video dan awal bab berisi tanggal/daftar nama.
+- H8 (panjang, rendah, 2 video): sekitar separuh penonton pergi di menit pertama (L001 dan L002, retensi detik ke-60 sekitar 50%; keduanya jatuh di detik ke-22), setelahnya turun pelan. L002 d7: 45,4% ditonton, 2:31, 33 ribu views dari beranda/browse (63%) dan disarankan (36%). Dugaan sebab: pembuka yang membicarakan video dan awal bab berisi tanggal/daftar nama.
 - H9 (sedang, 13 video d3: 001-015 tanpa 003 dan 012): yang memisahkan Short mentok 1-2 ribu dari yang tembus 3 ribu+ adalah % rata-rata ditonton (6 video 3 ribu+: 90-98%; 7 video di bawah 2,2 ribu: 55-84%) (engagedPct tidak membedakan, tetapi lihat H4). Korelasi, bercampur topik dan durasi.
 - H10 (sedang, kurva retensi d3): Short lemah 008, 009, 014, 015 kehilangan 36-46 poin antara detik 3 dan 10; yang 3 ribu+ (005-007, 010, 011, 013) hanya 20-30 (pengecualian: 001, lemah dengan 28). Dugaan sebab dari menonton ulang: detik awal diisi pengantar atau layar yang nyaris tidak berubah (014: sapaan ke komentar; 015: tampilan sama). K3 (016-021): median 33 poin walau adegan sudah berganti tiap 4-5 dtk, jadi gerak saja belum cukup.
 
 ## Analisis mingguan (terbaru di atas)
 Jadwal: sekali seminggu, mencakup jendela yang sudah lengkap di data Analytics dan `analyzed`-nya kosong (Shorts d3/d28, video panjang d7/d28; `node scripts/yt-report.mjs --due`). Karena data Analytics tertinggal 2-3 hari, d3 sebuah Short siap sekitar hari ke-5/6. Analisis pertama: sekitar **2026-11-29/30** (001, 002, 004, lalu 005).
+
+### 2026-12-21
+- **Shorts**, d3 baru: 022, 023 (K3), 024, 025 (K4). K3 lengkap 8 video (016-023); K4 baru 2 video.
+  - Median K3 (8): `idx` 1,2 (K1 1,65); % ditonton 80% (K1 90%); engagedPct 52%; sub/1k 0,54; views d3 2.468. K4 (2): `idx` 0,84 dan 2,01; % ditonton 85% dan 97%; sub/1k 0,83 dan 0,57.
+  - 025 (pemekaran, eksploitasi) 5.295 views, 2,2x median video muda; 023 (globe "kalau", eksplorasi) 4.808 views. 022 (1,3) dan 024 (Nataru, 0,84) biasa. Slot 20.45 lebih tinggi dari 18.45 dua hari berturut-turut (4,8/5,3 ribu vs 2,6/2,4 ribu) tetapi bercampur topik; belum bisa dipisahkan.
+  - Viewed vs Swiped Away 022-025: belum ada, pembuka belum bisa dinilai (diminta ke user).
+- **Video panjang**: L002 d7 (557 dtk): 33.185 views, sekitar 1.390 jam tonton, 45,4% ditonton, rata-rata 2:31, ret30s 0,77, `dropSec` 22, sub/1k 0,93; trafik beranda/browse 63% + disarankan 36%, pencarian sangat kecil. L001 d7: 217 views, 29%, 1:08. Kenaikan terutama dari distribusi (beranda/browse), bukan dari pencarian.
+  - Retensi masih jatuh di detik ke-22 (sama dengan L001): masalah pembuka belum terpecahkan di L002; L003 dan L004 sudah memakai daftar bab + jawaban awal sebelum detik 15.
+  - Syarat naik durasi ke 10-14 menit: % ditonton 45%+ terpenuhi (45,4%), rata-rata di atas 3 menit tidak (2:31). Keputusan: durasi tetap 8-10 menit. `idx` L002 belum ada (n=1); L003 d7 belum lengkap.
 
 ### 2026-12-15
 - **Shorts**, d3 baru: 020, 021. K3 jadi 6 video berdata (016-021), dinilai.

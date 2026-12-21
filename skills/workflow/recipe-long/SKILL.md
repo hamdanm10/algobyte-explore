@@ -60,7 +60,7 @@ Satu kelompok = **1 variabel untuk 3-4 video panjang (sekitar 9-12 hari)**, diba
 | Kelompok | Video | Yang diuji | Pembanding | Metrik utama | Status |
 |---|---|---|---|---|---|
 | LK0 | L001 | baseline (resep awal: animasi jarang, SFX 2-4/menit, 7:21) | - | baseline | d7 dianalisis 2026-12-07: 217 views, 4,1 jam tonton, 29% ditonton (68 dtk), retention30s 0,71, `dropSec` 22, sub/1k 0 |
-| LK1 | L002-L004 (mulai L002) | **visual hidup** [user]: adegan + kamera seperti Shorts, voice ElevenLabs bertempo campur (hook cepat) tanpa hening panjang, SFX mengikuti adegan, campuran peta + animasi lain, pertanyaan-jawaban per bab, durasi 8-10 menit (L003+ boleh 10-14 bila syarat durasi terpenuhi) | LK0 (L001) | % ditonton, rata-rata durasi ditonton, retention30s, `dropSec`; jam tonton d7/d28 | L002 tayang 2026-12-08; L003 tayang 2026-12-15; L004 dijadwalkan 2026-12-21. Mulai L003 ditambah daftar bab + transisi bab, baris rahasia terkunci, ajakan menebak, vignette, dan tampilan cerah [user] |
+| LK1 | L002-L004 (mulai L002) | **visual hidup** [user]: adegan + kamera seperti Shorts, voice ElevenLabs bertempo campur (hook cepat) tanpa hening panjang, SFX mengikuti adegan, campuran peta + animasi lain, pertanyaan-jawaban per bab, durasi 8-10 menit (L003+ boleh 10-14 bila syarat durasi terpenuhi) | LK0 (L001) | % ditonton, rata-rata durasi ditonton, retention30s, `dropSec`; jam tonton d7/d28 | d7 dianalisis 2026-12-21: L002 33.185 views, sekitar 1.390 jam tonton, 45,4% ditonton (2:31), ret30s 0,77, `dropSec` 22, sub/1k 0,93 (trafik beranda/browse 63%, disarankan 36%); L002 tayang 2026-12-08; L003 tayang 2026-12-15; L004 dijadwalkan 2026-12-21. Mulai L003 ditambah daftar bab + transisi bab, baris rahasia terkunci, ajakan menebak, vignette, dan tampilan cerah [user] |
 Catatan LK1: menguji adegan, voice/tempo, SFX, campuran visual, struktur cerita, dan durasi sekaligus [user], menyimpang dari aturan 1 variabel. Hasilnya dinilai sebagai satu paket; pengaruh tiap variabel tidak bisa dipisahkan.
 Ide berikutnya: durasi 8-10 vs 10-14 menit (setelah LK1, dengan syarat di tabel bagian 2); hook dengan cuplikan hasil akhir vs pertanyaan saja; satu voice vs voice lain.
 
@@ -72,6 +72,7 @@ Ide berikutnya: durasi 8-10 vs 10-14 menit (setelah LK1, dengan syarat di tabel 
 - Masukan user selalu menang atas data.
 
 ## 6. Riwayat perubahan resep (terbaru di atas)
+- 2026-12-21: L002 d7 dianalisis (n=1, label tidak berubah). Syarat naik durasi tidak terpenuhi (45,4% ya, rata-rata 2:31 bukan di atas 3 menit): durasi tetap 8-10 menit untuk L004 dan seterusnya. `dropSec` L002 tetap 22: pembuka baru (daftar bab + jawaban sebelum detik 15) baru bisa dinilai dari d7 L003 (menunggu data) dan L004. Hipotesis dari 2 video.
 - 2026-12-14: [user] setelah analisis L002 (separuh penonton pergi di menit pertama): daftar bab dipendekkan jadi 10-12 dtk, jawaban pertama sebelum detik ke-15, tiap bab dibuka dengan perbandingan mencolok. Hipotesis dari 2 video.
 - 2026-12-14: [user] setelah video uji: ditambah **baris rahasia terkunci, ajakan menebak, dan vignette berwarna** (bagian 2). Belum terbukti oleh data retensi.
 - 2026-12-14: [user] setelah menonton video uji bertema gelap: video panjang **harus cerah** (bagian 3).

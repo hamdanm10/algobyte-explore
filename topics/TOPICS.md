@@ -43,15 +43,16 @@ Hapus baris yang sudah dibuat (pindahkan ke `records/VIDEOS.md`). Tambah ide bar
 ## 5. Skor pilar dan angle dari data (diisi `/analyze-video` mingguan)
 | Pilar/angle | Video | Median `idx` d3 | Median engagedPct | Median % ditonton | Catatan |
 |---|---|---|---|---|---|
-| sejarah / peringkat | 007, 008 | 5,51 | 52,4% | 78% | 007 meledak (10,45), sekuel 008 tidak (0,57) |
-| wilayah / mitos-vs-data | 011, 017, 019, 021 | 1,99 | 47,9% | 95% | angle terkuat dengan 4+ video; 019 lonjakan, sekuel IKN 021 lemah (0,82) |
+| sejarah / peringkat | 007, 008, 025 | 2,01 | 52,4% (025: 49,7%) | 92,5% (025: 96,5%) | 007 meledak (10,45), sekuel 008 tidak (0,57), sekuel kedua 025 (2,01) cukup baik: pemekaran masih punya permintaan (L002 33 ribu views) |
+| wilayah / mitos-vs-data | 011, 017, 019, 021, 024 | 1,60 | 47,9% | 95% | angle terkuat dengan 4+ video; 019 lonjakan, sekuel IKN 021 lemah (0,82) |
 | indonesia-vs-dunia / perbandingan-dekat | 005 | 2,58 | 54,6% | 96% | baru 1 video |
 | penduduk / perbandingan-dekat | 006, 010, 014 | 1,91 | 52,0% | 90% | 5,07 lalu 1,91 lalu 0,59: seri mulai melemah |
-| wilayah / peringkat | 013, 020 | 0,92 | 52,1% | 84% | 020 (bencana) 0,46 |
+| wilayah / peringkat | 013, 020, 022 | 1,30 | 52,1% | 84% | 020 (bencana) 0,46 |
 | wilayah / perbandingan-dekat | 015 | 0,43 | 47,4% | 75% | zona waktu |
 | ekonomi / perbandingan-dekat | 009 | 0,36 | 34,6% | 84% | engagedPct terendah |
 | budaya-komunitas / peringkat | 012 | (0,01) | - | - | tidak didistribusikan, jangan dipakai menilai pilar |
 | penduduk / peringkat | 001, 002, 018 | 1,10 (hanya 018) | 52,4% | 71% | 001-002 sebelum ada baseline |
+| indonesia-vs-dunia / kalau | 023 | 2,04 | 52,3% | 98% | globe antipode; baru 1 video |
 | penduduk / kalau | 016 | 0,75 | 52,2% | 82% | baru 1 video |
 | budaya-komunitas / klaim-vs-data | 004 | - | 53,7% | 73% | sebelum ada baseline |
 
@@ -69,5 +70,5 @@ Topik video panjang [user]: dikembangkan dari **Short dengan performa terbaik** 
 | 006 "Kalau Pulau Jawa Jadi Negara" (lonjakan 6x median; sekuel 010 "Kalau Provinsimu Jadi Negara") | 11.027 (2026-11-30) | Kalau tiap pulau/provinsi Indonesia jadi negara: sebesar apa, sekaya apa, dan kenapa Jawa sepadat negara besar? | **sudah: L003** (jadwal 2026-12-15) |
 | 011 "Benarkah IKN di Tengah Indonesia?" (`idx` d3 2,94) | 7.070 (d3) | Di mana sebenarnya "tengah" Indonesia, dan kenapa ibu kota dipindah ke sana? (hati-hati nada politik) | kandidat |
 | 019 "Gunung Api Terbanyak Ternyata Bukan di Pulau Jawa" (lonjakan 3x median, `idx` d3 2,37) | 6.962 (2026-12-15) | Di mana sebenarnya gunung api Indonesia, dan seberapa dekat dengan kita? (sebaran, jarak ke kota, sejarah letusan) | **sudah: L004** (jadwal 2026-12-21) |
-| L002 (27.665 views pada 2026-12-14; sekuel) | 27.665 | Calon provinsi baru: mana saja yang diusulkan, apa syaratnya, dan kenapa tertahan? (komentar menyebut Kotawaringin Raya; nada netral) | kandidat |
+| L002 (39.726 views pada 2026-12-21; d7 33.185; sekuel) | 39.726 | Calon provinsi baru: mana saja yang diusulkan, apa syaratnya, dan kenapa tertahan? (komentar menyebut Kotawaringin Raya; nada netral) | kandidat |
 | 005 "Sabang-Merauke di Eropa" (`idx` d3 2,58) | 4.525 (d3) | Seberapa besar sebenarnya Indonesia? (proyeksi peta, perbandingan antarbenua) | kandidat |
