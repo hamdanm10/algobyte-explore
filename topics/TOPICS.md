@@ -37,6 +37,8 @@ Skor tambahan yang dipertimbangkan: apakah topik **dicari orang di YouTube/Googl
 | Luas laut vs darat Indonesia dibanding negara lain | indonesia-vs-dunia | perbandingan-dekat | 3 | 4 | 4 | 3 | 2 | 16 | eksplorasi |
 | Kalau pulau jadi negara: Sumatera, Kalimantan, Sulawesi, Papua dibanding negara (sekuel 006, pencarian "pulau jawa") | penduduk | perbandingan-dekat | 4 | 4 | 5 | 4 | 2 | 19 | pencarian 006 (2026-12-10); seri "jadi negara" melemah di 010/014 |
 | IKN sekarang: kawasan kota, penduduk, kementerian pindah (lanjutan 021, hanya data resmi Otorita IKN, nada netral) | wilayah | mitos-vs-data | 4 | 4 | 3 | 4 | 4 | 19 | pencarian "ikn" (2026-12-10) |
+| Sabang-Merauke dibanding benua/negara lain (sekuel 005 dan 030: Rusia, Tiongkok, Eropa Barat-Timur; ukuran sendiri) | indonesia-vs-dunia | perbandingan-dekat | 3 | 4 | 5 | 3 | 2 | 17 | sekuel 030 (2026-12-21), tunggu d3 |
+| Titik ekstrem Indonesia: paling utara, selatan, barat, timur dan negara tetangga terdekatnya (hitungan sendiri) | wilayah | peringkat | 3 | 4 | 4 | 3 | 2 | 16 | sekuel 031 (2026-12-21), tunggu d3 |
 
 Hapus baris yang sudah dibuat (pindahkan ke `records/VIDEOS.md`). Tambah ide baru dari komentar (`node scripts/yt-report.mjs --comments`), istilah pencarian (`--video=<no>`), berita, dan hasil analisis.
 

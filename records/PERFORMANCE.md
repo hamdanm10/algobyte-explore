@@ -103,6 +103,9 @@ Satu blok singkat per video panjang (`L00N`, tiap 3 hari): Short sumber, yang di
 ## Catatan per batch Shorts (terbaru di atas)
 Shorts. Mulai video 006: satu blok singkat per batch harian (2 video: tanggal tayang, video + slot 18.45/20.45 (sampai batch 2026-12-01: 18.45/19.45), kelompok, yang diuji). Blok per video di bawah = kelompok K0 (001-005).
 
+### Batch 2026-12-22: 030 (18.45, eksploitasi) + 031 (20.45, eksplorasi), kelompok K4
+- 030 Sabang-Merauke Lebih Lebar dari Seluruh Amerika Serikat (36,1 dtk, indonesia-vs-dunia/perbandingan-dekat, sekuel 005, globe + tiket jarak); 031 Khatulistiwa 40 Ribu Km, Cuma 1.450 Km di Daratan Indonesia (34,9 dtk, wilayah/mitos-vs-data, pita meteran baru). Dibuat 2026-12-21 malam (slot hari itu sudah lewat), tayang besok. Diuji: K4 (kalimat kedua fakta baru, jawaban terkuat di akhir). Voice tidak melewati GATE 2 dan GATE 3 (user minta jalan sampai beres); tempo 031 2,75 karena atempo mentok 1,2.
+
 ### Batch 2026-12-20: 028 (18.45, eksplorasi) + 029 (20.45, eksploitasi), kelompok K4
 - 028 Kabupaten Terjauh dari Ibu Kota Provinsi (37,2 dtk, wilayah/kamu-di-mana, tata letak rambu + meteran baru); 029 Provinsi Ini Seluas Negara Tunisia dan Nepal (36,7 dtk, indonesia-vs-dunia/perbandingan-dekat, globe, sekuel 005). Diuji: K4 (kalimat kedua fakta baru, jawaban terkuat di akhir). Voice tidak melewati GATE 2 (user minta jalan sampai beres); tempo 029 2,59 karena atempo mentok 1,2.
 
