@@ -71,6 +71,11 @@ Catatan 2026-11-26: `/analyze-video` dijalankan saat umur 0,8-0,9 hari, ditunda 
 ## Video panjang (terbaru di atas)
 Satu blok singkat per video panjang (`L00N`, tiap 3 hari): Short sumber, yang diuji (kelompok LKn), yang dilihat di d7/d28.
 
+### L004 Berapa Juta Orang Tinggal di Kaki Gunung Api Indonesia? (8:22)
+- Tayang: Senin 2026-12-21 19.00 WIB (terlambat dari jadwal 2026-12-18). Short sumber: 019.
+- Diuji (LK1, paket L003 dilanjutkan): daftar bab + transisi + baris terkunci + 2 tebakan + vignette; selingan non-peta sekitar 25%; topik data resmi baru (Smithsonian GVP, NOAA).
+- Yang dilihat d7/d28: retensi detik 20/45/60, % ditonton dan rata-rata durasi (bandingkan L002 dan L003), retensi di tiap pergantian bab, bertahan sampai rahasia dibuka, CTR thumbnail A, trafik pencarian (topik gunung api).
+
 ### L003 Kalau Tiap Pulau Indonesia Jadi Negara, Siapa Paling Kuat? (8:12)
 - Tayang: Selasa 2026-12-15 19.00 WIB. Short sumber: 006.
 - Diuji (LK1 + tambahan dari user): daftar bab selesai sebelum detik 45 dengan jawaban mengejutkan di awal, transisi bab, baris rahasia terkunci, tebakan per bab, tampilan cerah + vignette. Selingan non-peta sekitar 16% (sasaran resep sekitar 25%).
